@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE OMNIARCH — An Archive of Peak Fiction</title>
+<meta name="description" content="The Omniarch — curator of peak fiction. The Reverend Insanity translation sanctum, The Legends of Ren Zu, and a library of works of enduring stature.">
+<meta name="theme-color" content="#050507">
+<link rel="canonical" href="https://theomniarch.com.ng/">
+<!-- Google Search Console ownership tag: the same one the site carried until the September 2026 redesign -->
+<meta name="google-site-verification" content="O46ck9oelz5zASb8uBplbgGG5RUxZ4Qiytv3daFVcis">
+<script>
+/* Always open on the hero. This runs before the page is parsed, so the browser never jumps to a
+   remembered #section or re-opens a remembered #ri-… page, and it holds off restoring the last
+   scroll position while the page loads (js/app.js hands that back once the page is showing). */
+try{
+  history.scrollRestoration='manual';
+  if(location.hash && location.hash!=='#hero') history.replaceState(null,'',location.pathname+location.search);
+}catch(e){}
+</script>
+
+<meta property="og:title" content="THE OMNIARCH — An Archive of Peak Fiction">
+<meta property="og:description" content="Reverend Insanity translation sanctum, Ren Zu, and a library of peak fiction — eleven visions, centre-cropped and expanded.">
+<meta property="og:image" content="https://theomniarch.com.ng/assets/images/og-nine-visions.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:url" content="https://theomniarch.com.ng/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Omniarch">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="THE OMNIARCH — Eleven Visions">
+<meta name="twitter:description" content="All Peak Fiction Is Meant To Be Appreciated. Curator of peak fiction.">
+<meta name="twitter:image" content="https://theomniarch.com.ng/assets/images/og-nine-visions.webp">
+<!-- Tells search engines what this site is called and which channels belong to it -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://theomniarch.com.ng/#website",
+   "url": "https://theomniarch.com.ng/",
+   "name": "The Omniarch",
+   "alternateName": [
+    "THE OMNIARCH",
+    "TheOmniarch",
+    "theomniarch.com.ng"
+   ],
+   "description": "The Omniarch — curator of peak fiction. The Reverend Insanity translation sanctum, The Legends of Ren Zu, and a library of works of enduring stature.",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://theomniarch.com.ng/#omniarch"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://theomniarch.com.ng/#omniarch",
+   "name": "The Omniarch",
+   "url": "https://theomniarch.com.ng/",
+   "logo": "https://theomniarch.com.ng/assets/images/omni-circular-512.png",
+   "sameAs": [
+    "https://www.youtube.com/@GodofPeakFiction",
+    "https://www.tiktok.com/@GodOfPeakFiction"
+   ]
+  }
+ ]
+}
+</script>
+<link rel="icon" type="image/webp" href="assets/images/omni-circular-512.png">
+<link rel="icon" href="assets/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="preload" as="image" href="assets/images/winged-back.webp" fetchpriority="high">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Loader - Spectacular with images like Noth -->
+<div id="loader">
+  <div class="loader-bg"><img src="assets/images/winged-back.webp" alt="" width="1400" height="1830" decoding="async"></div>
+  <div class="loader-float f1"><img src="assets/images/winged-back.webp" alt="" width="200" height="260"></div>
+  <div class="loader-float f2"><img src="assets/images/omni-circular-gold-192.webp" alt="" width="192" height="192"></div>
+  <div class="loader-float f3"><img src="assets/images/brothers-karamazov-1600.webp" alt="" width="120" height="160"></div>
+  <div class="loader-float f4"><img src="assets/images/gold-texture.webp" alt="" width="200" height="200"></div>
+  <div class="loader-center">
+    <div class="loader-logo"><img src="assets/images/omni-circular-gold-192.webp" alt="The Omniarch" width="72" height="72"></div>
+    <div class="loader-title" id="loaderTitle">
+      <span style="animation-delay:.02s">T</span><span style="animation-delay:.06s">H</span><span style="animation-delay:.10s">E</span><span style="animation-delay:.16s">&nbsp;</span><span style="animation-delay:.20s">O</span><span style="animation-delay:.24s">M</span><span style="animation-delay:.28s">N</span><span style="animation-delay:.32s">I</span><span style="animation-delay:.36s">A</span><span style="animation-delay:.40s">R</span><span style="animation-delay:.44s">C</span><span style="animation-delay:.48s">H</span>
+    </div>
+    <div class="loader-bar"><div class="loader-progress" id="loaderProgress"></div></div>
+    <div class="loader-percent" id="loaderPercent">0%</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:4px">theomniarch.com.ng — Formal Archive</div>
+  </div>
+</div>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo" id="navLogo" aria-label="The Omniarch — home"><img src="assets/images/omni-circular-gold-192.webp" alt="" width="36" height="36" fetchpriority="high" decoding="async"></a>
+    <div class="nav-center hide-m" id="navCenter">
+      <a href="#books" id="navExplore">Explore</a>
+      <a href="#sanctum" style="background:transparent;border-color:transparent;backdrop-filter:none;opacity:.9">Sanctum</a>
+    </div>
+    <div class="nav-right">
+      <div class="nav-center-title">THE OMNIARCH</div>
+      <a href="https://discord.gg/UgwTKn4sQf" target="_blank" class="nav-discord hide-m">Discord <span style="font-size:10px">↗</span></a>
+      <button class="hamb" id="hamb" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sanctum" onclick="closeMenu()">Sanctum <em>RI</em></a>
+  <a href="#books" onclick="closeMenu()">Library <em>Universe</em></a>
+  <a href="#portfolio" onclick="closeMenu()">Portfolio <em>Gold</em></a>
+  <a href="#youtube" onclick="closeMenu()">Helix</a>
+  <a href="#connect" onclick="closeMenu()">Connect</a>
+</div>
+
+<main id="main">
+  <!-- HERO — reverted to winged background you loved (solid white, no outline, scroll magnificence) -->
+  <section class="hero" id="hero" data-theme="dark">
+    <div class="hero-bg">
+      <img src="assets/images/winged-back.webp" srcset="assets/images/winged-back.webp 1699w" sizes="100vw" alt="Winged figure with red wings — extended to cover" class="hero-bg-img" width="1699" height="2160" loading="eager" decoding="async" fetchpriority="high">
+    </div>
+    <div class="hero-content">
+      <div class="hero-title-wrap" id="heroWrap">
+        <h1 class="hero-title base" id="baseTitle">
+          <span class="line"><span>THE</span></span>
+          <span class="line"><span>OMNIARCH</span></span>
+        </h1>
+      </div>
+      <p class="hero-sub" id="heroSub">
+        Peak fiction, translated and kept — Reverend Insanity, Ren Zu, and a library worth entering.
+        <strong>theomniarch.com.ng — curator of peak fiction</strong>
+      </p>
+      <div class="hero-cta" id="heroCta">
+        <a href="#sanctum" class="primary">Enter the Archive →</a>
+        <a href="https://www.youtube.com/@GodofPeakFiction" target="_blank" class="ghost">Watch @GodofPeakFiction</a>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-bottom-left">An archive in motion<br><strong>theomniarch.com.ng</strong></div>
+      <div class="hero-bottom-right"><a href="https://www.youtube.com/@GodofPeakFiction" target="_blank">YOUTUBE</a> / <a href="https://www.tiktok.com/@GodOfPeakFiction" target="_blank">TIKTOK</a> / <a href="https://discord.gg/UgwTKn4sQf" target="_blank">DISCORD</a> &nbsp; EN</div>
+    </div>
+    <div class="hero-scroll"><span>Scroll</span><i></i></div>
+  </section>
+
+  <!-- running belt - Fang Yuan quotes, golden when passeth like Noth enter -->
+  <div class="fang-belt" id="fangBelt" aria-hidden="true">
+    <div class="belt-track">
+      <span class="belt-text">“Humans are the spirit of all living things, Gu are the true essence of heaven and earth.” — Fang Yuan <i style="width:5px;height:5px;background:var(--gold);border-radius:50%;display:inline-block;flex-shrink:0;box-shadow:0 0 8px rgba(212,180,106,.6)"></i> “To be truly free, one must master fate, not escape it.” <i style="width:5px;height:5px;background:var(--gold);border-radius:50%;display:inline-block;flex-shrink:0"></i> “The path of demons is persistence, not cruelty.” <i style="width:5px;height:5px;background:var(--gold);border-radius:50%;display:inline-block;flex-shrink:0"></i> “When you stare long enough into the abyss, the abyss refines Gu.”</span>
+      <span class="belt-text">“Humans are the spirit of all living things, Gu are the true essence of heaven and earth.” — Fang Yuan <i style="width:5px;height:5px;background:var(--gold);border-radius:50%;display:inline-block;flex-shrink:0;box-shadow:0 0 8px rgba(212,180,106,.6)"></i> “To be truly free, one must master fate, not escape it.” <i style="width:5px;height:5px;background:var(--gold);border-radius:50%;display:inline-block;flex-shrink:0"></i> “The path of demons is persistence, not cruelty.” <i style="width:5px;height:5px;background:var(--gold);border-radius:50%;display:inline-block;flex-shrink:0"></i> “When you stare long enough into the abyss, the abyss refines Gu.”</span>
+    </div>
+    <div class="belt-shine"></div>
+  </div>
+
+  <!-- SANCTUM - formal elegant -->
+  <section id="sanctum" class="section reveal">
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:26px">
+      <div class="sec-label">Sanctum • A Philological Restoration — ri.theomniarch.com.ng</div>
+      <h2 class="sec-title" style="font-size:clamp(26px,4.4vw,44px)">A translation <em>rendered</em><br>with reverence and rigour</h2>
+      <p class="sec-desc" style="max-width:58ch">The Reverend Insanity translation, silent since 2019, restored with fidelity to Gu Zhen Ren's philosophical architecture.</p>
+    </div>
+    <div class="sanctum">
+      <div class="sanctum-left">
+        <h3>The path of Gu<br>is the path of<br><em>refinement</em></h3>
+        <p><span style="color:#fff;font-weight:500">Fang Yuan's is not a story of heroism but of perseverance against fate</span> — five hundred years reversed through the Spring Autumn Cicada, Gu as the embodiment of law, emotion, and destiny.<br><br><span style="color:#fff;font-weight:500">Three chapters are typeset; Volume I, “The Demonic Nature Never Changes,” is at the bench.</span> Not with haste — with devotion.</p>
+        <div class="progress-wrap">
+          <div class="progress-head"><span>Bench Progress • Volume I</span><b>3 / 2,334</b></div>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <div class="progress-meta"><span>魔性不改 • The Demonic Nature Never Changes</span><span>Chapter IV at the bench</span></div>
+          <div class="chapter-row">
+            <a href="https://ri.theomniarch.com.ng/chapter-1" target="_blank" class="chapter-card"><div class="ch-num">01</div><div class="ch-info"><div class="ch-title">Though The Flesh Perish, The Demonic Heart Knows No Regret</div><div class="ch-sub">Chapter I • Published</div></div><div class="ch-arrow">↗</div></a>
+            <a href="https://ri.theomniarch.com.ng/chapter-2" target="_blank" class="chapter-card"><div class="ch-num">02</div><div class="ch-info"><div class="ch-title">Reversing Time, Five Hundred Years Of Enlightenment</div><div class="ch-sub">Chapter II • Spring Autumn Cicada</div></div><div class="ch-arrow">↗</div></a>
+            <a href="https://ri.theomniarch.com.ng/chapter-3" target="_blank" class="chapter-card"><div class="ch-num">03</div><div class="ch-info"><div class="ch-title">Kindly Go Play With Your Own Balls</div><div class="ch-sub">Chapter III • Moonlight Gu • Liquor Worm</div></div><div class="ch-arrow">↗</div></a>
+          </div>
+        </div>
+      </div>
+      <div class="sanctum-right">
+        <a href="https://ri.theomniarch.com.ng/" target="_blank" class="s-card cover">
+          <span class="s-tag">Live Site • Cover</span>
+          <img src="https://ri.theomniarch.com.ng/cover.jpg" alt="RI Cover" width="800" height="1100" loading="lazy" decoding="async"><div class="inner" style="position:relative;z-index:2"><div style="width:38px;height:38px;border:1px dashed rgba(255,255,255,.38);border-radius:10px;display:flex;align-items:center;justify-content:center;margin:0 auto;color:#fff;background:rgba(0,0,0,.16)">📖</div><div class="b-label" style="color:#fff">Cover Container</div><div class="b-size" style="color:rgba(255,255,255,.56)">800×1100 • Lead →</div></div>
+          <div style="position:absolute;bottom:12px;left:14px;right:14px;z-index:3;color:#fff"><strong style="font-family:'Syne',sans-serif;font-size:13px;letter-spacing:-.03em;display:block">Reverend Insanity</strong><span style="font-family:'JetBrains Mono',monospace;font-size:9px;opacity:.58">Gu Zhen Ren • Elegant typesetting</span></div>
+        </a>
+        <a href="https://ri.theomniarch.com.ng/#chapters" target="_blank" class="s-card small"><span class="s-tag">IV — At the Bench</span><div class="inner"><div class="b-icon">◧</div><div class="b-label">Ch. IV Preview</div><div class="b-size">600×600</div></div></a>
+        <a href="https://thelegendsofrenzu.theomniarch.com.ng/" target="_blank" class="s-card small" style="background:#FCFCF9;color:#000;border-color:#FCFCF9"><div class="inner"><div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;line-height:1.1;text-align:center">“Hope is<br>the one Gu<br>Fate cannot kill.”</div><div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;opacity:.42;margin-top:8px;text-align:center">— Ren Zu • Lead to companion →</div></div></a>
+        <a href="#renzu" class="s-card wide"><span class="s-tag">Companion Scripture • 44 Parables</span><div class="inner"><div class="b-icon" style="width:auto;padding:0 12px">人祖传</div><div class="b-label">The Legends of Ren Zu</div><div class="b-size">900×410 • Lead to Ren Zu Gateway ↓</div></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="renzu" class="section reveal" style="background:rgba(255,255,255,.009);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="sec-label">人祖传 • Companion • A measured introduction</div>
+    <h2 class="sec-title">A door to <em>Ren Zu</em></h2>
+    <p class="sec-desc">Four parables here; the other forty live in the Reader, with narration and the Daoist Codex.</p>
+    <div class="renzu-gateway">
+      <a href="https://thelegendsofrenzu.theomniarch.com.ng/" target="_blank" class="rz-card rz1"><div class="rz-top"><span class="rz-num">01</span><span class="rz-arc">Hope • Inaugural</span></div><div class="rz-title">Hope Gu — <em>the light that returns</em></div><div class="rz-excerpt">In the primordial wilderness, Hope appears as a faint luminescence — the sole Gu that endures beyond despair.</div><div class="rz-tags"><span class="rz-tag">hope</span><span class="rz-tag">44 • interactive</span></div></a>
+      <a href="https://thelegendsofrenzu.theomniarch.com.ng/" target="_blank" class="rz-card rz2"><div class="rz-top"><span class="rz-num">12</span><span class="rz-arc">Life & Death</span></div><div class="rz-title">Verdant Great Sun <em>ascends and falls</em></div><div class="rz-excerpt">A father's lament opens the Road of Life and Death — where fate reveals itself as a path, not a barrier.</div><div class="rz-tags"><span class="rz-tag">fate</span><span class="rz-tag">death</span></div></a>
+      <a href="https://thelegendsofrenzu.theomniarch.com.ng/" target="_blank" class="rz-card rz3"><div class="rz-top"><span class="rz-num">28</span><span class="rz-arc">Miniman</span></div><div class="rz-title">Miniman <em>in a well</em></div><div class="rz-excerpt">Boundless Forest Samsara discovers that the horizon itself may be but the rim of a well.</div><div class="rz-tags"><span class="rz-tag">time</span><span class="rz-tag">ordinary</span></div></a>
+      <a href="https://thelegendsofrenzu.theomniarch.com.ng/" target="_blank" class="rz-card rz4" style="background:#FCFCF9;color:#000;border-color:#FCFCF9"><div class="rz-top"><span class="rz-num" style="background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.10);color:#000">+40</span><span class="rz-arc" style="color:rgba(0,0,0,.38)">Proceed to the live archive</span></div><div class="rz-title" style="color:#000">The Complete Forty-Four <em>→</em></div><div class="rz-excerpt" style="color:rgba(0,0,0,.52)">The full compendium with interlinear narration and philosophical annotation.</div><div class="rz-tags"><span class="rz-tag" style="background:#000;color:#fff;border-color:#000">Open Reader ↗</span></div></a>
+    </div>
+  </section>
+
+  <section id="books" class="section books-section reveal">
+    <div class="sec-label">Library • Works of Enduring Stature</div>
+    <h2 class="sec-title">Works of <em>enduring</em> stature</h2>
+    <p class="sec-desc">Select a volume — each unfolds into an engineered lineage. Rating at the root; lineage beneath.</p>
+    <div class="books-grid">
+      <a href="#book-karamazov" class="book-card bk1"><div class="book-cover"><img src="assets/images/brothers-karamazov-portrait-800.webp" srcset="assets/images/brothers-karamazov-portrait-800.webp 800w, assets/images/brothers-karamazov-portrait-1200.webp 1200w" sizes="(max-width:700px) 94vw, 360px" alt="The Brothers Karamazov" width="800" height="1147" loading="lazy" decoding="async" style="object-position:center 32%;object-fit:cover"><div class="book-spine">THE BROTHERS KARAMAZOV</div><div class="book-meta"><strong>THE BROTHERS KARAMAZOV</strong><span>Fyodor Dostoevsky • 1880 • Presently Reading</span></div></div><div class="book-body"><div class="book-title">The Brothers <em>Karamazov</em> — 10/10</div><div class="book-desc">The murder of Fyodor Karamazov and the trial of faith itself.</div><div class="book-footer"><span>View lineage ↓</span><span class="book-rating">10</span></div></div></a>
+      <a href="#book-lotm" class="book-card bk2"><div class="book-cover"><img src="assets/images/lotm-thumbnail-portrait-800.webp" srcset="assets/images/lotm-thumbnail-portrait-800.webp 800w, assets/images/lotm-thumbnail-portrait-1200.webp 1200w" sizes="(max-width:700px) 94vw, 400px" alt="Lord of the Mysteries — the veil and the tentacles" width="800" height="1147" loading="lazy" decoding="async" style="object-position:center 32%;object-fit:cover"><div class="book-meta"><strong>LORD OF THE MYSTERIES</strong><span>Cuttlefish • Steampunk • Tarot</span></div></div><div class="book-body"><div class="book-title">Lord of the <em>Mysteries</em> — The Fool's Sequence</div><div class="book-desc">Klein Moretti and the Tarot Club; twenty-two pathways.</div><div class="book-footer"><span>22 Pathways →</span><span class="book-rating">9.8</span></div></div></a>
+      <a href="#book-mrrobot" class="book-card bk4" style="grid-column:span 5"><div class="book-cover" style="background:#000;display:flex;align-items:center;justify-content:center;position:relative"><div style="font-family:'JetBrains Mono',monospace;font-size:42px;letter-spacing:-.06em;font-weight:700;color:#E5383B;transform:skew(-6deg)">mr. robot</div><div style="position:absolute;bottom:10px;left:10px;right:10px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.48);text-align:center">USA Network • 2015 • fsociety</div><div class="book-meta" style="left:10px"><strong>MR. ROBOT</strong><span>Sam Esmail • My other peak</span></div></div><div class="book-body"><div class="book-title">Mr. Robot — <em>Control is an illusion</em></div><div class="book-desc">Elliot Alderson and the architecture of systems.</div><div class="book-footer"><span>View network →</span><span class="book-rating">10</span></div></div></a>
+      <a href="#book-reverend" class="book-card" style="grid-column:span 7;background:radial-gradient(500px 300px at 50% 0%, rgba(255,255,255,.06), transparent 60%), #0F0F12;border-color:rgba(212,180,106,.18)"><div class="book-cover" style="background:transparent;display:flex;align-items:center;justify-content:center;aspect-ratio:3/2.2"><div style="text-align:center;padding:24px"><div style="width:72px;height:72px;border-radius:50%;overflow:hidden;margin:0 auto 12px;border:1px solid rgba(212,180,106,.22)"><img src="assets/images/omni-circular-gold-192.webp" alt="Omni" width="72" height="72" loading="lazy"></div><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:20px;letter-spacing:-.04em">REVEREND<br>INSANITY</div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;opacity:.38;margin-top:6px">Gu Zhen Ren • 2334 ch • Translation Sanctum →</div></div><div class="book-meta"><strong>REVEREND INSANITY</strong><span>Gu Zhen Ren • 5 centuries, one cicada</span></div></div><div class="book-body"><div class="book-title">Reverend <em>Insanity</em> — Translation Sanctum</div><div class="book-desc">Enter the codex. Below: eleven visions — tap any to enter its world.</div><div class="book-footer"><span>9.9 • Gu Codex →</span><span class="book-rating">11 ↓</span></div></div></a>
+    </div>
+
+    <!-- Reverend Insanity — Eleven Visions Slider (library main) -->
+    <div class="ri-worlds" id="riWorlds">
+      <div class="ri-worlds-head">
+        <h3>Reverend Insanity — <em>Eleven Visions</em></h3>
+        <p>Centre-cropped, expanded, watermark-free. Tap a vision — animated lore inside.</p>
+        <div class="ri-progress"><div class="ri-progress-bar" id="riProgressBar"></div></div>
+      </div>
+      <div class="ri-slider-wrap">
+        <button class="ri-nav prev" id="riPrev" aria-label="Previous">←</button>
+        <div class="ri-slider" id="riSlider">
+          <div class="ri-track" id="riTrack">
+            <!-- 1 Sovereign -->
+            <a href="#ri-sovereign" class="ri-card">
+              <div class="ri-card-img"><img src="assets/images/ri/clean/9b3b597763d1da85313bf7ee62f538fa-800.webp" srcset="assets/images/ri/clean/9b3b597763d1da85313bf7ee62f538fa-800.webp 800w, assets/images/ri/clean/9b3b597763d1da85313bf7ee62f538fa-1600.webp 1600w" sizes="(max-width:760px) 94vw, 45vw" loading="lazy" decoding="async" alt="Sovereign Immortal Body - Fairy in Red Cape" width="1600" height="700"><span class="ri-card-badge">01 • Sovereign • HQ</span></div>
+              <div class="ri-card-body">
+                <div class="ri-card-kicker"><i></i> Ch. 1019 • Length: 1 ch • 5.2k words • 18 min</div>
+                <div class="ri-card-title">Sovereign <em>Immortal</em><br>Body</div>
+                <div class="ri-card-nick"><span></span> Fairy in Red Cape</div>
+                <p class="ri-card-desc">The red cape lifts toward heaven — Fang Yuan, after Lang Ya’s refinement, steps into the sovereign immortal body. Non-conflicting dao marks; every path welcome. The house that never refuses a guest. This is how freedom is forged.</p>
+                <div class="ri-card-cta"><span class="enter">Enter World →</span><span class="meta">1600×700 HQ • Expanded</span></div>
+              </div>
+            </a>
+            <!-- 2 Bear -->
+            <a href="#ri-bear" class="ri-card">
+              <div class="ri-card-img"><img src="assets/images/ri/clean/Chapter_151-800.webp" srcset="assets/images/ri/clean/Chapter_151-800.webp 800w, assets/images/ri/clean/Chapter_151-1600.webp 1600w" sizes="(max-width:760px) 94vw, 45vw" loading="lazy" decoding="async" alt="Bear scene - Fang Yuan and the enslaved bear" width="1805" height="1016"><span class="ri-card-badge">02 • Bear Scene • HQ</span></div>
+              <div class="ri-card-body">
+                <div class="ri-card-kicker"><i></i> Ch. 151–152 • Length: 2 ch • 7.1k words • 24 min</div>
+                <div class="ri-card-title">The Bear <em>of Jade</em></div>
+                <div class="ri-card-nick"><span></span> Shackled Cage • Yao Le</div>
+                <p class="ri-card-desc">“Because the wolf tide made wild bears scarce, it took time.” The dark cave, the tied girl, the drooling black beast — Fang Yuan trades a life for rank three. The most infamous refinement on Qing Mao Mountain.</p>
+                <div class="ri-card-cta"><span class="enter">Enter World →</span><span class="meta">1805×1016 HQ • ullaseu</span></div>
+              </div>
+            </a>
+            <!-- 3 Bloody Introduction -->
+            <a href="#ri-bloodintro" class="ri-card">
+              <div class="ri-card-img"><img src="assets/images/ri/clean/026f79e335ad873fbf84859caccac3d1e40ef5f9-800.webp" srcset="assets/images/ri/clean/026f79e335ad873fbf84859caccac3d1e40ef5f9-800.webp 800w, assets/images/ri/clean/026f79e335ad873fbf84859caccac3d1e40ef5f9-1600.webp 1600w" sizes="(max-width:760px) 94vw, 45vw" loading="lazy" decoding="async" alt="Bloody Introduction - Fang Yuan in green robe" width="1600" height="900"><span class="ri-card-badge">03 • Bloody Introduction • HQ</span></div>
+              <div class="ri-card-body">
+                <div class="ri-card-kicker"><i></i> Ch. 1–10 • Length: 10 ch • ~18k words • Intro</div>
+                <div class="ri-card-title">Bloody <em>Introduction</em></div>
+                <div class="ri-card-nick"><span></span> The Trail That Teaches</div>
+                <p class="ri-card-desc">Green robe stained, eye bleeding — the world introduction is not a preface but a wound. This is the bloody thesis Gu Zhen Ren opens with: Fang Yuan returns not as hero, but as a debt the world must pay.</p>
+                <div class="ri-card-cta"><span class="enter">Enter World →</span><span class="meta">1600×900 HQ • HQ 4K • Centre-cropped</span></div>
+              </div>
+            </a>
+            <!-- 4 Fate Gu Destruction -->
+            <a href="#ri-fate" class="ri-card">
+              <div class="ri-card-img"><img src="assets/images/ri/clean/9b5411a7f5deea9833b484eca90423dc-800.webp" srcset="assets/images/ri/clean/9b5411a7f5deea9833b484eca90423dc-800.webp 800w, assets/images/ri/clean/9b5411a7f5deea9833b484eca90423dc-1600.webp 1600w" sizes="(max-width:760px) 94vw, 45vw" loading="lazy" decoding="async" alt="Fate Gu destruction - threads shattering" width="1600" height="736"><span class="ri-card-badge">04 • Fate, Shattered • HQ</span></div>
+              <div class="ri-card-body">
+                <div class="ri-card-kicker"><i></i> Ch. 1960 • Length: 1 ch • 6.4k words • Epic</div>
+                <div class="ri-card-title">Fate Gu, <em>Shattered</em></div>
+                <div class="ri-card-nick"><span></span> Threads of Heaven</div>
+                <p class="ri-card-desc">The cape still red, but the air is webbed with fate. Under Heaven Overseeing Tower, Fang Yuan and allies rip the invisible threads — destiny tears like silk. Fate Gu, broken. From here, humans choose.</p>
+                <div class="ri-card-cta"><span class="enter">Enter World →</span><span class="meta">1600×736 HQ • Threads</span></div>
+              </div>
+            </a>
+            <!-- 5 River Perseverance - I have once screamed -->
+            <a href="#ri-perseverance" class="ri-card">
+              <div class="ri-card-img"><img src="assets/images/ri/clean/8fe24550624517c5b2b3ba52f92a9b1d-800.webp" srcset="assets/images/ri/clean/8fe24550624517c5b2b3ba52f92a9b1d-800.webp 800w, assets/images/ri/clean/8fe24550624517c5b2b3ba52f92a9b1d-1600.webp 1600w" sizes="(max-width:760px) 94vw, 45vw" loading="lazy" decoding="async" alt="River Perseverance - I have once screamed" width="1600" height="733"><span class="ri-card-badge">05 • Perseverance • HQ</span></div>
+              <div class="ri-card-body">
+                <div class="ri-card-kicker"><i></i> Ch. 1285 • Length: 1 ch • 5.6k words • Peak</div>
+                <div class="ri-card-title">“I have once <em>screamed</em>”</div>
+                <div class="ri-card-nick"><span></span> Perseverance Gu • Reverse Flow River</div>
+                <p class="ri-card-desc">“I had once screamed, gradually, I lost my voice. I had once cried, gradually, I lost my tears…” — the popular river scene on Reverse Flow River, where perseverance itself becomes a Gu. Fang Yuan moves expressionless while all else drown in memory.</p>
+                <div class="ri-card-cta"><span class="enter">Read Perseverance →</span><span class="meta">1600×733 HQ • Reverse Flow</span></div>
+              </div>
+            </a>
+            <!-- 6 Blue Dragon Whale -->
+            <a href="#ri-bluedragon" class="ri-card">
+              <div class="ri-card-img"><img src="assets/images/ri/clean/9328518319629eefd5b947a4c8c6af53-800.webp" srcset="assets/images/ri/clean/9328518319629eefd5b947a4c8c6af53-800.webp 800w, assets/images/ri/clean/9328518319629eefd5b947a4c8c6af53-1600.webp 1600w" sizes="(max-width:760px) 94vw, 45vw" loading="lazy" decoding="async" alt="Blue Dragon Whale Arc" width="1600" height="754"><span class="ri-card-badge">06 • Blue Dragon Whale • HQ</span></div>
+              <div class="ri-card-body">
+                <div class="ri-card-kicker"><i></i> Ch. 672 • 1890–1904 • Length: ~14 ch • Grotto</div>
+                <div class="ri-card-title">Blue Dragon <em>Whale</em></div>
+                <div class="ri-card-nick"><span></span> Living Grotto-Heaven</div>
+                <p class="ri-card-desc">Paradise Earth’s whale — a swimming grotto-heaven with Merit Obelisk inside. You called this Kodoku before — corrected: this is the Blue Dragon Whale Arc. Fang Yuan plunders even the dirt, the whale carries a world.</p>
+                <div class="ri-card-cta"><span class="enter">Enter Whale →</span><span class="meta">1600×754 HQ • Paradise Earth</span></div>
+              </div>
+            </a>
+            <!-- 7 Sea of Blood Skull -->
+            <a href="#ri-bloodsea" class="ri-card">
+              <div class="ri-card-img"><img src="assets/images/ri/clean/cf24154a8a479e63cdeb838444b120df-800.webp" srcset="assets/images/ri/clean/cf24154a8a479e63cdeb838444b120df-800.webp 800w, assets/images/ri/clean/cf24154a8a479e63cdeb838444b120df-1600.webp 1600w" sizes="(max-width:760px) 94vw, 45vw" loading="lazy" decoding="async" alt="Sea of blood skull" width="1600" height="1066"><span class="ri-card-badge">07 • Sea of Blood • HQ</span></div>
+              <div class="ri-card-body">
+                <div class="ri-card-kicker"><i></i> Ch. ~180–250 • Length: 3 ch • Blood Path</div>
+                <div class="ri-card-title">Sea of <em>Blood</em></div>
+                <div class="ri-card-nick"><span></span> Skull Cup in a Red Sea</div>
+                <p class="ri-card-desc">He stands waist-deep in a sea of blood, skull raised, red tendrils drinking the sky. This is not Vol.1’s toast — this is the blood path immersion where Fang Yuan learns that blood, like fate, can be refined into a sea.</p>
+                <div class="ri-card-cta"><span class="enter">Enter Blood Sea →</span><span class="meta">1600×1066 HQ • Skull</span></div>
+              </div>
+            </a>
+            <!-- 8 Bai Ning Bing -->
+            <a href="#ri-bainingbing" class="ri-card">
+              <div class="ri-card-img"><img src="assets/images/ri/clean/57d8a152cc008e31f32562df2171fcbe-800.webp" srcset="assets/images/ri/clean/57d8a152cc008e31f32562df2171fcbe-800.webp 800w, assets/images/ri/clean/57d8a152cc008e31f32562df2171fcbe-1600.webp 1600w" sizes="(max-width:760px) 94vw, 45vw" loading="lazy" decoding="async" alt="Bai Ning Bing betrayal - Three Kings" width="1600" height="1600"><span class="ri-card-badge">08 • Three Kings • HQ</span></div>
+              <div class="ri-card-body">
+                <div class="ri-card-kicker"><i></i> Ch. 406–414 • Length: 8 ch • Frost</div>
+                <div class="ri-card-title">Bai Ning Bing’s <em>Betrayal</em></div>
+                <div class="ri-card-nick"><span></span> Frost Sword Through Fang Yuan</div>
+                <p class="ri-card-desc">The inheritance hall, the promise, then ice. Bai Ning Bing drives frost through Fang Yuan — Yang rupture, trust severed. Northern Dark Ice Soul bows to no one.</p>
+                <div class="ri-card-cta"><span class="enter">Enter World →</span><span class="meta">1600×1600 HQ • Frost</span></div>
+              </div>
+            </a>
+            <!-- 9 Northern Plain Surrender -->
+            <a href="#ri-surrender" class="ri-card">
+              <div class="ri-card-img"><img src="assets/images/ri/clean/465528c2aac431b0188614c1578adeec-800.webp" srcset="assets/images/ri/clean/465528c2aac431b0188614c1578adeec-800.webp 800w, assets/images/ri/clean/465528c2aac431b0188614c1578adeec-1600.webp 1600w" sizes="(max-width:760px) 94vw, 45vw" loading="lazy" decoding="async" alt="Northern Plain surrender - golden dusk silhouette" width="1600" height="1600"><span class="ri-card-badge">09 • Northern Plain • HQ</span></div>
+              <div class="ri-card-body">
+                <div class="ri-card-kicker"><i></i> Ch. 1249–1260 • Length: 11 ch • Gold</div>
+                <div class="ri-card-title">Surrender <em>at Dusk</em></div>
+                <div class="ri-card-nick"><span></span> Golden Clouds • Lone Silhouette</div>
+                <p class="ri-card-desc">The plain burns gold, clouds torn by war. Fang Yuan, outnumbered, kneels? No — he surrenders the battle to win the war. Famous northern plain arc where submission is strategy.</p>
+                <div class="ri-card-cta"><span class="enter">Enter World →</span><span class="meta">1600×1600 HQ • Dusk</span></div>
+              </div>
+            </a>
+            <!-- 10 Kodoku Studio -->
+            <a href="#ri-kodoku" class="ri-card">
+              <div class="ri-card-img"><img src="assets/images/ri/clean/Expand_remove_black_9f3e795909-800.webp" srcset="assets/images/ri/clean/Expand_remove_black_9f3e795909-800.webp 800w, assets/images/ri/clean/Expand_remove_black_9f3e795909-1600.webp 1600w" sizes="(max-width:760px) 94vw, 45vw" loading="lazy" decoding="async" alt="Kodoku Studio manhua - face in comics" width="1600" height="913"><span class="ri-card-badge">10 • Kodoku Studio • HQ</span></div>
+              <div class="ri-card-body">
+                <div class="ri-card-kicker"><i></i> Community • Length: Ongoing • Manhua</div>
+                <div class="ri-card-title">Kodoku <em>Studio</em></div>
+                <div class="ri-card-nick"><span></span> The Face in Comics</div>
+                <p class="ri-card-desc">The manhua that kept the flame alive. Kodoku Studio’s comic face — white hair, red eyes, blood aura — fan-made, canon-feeling, peerless. Corrected from 932: this is the true Kodoku face.</p>
+                <div class="ri-card-cta"><span class="enter">Appreciate →</span><span class="meta">1600×913 HQ • M removed</span></div>
+              </div>
+            </a>
+            <!-- 11 Winged -->
+            <a href="#ri-winged" class="ri-card">
+              <div class="ri-card-img"><img src="assets/images/ri/clean/697f116d646b5d46dda6d5b2c06abeff-800.webp" srcset="assets/images/ri/clean/697f116d646b5d46dda6d5b2c06abeff-800.webp 800w, assets/images/ri/clean/697f116d646b5d46dda6d5b2c06abeff-1600.webp 1600w" sizes="(max-width:760px) 94vw, 45vw" loading="lazy" decoding="async" alt="Winged calamity" width="1600" height="1600"><span class="ri-card-badge">11 • Winged Calamity • HQ</span></div>
+              <div class="ri-card-body">
+                <div class="ri-card-kicker"><i></i> Ch. 1800+ • Length: — • Wings</div>
+                <div class="ri-card-title">Wings <em>Unfurled</em></div>
+                <div class="ri-card-nick"><span></span> Calamity Above the Fort</div>
+                <p class="ri-card-desc">The green-winged descent shatters the fortress. Gu immortals look up — a silhouette that makes foundations tremble. The demon is not bound to ground.</p>
+                <div class="ri-card-cta"><span class="enter">Enter World →</span><span class="meta">1600×1600 HQ • Expanded</span></div>
+              </div>
+            </a>
+
+          </div>
+        </div>
+        <button class="ri-nav next" id="riNext" aria-label="Next">→</button>
+      </div>
+      <div class="ri-dots" id="riDots"></div>
+      <div class="ri-mini-strip" id="riMini"></div>
+    </div>
+  </section>
+  <section id="portfolio" class="portfolio-break reveal">
+    <div class="plane top"></div><div class="plane bottom"></div>
+    <div class="gold-card">
+      <div class="gold-card-label">The Workshop</div>
+      <h3>Port<em>folio</em></h3>
+      <p>A forthcoming world — commissions, covers, and craft. The gilt card leads there first.</p>
+      <a href="#portfolio-page">Enter Portfolio →</a>
+    </div>
+  </section>
+
+  <section id="youtube" class="section youtube-section reveal">
+    <div class="helix-head">
+      <div><div class="sec-label">YouTube • @GodofPeakFiction</div><h2 class="sec-title">Peak Fiction<br><em>Helix</em></h2></div>
+      <p class="sec-desc">Ten essays on a helical track. Drag to spin — or let it turn itself.</p>
+    </div>
+    <div style="padding:0 0 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <div class="helix-controls"><button class="helix-btn active" id="btnSlow">Slow</button><button class="helix-btn" id="btnFast">Fast</button><button class="helix-btn" id="btnPause">⏸︎ Pause</button></div>
+      <span class="helix-hint"><i></i> Drag to spin</span>
+      <a href="https://www.youtube.com/@GodofPeakFiction" target="_blank" style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.46);text-decoration:underline">Open @GodofPeakFiction ↗</a>
+    </div>
+    <div class="helix-viewport" id="helixViewport">
+      <div style="position:absolute;inset:0;pointer-events:none;opacity:.09"><svg viewBox="0 0 1200 500" preserveAspectRatio="none" style="width:100%;height:100%"><path d="M -100 250 Q 150 92 300 250 T 600 250 T 900 250 T 1300 250" stroke="rgba(255,255,255,.12)" stroke-width="1.8" fill="none" stroke-dasharray="8 12"/><path d="M -100 262 Q 150 104 300 262 T 600 262 T 900 262 T 1300 262" stroke="rgba(255,255,255,.06)" stroke-width="1.2" fill="none"/></svg></div>
+      <div class="helix-rail"></div><div class="helix" id="helix"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px"><div style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center"><div style="font-size:12px;color:rgba(255,255,255,.42)"><strong style="color:#fff">Broader exploration:</strong> Helix is the ride; the archive below is the map. <a href="#youtube-archive" style="color:#fff;text-decoration:underline">View archive ↓</a></div><span style="font-family:'JetBrains Mono',monospace;font-size:10px;background:#fff;color:#000;padding:7px 12px;border-radius:999px;font-weight:700">16:9 • Monochrome</span></div></div>
+  </section>
+
+  <section id="youtube-archive" class="section reveal">
+    <div class="sec-label">YouTube Archive</div>
+    <h2 class="sec-title">Video <em>Archive</em></h2>
+    <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:18px">
+      <a href="https://www.youtube.com/@GodofPeakFiction" target="_blank" style="grid-column:span 7;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;min-height:220px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:18px"><div style="width:46px;height:46px;border:1px dashed rgba(255,255,255,.12);border-radius:10px;display:flex;align-items:center;justify-content:center">▶</div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase">Featured Essay — 16:9</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.26)">Watch on YouTube</div><span style="position:absolute;top:12px;left:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#fff;font-family:'JetBrains Mono',monospace;font-size:8px;padding:5px 8px;border-radius:999px">Featured • 14:22</span></a>
+      <a href="https://www.youtube.com/@GodofPeakFiction" target="_blank" style="grid-column:span 5;background:var(--surface);border:1px solid var(--line);border-radius:14px;min-height:220px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;position:relative"><span style="position:absolute;top:12px;left:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);color:#fff;font-family:'JetBrains Mono',monospace;font-size:8px;padding:5px 8px;border-radius:999px">Ren Zu • 11:48</span><div style="width:36px;height:36px;border:1px dashed rgba(255,255,255,.12);border-radius:10px;display:flex;align-items:center;justify-content:center">◎</div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:10px;letter-spacing:.1em">Ren Zu Deep Dive</div></a>
+      <a href="https://www.youtube.com/@GodofPeakFiction" target="_blank" style="grid-column:span 4;background:var(--surface);border:1px solid var(--line);border-radius:14px;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><div style="width:32px;height:32px;border:1px dashed rgba(255,255,255,.12);border-radius:8px;display:flex;align-items:center;justify-content:center">◧</div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:10px">Lore</div></a>
+      <a href="https://www.youtube.com/@GodofPeakFiction" target="_blank" style="grid-column:span 4;background:var(--surface);border:1px solid var(--line);border-radius:14px;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><div style="width:32px;height:32px;border:1px dashed rgba(255,255,255,.12);border-radius:8px;display:flex;align-items:center;justify-content:center">◧</div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:10px">Philosophy</div></a>
+      <a href="https://www.youtube.com/@GodofPeakFiction" target="_blank" style="grid-column:span 4;background:var(--surface);border:1px solid var(--line);border-radius:14px;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><div style="width:32px;height:32px;border:1px dashed rgba(255,255,255,.12);border-radius:8px;display:flex;align-items:center;justify-content:center">◧</div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:10px">Peak Fiction</div></a>
+    </div>
+  </section>
+
+  <section id="connect" class="section reveal" style="background:rgba(255,255,255,.009);border-top:1px solid var(--line)">
+    <div class="sec-label">Connect</div>
+    <h2 class="sec-title">Follow the <em>mask</em></h2>
+    <p class="sec-desc">Discord, TikTok, YouTube — the archive, wherever you already are.</p>
+    <div class="connect-grid">
+      <a href="https://discord.gg/UgwTKn4sQf" target="_blank" class="social-card" style="background:linear-gradient(135deg,#0F0F12 0%,#1A1A2E 100%);border-color:rgba(88,101,242,.14)"><div class="social-top"><div class="social-icon discord">◈</div><div class="social-arrow">↗</div></div><div><div class="social-name">Discord — The Sanctum</div><div class="social-handle">discord.gg/UgwTKn4sQf</div></div><div class="social-desc">Talk chapters, translations, and the long game with the readers of the archive.</div><div class="social-preview"><div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.6">discord.gg/UgwTKn4sQf</div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:11px;margin-top:8px">Join the Sanctum →</div></div></a>
+      <a href="https://www.tiktok.com/@GodOfPeakFiction" target="_blank" class="social-card"><div class="social-top"><div class="social-icon">♪</div><div class="social-arrow">↗</div></div><div><div class="social-name">TikTok — The Shrine</div><div class="social-handle">@GodOfPeakFiction</div></div><div class="social-desc">Short arguments and chapter drops, vertical.</div><div class="social-preview tiktok"><div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.6">@GodOfPeakFiction</div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:11px;margin-top:8px">Watch the drops →</div></div></a>
+      <a href="https://www.youtube.com/@GodofPeakFiction" target="_blank" class="social-card"><div class="social-top"><div class="social-icon">▶</div><div class="social-arrow">↗</div></div><div><div class="social-name">YouTube — The Helix</div><div class="social-handle">@GodofPeakFiction</div></div><div class="social-desc">Essays and deep dives — the home channel.</div><div class="social-preview"><div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.6">@GodofPeakFiction</div><div style="font-family:'Inter',sans-serif;font-weight:700;font-size:11px;margin-top:8px">Open the channel →</div></div></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div><div class="footer-brand"><div class="footer-logo"><img src="assets/images/omni-circular-gold-192.webp" alt="The Omniarch" width="46" height="46" loading="lazy"></div><div><strong>THE OMNIARCH</strong><span>Formal Archive • theomniarch.com.ng</span></div></div><div style="margin-top:14px;display:flex;gap:8px"><a href="https://discord.gg/UgwTKn4sQf" target="_blank" class="social-icon discord" style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px">◈</a><a href="https://www.youtube.com/@GodofPeakFiction" target="_blank" style="width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px">▶</a><a href="https://www.tiktok.com/@GodOfPeakFiction" target="_blank" style="width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px">♪</a></div></div>
+  <div class="footer-cols"><div class="footer-col"><h5>Doors</h5><a href="https://ri.theomniarch.com.ng/" target="_blank">RI Sanctum →</a><a href="https://thelegendsofrenzu.theomniarch.com.ng/" target="_blank">Ren Zu Reader →</a><a href="#books">Library →</a></div><div class="footer-col"><h5>Worlds</h5><a href="#portfolio">Portfolio (Gold) →</a><a href="#youtube">Helix →</a><a href="#connect">Connect →</a></div><div class="footer-col"><h5>Peak Fiction</h5><a href="https://www.youtube.com/@GodofPeakFiction" target="_blank">YouTube</a><a href="https://www.tiktok.com/@GodOfPeakFiction" target="_blank">TikTok</a><a href="https://discord.gg/UgwTKn4sQf" target="_blank">Discord</a></div></div>
+</footer>
+<div class="footer-bottom"><span>© 2026 THE OMNIARCH — theomniarch.com.ng</span><span>All Peak Fiction Is Meant To Be Appreciated.</span></div>
+
+<!-- BOOK PAGES -->
+<section id="book-karamazov" class="page-overlay"><div class="page-inner"><div class="page-top"><a href="#books" class="page-back">← Back to Library</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">The Brothers Karamazov • 10/10</span></div><div class="book-universe"><div class="universe-header"><div class="universe-cover"><img src="assets/images/brothers-karamazov-1600.webp" srcset="assets/images/brothers-karamazov-1600.webp 1600w, assets/images/brothers-karamazov.webp 3048w" sizes="(max-width:900px) 100vw, 520px" alt="Brothers Karamazov" width="3048" height="2160" loading="lazy" decoding="async"></div><div class="universe-info"><h2>The Brothers<br><em>Karamazov</em></h2><p>Fyodor Dostoevsky's final novel — the murder of Fyodor Pavlovich and the examination of faith, doubt, and parricide through four sons. A work of profound psychological and moral architecture, presently in reading.</p><div class="universe-meta"><span class="rating">★ 10/10 • Root</span><span>840 pages • 12 Books • 1880</span><span>Faith • Doubt • Justice</span></div></div></div><div class="tree"><div class="tree-label">Lineage — The Karamazovs • Spread on scroll</div><div class="tree-grid"><div class="tree-node root"><div style="display:flex;gap:12px;align-items:center"><div class="tree-avatar">F</div><div><div class="tree-name">Fyodor Pavlovich Karamazov</div><div class="tree-role">Patriarch • Aged 55 • Sin incarnate</div></div><div style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700">★ 10</div></div><div class="tree-desc">Buffoon and libertine, father to four sons by three mothers. His death is the axis upon which the novel turns.</div></div><div class="tree-node"><div style="display:flex;gap:10px;align-items:center"><div class="tree-avatar">D</div><div><div class="tree-name">Dmitri • Mitya</div><div class="tree-role">The Sensualist • 28</div></div></div><div class="tree-desc">Impassioned, honour-bound, and under suspicion. “When I fall into the abyss, I go straight into it.”</div></div><div class="tree-node"><div style="display:flex;gap:10px;align-items:center"><div class="tree-avatar">I</div><div><div class="tree-name">Ivan</div><div class="tree-role">The Intellectual • 24</div></div></div><div class="tree-desc">Author of “The Grand Inquisitor”; tormented by the proposition that without God, all is permitted.</div></div><div class="tree-node"><div style="display:flex;gap:10px;align-items:center"><div class="tree-avatar">A</div><div><div class="tree-name">Alexei • Alyosha</div><div class="tree-role">The Spiritual • 20</div></div></div><div class="tree-desc">Disciple of Elder Zosima; the quiet centre who seeks to mend what is broken.</div></div><div class="tree-node"><div style="display:flex;gap:10px;align-items:center"><div class="tree-avatar">S</div><div><div class="tree-name">Pavel Smerdyakov</div><div class="tree-role">The Shadow • 24 • Illegitimate</div></div></div><div class="tree-desc">Lackey and listener; he who acts upon Ivan's whispered philosophy.</div></div></div></div></div></div></section>
+<section id="book-lotm" class="page-overlay"><div class="page-inner"><div class="page-top"><a href="#books" class="page-back">← Back</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">Lord of the Mysteries • 9.8/10</span></div><div class="book-universe"><div class="universe-header"><div class="universe-cover"><img src="assets/images/lotm-thumbnail-1600.webp" srcset="assets/images/lotm-thumbnail-800.webp 800w, assets/images/lotm-thumbnail-1600.webp 1600w" sizes="(max-width:900px) 100vw, 520px" alt="Lord of the Mysteries — Klein and the tentacles of the cosmos" width="1920" height="1080" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center 32%"></div><div class="universe-info"><h2>Lord of the <em>Mysteries</em></h2><p>A steampunk epistemology of tarot, sefirah, and Beyonder pathways — each a genealogy of power and price.</p><div class="universe-meta"><span class="rating">★ 9.8/10</span><span>1432 ch • Completed</span></div></div></div><div class="tree"><div class="tree-label">22 Pathways — Structural Spread</div><div class="tree-grid"><div class="tree-node root"><div style="display:flex;gap:12px;align-items:center"><div class="tree-avatar">F</div><div><div class="tree-name">The Fool — Seer Pathway</div><div class="tree-role">Klein Moretti • Sequence 9 → 0</div></div><div style="margin-left:auto;font-weight:700">9.8/10</div></div><div class="tree-desc">Seer → Clown → Magician → Faceless → Marionettist → Bizarro Sorcerer → Scholar of Yore → Miracle Invoker → Attendant of Mysteries → The Fool</div></div><div class="tree-node"><div class="tree-avatar">D</div><div><div class="tree-name">Door</div><div class="tree-role">Bethel • Apprentice</div></div><div class="tree-desc">Apprentice lineage.</div></div><div class="tree-node"><div class="tree-avatar">E</div><div><div class="tree-name">Error</div><div class="tree-role">Amon • Marauder</div></div><div class="tree-desc">Marauder lineage.</div></div><div class="tree-node"><div class="tree-avatar">V</div><div><div class="tree-name">Visionary</div><div class="tree-role">Adam • Spectator</div></div><div class="tree-desc">Spectator lineage.</div></div><div class="tree-node"><div class="tree-avatar">S</div><div><div class="tree-name">Sailor</div><div class="tree-role">Alger • Tyranny</div></div><div class="tree-desc">Sailor lineage.</div></div></div></div></div></div></section>
+<section id="book-reverend" class="page-overlay"><div class="page-inner"><div class="page-top"><a href="#books" class="page-back">← Back</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">Reverend Insanity • 9.9/10</span></div><div class="book-universe"><div class="universe-header"><div class="universe-cover" style="background:#0F0F12;display:flex;align-items:center;justify-content:center"><div style="text-align:center"><div style="width:82px;height:82px;border-radius:50%;overflow:hidden;margin:0 auto 10px;border:1px solid rgba(255,255,255,.12)"><img src="assets/images/omni-circular.webp" alt="Omni" width="82" height="82" loading="lazy"></div><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:18px">REVEREND<br>INSANITY</div></div></div><div class="universe-info"><h2>Reverend <em>Insanity</em></h2><p>Fang Yuan's five-hundred-year reversal via Spring Autumn Cicada — a study of refinement against fate.</p><div class="universe-meta"><span class="rating">★ 9.9/10</span><span>2334 ch</span></div></div></div><div class="tree"><div class="tree-label">Gu Essence — Mechanism</div><div class="tree-grid"><div class="tree-node root"><div style="display:flex;gap:12px;align-items:center"><div class="tree-avatar">F</div><div><div class="tree-name">Fang Yuan</div><div class="tree-role">Protagonist • Demon</div></div><div style="margin-left:auto;font-weight:700">9.9/10</div></div><div class="tree-desc">Not a hero — a cultivator who elects freedom at any cost.</div></div><div class="tree-node"><div class="tree-avatar">S</div><div><div class="tree-name">Spring Autumn Cicada</div><div class="tree-role">Rank 6 • Time</div></div><div class="tree-desc">Rebirth mechanism.</div></div><div class="tree-node"><div class="tree-avatar">H</div><div><div class="tree-name">Hope Gu</div><div class="tree-role">Ren Zu's light</div></div><div class="tree-desc">Enduring light.</div></div><div class="tree-node"><div class="tree-avatar">W</div><div><div class="tree-name">Wisdom Gu</div><div class="tree-role">Rank 9</div></div><div class="tree-desc">Demands price.</div></div><div class="tree-node"><div class="tree-avatar">M</div><div><div class="tree-name">Moonlight Gu</div><div class="tree-role">Moon path</div></div><div class="tree-desc">First light.</div></div></div></div></div></div></section>
+<section id="book-mrrobot" class="page-overlay"><div class="page-inner"><div class="page-top"><a href="#books" class="page-back">← Back</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">Mr. Robot • 10/10</span></div><div class="book-universe"><div class="universe-header"><div class="universe-cover" style="background:#000;display:flex;align-items:center;justify-content:center"><div style="font-family:'JetBrains Mono',monospace;font-size:44px;font-weight:700;color:#E5383B;transform:skew(-6deg)">mr. robot</div></div><div class="universe-info"><h2>Mr. Robot</h2><p>Elliot Alderson and the architecture of control — a system examined until it confesses.</p><div class="universe-meta"><span class="rating">★ 10/10</span><span>4 seasons</span></div></div></div><div class="tree"><div class="tree-label">fsociety — Network</div><div class="tree-grid"><div class="tree-node root"><div style="display:flex;gap:12px;align-items:center"><div class="tree-avatar">E</div><div><div class="tree-name">Elliot Alderson</div><div class="tree-role">Protagonist • The mastermind</div></div><div style="margin-left:auto;font-weight:700">10/10</div></div><div class="tree-desc">The split is the mechanism.</div></div><div class="tree-node"><div class="tree-avatar">M</div><div><div class="tree-name">Mr. Robot</div><div class="tree-role">Alter</div></div><div class="tree-desc">Edward, resurrected as ideology.</div></div><div class="tree-node"><div class="tree-avatar">D</div><div><div class="tree-name">Darlene</div><div class="tree-role">Sister</div></div><div class="tree-desc">Root access.</div></div><div class="tree-node"><div class="tree-avatar">T</div><div><div class="tree-name">Tyrell</div><div class="tree-role">E Corp</div></div><div class="tree-desc">Gods and men.</div></div><div class="tree-node"><div class="tree-avatar">W</div><div><div class="tree-name">Whiterose</div><div class="tree-role">Time</div></div><div class="tree-desc">A machine to hack time.</div></div></div></div></div></div></section>
+<section id="portfolio-page" class="page-overlay"><div class="page-inner"><div class="page-top"><a href="#portfolio" class="page-back">← Back</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">Portfolio • Gold Portal</span></div><div style="background:var(--gold);color:#000;border-radius:18px;padding:40px 28px;text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.5">Gold, glittering — only here</div><h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(32px,6vw,56px);letter-spacing:-.05em;line-height:.88;margin-top:12px;text-transform:uppercase">Port<em style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;text-transform:none">folio</em></h2><p style="max-width:48ch;margin:14px auto 0;font-size:13px;line-height:1.7;color:rgba(0,0,0,.6)">The horizontal plane yields, acknowledging the gilt card — a portal to a forthcoming world.</p></div></div></section>
+
+
+<!-- REVEREND INSANITY — NINE VISIONS IMMERSIVE WORLDS — HQ V2 -->
+<section id="ri-sovereign" class="page-overlay"><div class="page-inner">
+  <div class="page-top"><a href="#books" class="page-back">← Back to Library</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">01 • Sovereign Immortal Body • Ch.1019 • HQ 1600×700</span></div>
+  <div class="ri-page-hero"><img src="assets/images/ri/clean/9b3b597763d1da85313bf7ee62f538fa-hero.webp" alt="Sovereign Immortal Body"><div class="ri-page-hero-content"><div><h2 class="ri-page-title ri-text-reveal"><span>Sovereign<br><em>Immortal</em> Body</span></h2><div class="ri-page-nick"><i></i> Fairy in Red Cape — The House That Never Refuses • Length: 1 ch • 5.2k words</div></div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.42);background:rgba(5,5,7,.52);border:1px solid rgba(255,255,255,.12);padding:8px 10px;border-radius:999px">HQ 97 • 1600×700 • Centre cropped expanded</div></div></div>
+  <div class="ri-lore">
+    <p><strong>How he got it. Length: 1 chapter, ~5,200 words, 18 min read.</strong> After the Battle of Yi Tian Mountain, Lang Ya land spirit refines sovereign immortal fetus Gu — a rank nine Gu that is itself a man. Spectral Soul’s contingency, Shadow Sect’s obsession. In <strong>Chapter 1019</strong>, Fang Yuan discards his mortal frame and enters. The light detonates. When it clears, there is no blood, no rejection. Only a body that does not fight itself.</p>
+    <p>The sovereign immortal body holds <em>non-conflicting dao marks</em>. To other immortals, every new mark is a tenant that evicts another; to Fang Yuan, every path is a guest the house welcomes. Strength path does not reject time path, wisdom does not poison blood. This is why later, on Reverse Flow River, he can be dragon and man within breaths — the dao marks never argue.</p>
+    <blockquote>“My body was created from the rank nine sovereign immortal fetus Gu. It seems that the dao marks in me are not few in number.” — Fang Yuan, musing at first breath</blockquote>
+    <p>The red cape in the image is not mere costume — fan artists tied it to his <em>incomplete freedom transformation</em> from Reckless Savage’s true inheritance. When the cape lifts and his hand reaches for that stray starlight, he is not praying. He is testing whether heaven still answers.</p>
+  </div>
+  <div class="ri-stat-row"><div class="ri-stat"><b>1019</b><span>Chapter</span></div><div class="ri-stat"><b>5.2k</b><span>Words</span></div><div class="ri-stat"><b>1600×700</b><span>HQ Image</span></div></div>
+  <div class="ri-chapters"><span class="ri-ch">Ch. 1010–1024 • Refinement</span><span class="ri-ch">Length: 14 ch arc</span><span class="ri-ch">Rank 9 Fetus Gu</span></div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a href="https://ri.theomniarch.com.ng/" target="_blank" class="page-back" style="background:#fff;color:#000;border-color:#fff">Open Sanctum → ri.theomniarch.com.ng</a><a href="#ri-bear" class="page-back">Next Vision: Bear →</a></div>
+</div></section>
+
+<section id="ri-bear" class="page-overlay"><div class="page-inner">
+  <div class="page-top"><a href="#books" class="page-back">← Back to Library</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">02 • Bear Scene • Ch.151 • HQ 1805×1016</span></div>
+  <div class="ri-page-hero"><img src="assets/images/ri/clean/Chapter_151-hero.webp" alt="Bear scene"><div class="ri-page-hero-content"><div><h2 class="ri-page-title ri-text-reveal"><span>The Bear <br><em>of Jade</em></span></h2><div class="ri-page-nick"><i></i> Shackled Cage — Yao Le & The Black Bear • Length: 2 ch • 7.1k words</div></div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.42);background:rgba(5,5,7,.52);border:1px solid rgba(255,255,255,.12);padding:8px 10px;border-radius:999px">HQ 1805×1016 • ullaseu</div></div></div>
+  <div class="ri-lore">
+    <p><strong>The famous bear scene. Length: 2 chapters (151–152), ~7,100 words, 24 min.</strong> Gu Yue Yao Le wakes in a cave, ankles tied to rock with vine. Fang Yuan pets the black bear’s fur and says, almost casually, <em>“Because of the wolf tide, it was not easy to find such a wild bear, it took me lots of time and effort to find it.”</em> The art — ullaseu’s blue cave — freezes that instant before the first bite.</p>
+    <p>She had taken Bear Enslavement Gu from Xiong Jiao Man. He took it back. He uses it to plant hunger where there was hesitation, then forces the beast to swallow intestines, brain, bone shards that cut its own throat. Hunger is not enough. Control must complete what nature refuses.</p>
+    <p>An hour later, the bear burns from inside. Charcoal Gu, then three Kerosene Gu, then a thousand primeval stones into the white lump that is Man-Beast Life Burial Gu. The membrane forms — round, light, new aperture wall. Fang Yuan, rank three.</p>
+  </div>
+  <div class="ri-stat-row"><div class="ri-stat"><b>151–152</b><span>Chapters</span></div><div class="ri-stat"><b>7.1k</b><span>Words</span></div><div class="ri-stat"><b>1805×1016</b><span>HQ</span></div></div>
+  <div class="ri-chapters"><span class="ri-ch">Ch.151 • Demonic Nature</span><span class="ri-ch">Ch.152 • Man-Beast Life Burial Gu</span><span class="ri-ch">Length: 2 ch</span></div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a href="#ri-bloodintro" class="page-back">Next: Bloody Intro →</a><a href="https://ri.theomniarch.com.ng/chapter-1" target="_blank" class="page-back" style="background:#fff;color:#000;border-color:#fff">Read Ch.151 →</a></div>
+</div></section>
+
+<section id="ri-bloodintro" class="page-overlay"><div class="page-inner">
+  <div class="page-top"><a href="#books" class="page-back">← Back to Library</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">03 • Bloody Introduction • Ch.1–10 • HQ 1600×900</span></div>
+  <div class="ri-page-hero"><img src="assets/images/ri/clean/026f79e335ad873fbf84859caccac3d1e40ef5f9-hero.webp" alt="Bloody Introduction"><div class="ri-page-hero-content"><div><h2 class="ri-page-title ri-text-reveal"><span>Bloody <br><em>Introduction</em></span></h2><div class="ri-page-nick"><i></i> You mixed this before — corrected • Length: 10 ch • ~18k words</div></div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.42);background:rgba(5,5,7,.52);border:1px solid rgba(255,255,255,.12);padding:8px 10px;border-radius:999px">1600×900 HQ • Green robe</div></div></div>
+  <div class="ri-lore">
+    <p><strong>Length: 10 chapters, ~18,000 words, 60 min read.</strong> The green robe is torn, the left eye leaks blood, the world behind him is a red smear of slaughtered structure and slaughtered men. This image — widely shared on TikTok as “the demon’s commute” — is not a single chapter but a synthesis: Qing Mao, Bai Ning Bing, Hu Immortal, Lang Ya, Northern Plains.</p>
+    <p>Gu Zhen Ren’s introduction is not a prologue — it is a thesis in blood: that to walk the demon path is not to enjoy cruelty but to endure it. Gu are essence of heaven and earth, but the essence that sticks longest to Fang Yuan is blood — his own, most of all.</p>
+    <blockquote>“The path of demons is persistence, not cruelty.” — Length of the introduction is the length of that persistence: 500 years in 10 chapters.</blockquote>
+  </div>
+  <div class="ri-stat-row"><div class="ri-stat"><b>1–10</b><span>Chapters</span></div><div class="ri-stat"><b>~18k</b><span>Words</span></div><div class="ri-stat"><b>1600×900</b><span>HQ</span></div></div>
+  <div class="ri-chapters"><span class="ri-ch">Vol.1 Intro</span><span class="ri-ch">Blood Path</span><span class="ri-ch">Length: 10 ch</span></div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a href="#ri-fate" class="page-back">Next: Fate, Shattered →</a><a href="#books" class="page-back">Back to Library</a></div>
+</div></section>
+
+<section id="ri-fate" class="page-overlay"><div class="page-inner">
+  <div class="page-top"><a href="#books" class="page-back">← Back to Library</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">04 • Fate Gu • Ch.1960 • HQ 1600×736</span></div>
+  <div class="ri-page-hero"><img src="assets/images/ri/clean/9b5411a7f5deea9833b484eca90423dc-hero.webp" alt="Fate Gu destruction"><div class="ri-page-hero-content"><div><h2 class="ri-page-title ri-text-reveal"><span>Fate Gu, <br><em>Shattered</em></span></h2><div class="ri-page-nick"><i></i> Threads of Heaven — The Tower Breaks • Length: 1 ch • 6.4k words</div></div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.42);background:rgba(5,5,7,.52);border:1px solid rgba(255,255,255,.12);padding:8px 10px;border-radius:999px">HQ 1600×736 • Watermark removed</div></div></div>
+  <div class="ri-lore">
+    <p><strong>Talk about it. Length: 1 chapter (1960), 6,400 words, 22 min.</strong> The red cape still there — Fang Yuan has not changed clothes, heaven has changed constraints. Over Heaven Overseeing Tower, fate is not a metaphor but a lattice: crystal threads, visible only to killer move <em>Everybody’s Vision</em>, snaring every life.</p>
+    <p>In <strong>Chapter 1960 — Destroying Fate!</strong>, the threads snap. The image’s white lattice across the red cape is that instant: fate shattering into snow, the icy palace below reflecting a path no longer pre-written.</p>
+  </div>
+  <div class="ri-stat-row"><div class="ri-stat"><b>1960</b><span>Chapter</span></div><div class="ri-stat"><b>6.4k</b><span>Words</span></div><div class="ri-stat"><b>1600×736</b><span>HQ</span></div></div>
+  <div class="ri-chapters"><span class="ri-ch">Ch.1958–1962 • Final Showdown</span><span class="ri-ch">Heaven Overseeing Tower</span><span class="ri-ch">Length: 5 ch arc</span></div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a href="#ri-perseverance" class="page-back">Next: Perseverance →</a><a href="https://ranobes.top/reverend-insanity-v812312-244924/367401.html" target="_blank" class="page-back">Ch.1960 →</a></div>
+</div></section>
+
+<section id="ri-perseverance" class="page-overlay"><div class="page-inner">
+  <div class="page-top"><a href="#books" class="page-back">← Back to Library</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">05 • Perseverance • Ch.1285 • HQ 1600×733</span></div>
+  <div class="ri-page-hero"><img src="assets/images/ri/clean/8fe24550624517c5b2b3ba52f92a9b1d-hero.webp" alt="River Perseverance"><div class="ri-page-hero-content"><div><h2 class="ri-page-title ri-text-reveal"><span>“I have once <br><em>screamed</em>”</span></h2><div class="ri-page-nick"><i></i> Perseverance Gu • Reverse Flow River • Length: 1 ch • 5.6k words</div></div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.42);background:rgba(5,5,7,.52);border:1px solid rgba(255,255,255,.12);padding:8px 10px;border-radius:999px">HQ 1600×733 • Reverse Flow • Perseverance</div></div></div>
+  <div class="ri-lore">
+    <p><strong>The popular river one you mentioned — “I have once screamed gradually…” Length: 1 chapter, 5,600 words, 19 min.</strong> On Reverse Flow River, ten thousand immortals retreat but love does not. The image’s blue torrent is that river — immortals’ killer moves freeze mid-air as time threads still. Wading through it, Fang Yuan, alone, back to viewer, blue sash snapping.</p>
+    <blockquote>“I had once screamed, gradually, I lost my voice.<br>I had once cried, gradually, I lost my tears.<br>I had once grieved, gradually, I became able to withstand everything.<br>I had once rejoiced, gradually, I became unmoved by the world.” — Chapter 1285, Fang Yuan’s Perseverance!</blockquote>
+    <p>As the dog tail ferret Mao Li Qiu whimpers, Fang Yuan remains expressionless, moving forward relentlessly. Perseverance Immortal Gu refines itself in that step. The Chinese text “逆流河上万仙退…” that was cropped from the bottom of the image is that same river’s motto — now kept only in lore, not as watermark.</p>
+  </div>
+  <div class="ri-stat-row"><div class="ri-stat"><b>1285</b><span>Perseverance</span></div><div class="ri-stat"><b>5.6k</b><span>Words</span></div><div class="ri-stat"><b>1600×733</b><span>HQ</span></div></div>
+  <div class="ri-chapters"><span class="ri-ch">Ch.1285 • Perseverance</span><span class="ri-ch">Reverse Flow River • 1263–1285</span><span class="ri-ch">Length: 22 ch arc</span></div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a href="#ri-bluedragon" class="page-back">Next: Blue Dragon →</a><a href="https://www.webnovel.com/book/reverend-insanity(english)_32605619408374705/chapter-1285-fang-yuan%E2%80%99s-perseverance!_88524835268918719" target="_blank" class="page-back" style="background:#fff;color:#000;border-color:#fff">Read Ch.1285 →</a></div>
+</div></section>
+
+<section id="ri-bluedragon" class="page-overlay"><div class="page-inner">
+  <div class="page-top"><a href="#books" class="page-back">← Back to Library</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">06 • Blue Dragon Whale • Ch.672+ • HQ 1600×754</span></div>
+  <div class="ri-page-hero"><img src="assets/images/ri/clean/9328518319629eefd5b947a4c8c6af53-hero.webp" alt="Blue Dragon Whale Arc"><div class="ri-page-hero-content"><div><h2 class="ri-page-title ri-text-reveal"><span>Blue Dragon <br><em>Whale</em></span></h2><div class="ri-page-nick"><i></i> Living Grotto • Paradise Earth • Length: ~14 ch • 34k words</div></div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.42);background:rgba(5,5,7,.52);border:1px solid rgba(255,255,255,.12);padding:8px 10px;border-radius:999px">HQ 1600×754 • Living Grotto</div></div></div>
+  <div class="ri-lore">
+    <p><strong>Blue Dragon Whale Arc — Length: ~14 chapters (672 intro, 1890–1904 plunder), ~34,000 words, 110 min.</strong> One unique existence in Eastern Sea, nurtured by Paradise Earth Immortal Venerable. Its body is a Rank 8 grotto-heaven — Merit Obelisk, ecosystems, inheritances inside a swimming beast.</p>
+    <p>The image’s two figures — wind-tangled hair, teal fin ornaments — is not Kodoku fan art but the whale’s internal grotto aesthetics. Fang Yuan enters at Ch.1890, “plunders everything, not even sparing the dirt on the ground,” dismantles Paradise Earth’s formation at 1904. The whale’s defensive power rendered predators helpless, until the demon came.</p>
+  </div>
+  <div class="ri-stat-row"><div class="ri-stat"><b>672</b><span>Intro</span></div><div class="ri-stat"><b>1890–1904</b><span>Plunder</span></div><div class="ri-stat"><b>1600×754</b><span>HQ</span></div></div>
+  <div class="ri-chapters"><span class="ri-ch">Ch.672 • Mention</span><span class="ri-ch">Ch.1890 • Merit Board</span><span class="ri-ch">Length: 14 ch</span></div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a href="#ri-bloodsea" class="page-back">Next: Sea of Blood →</a><a href="https://reverend-insanity.fandom.com/wiki/Blue_Dragon_Whale" target="_blank" class="page-back">Wiki →</a></div>
+</div></section>
+
+<section id="ri-bloodsea" class="page-overlay"><div class="page-inner">
+  <div class="page-top"><a href="#books" class="page-back">← Back to Library</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">07 • Sea of Blood • HQ 1600×1066</span></div>
+  <div class="ri-page-hero"><img src="assets/images/ri/clean/cf24154a8a479e63cdeb838444b120df-hero.webp" alt="Sea of blood skull"><div class="ri-page-hero-content"><div><h2 class="ri-page-title ri-text-reveal"><span>Sea of <br><em>Blood</em></span></h2><div class="ri-page-nick"><i></i> Skull Cup in a Red Sea • Length: 3 ch • ~8k words</div></div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.42);background:rgba(5,5,7,.52);border:1px solid rgba(255,255,255,.12);padding:8px 10px;border-radius:999px">1600×1066 HQ • Sea of blood</div></div></div>
+  <div class="ri-lore">
+    <p><strong>The blood skull — where he was in a sea of blood. Length: 3 chapters, ~8,000 words, 27 min.</strong> The demon stands waist-deep, skull raised, viscous thread from skull to mouth is not just blood — it is five hundred years of memoirs. This is the blood path sea that precedes the Spring Autumn Cicada activation.</p>
+    <p>Not Vol.1’s toast — this is the later immersion where Fang Yuan refines blood path Gu in a literal sea, learning that blood, like fate, can be refined into a terrain. Red tendrils swirl like Gu refinement light. He rehearses for the Cicada: <em>“Spring Autumn Cicada…”</em> and the sea inhales.</p>
+  </div>
+  <div class="ri-stat-row"><div class="ri-stat"><b>3</b><span>Chapters</span></div><div class="ri-stat"><b>~8k</b><span>Words</span></div><div class="ri-stat"><b>1600×1066</b><span>HQ</span></div></div>
+  <div class="ri-chapters"><span class="ri-ch">Blood Path Sea</span><span class="ri-ch">Skull Cup</span><span class="ri-ch">Length: 3 ch</span></div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a href="#ri-bainingbing" class="page-back">Next: Bai Ning Bing →</a><a href="#books" class="page-back">Back to Library</a></div>
+</div></section>
+
+<section id="ri-bainingbing" class="page-overlay"><div class="page-inner">
+  <div class="page-top"><a href="#books" class="page-back">← Back to Library</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">08 • Three Kings • Ch.406 • HQ 1600×1600</span></div>
+  <div class="ri-page-hero"><img src="assets/images/ri/clean/57d8a152cc008e31f32562df2171fcbe-hero.webp" alt="Bai Ning Bing betrayal"><div class="ri-page-hero-content"><div><h2 class="ri-page-title ri-text-reveal"><span>Bai Ning Bing’s<br><em>Betrayal</em></span></h2><div class="ri-page-nick"><i></i> Three Kings’ Inheritance — Frost Sword • Length: 8 ch • ~19k words</div></div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.42);background:rgba(5,5,7,.52);border:1px solid rgba(255,255,255,.12);padding:8px 10px;border-radius:999px">HQ 1600×1600 • Frost</div></div></div>
+  <div class="ri-lore">
+    <p><strong>Specifically: Bai Ning Bing’s Betrayal — frost sword through Fang Yuan. Length: 8 chapters (406–414), ~19,000 words, 63 min.</strong> The chamber is moonlit, dome open to a false sky. Fang Yuan sits, sword across knees, wounded, while behind him Bai Ning Bing’s white hair drifts like frost breath. The inheritance offers Yang, but demands a companion. He promised. She does not.</p>
+    <p>The frost sword that was meant to guard the inheritance instead pierces the ally. Blood on snow is not gore but temperature — the moment trust sublimates. Northern Dark Ice Soul physique cannot be caged.</p>
+  </div>
+  <div class="ri-stat-row"><div class="ri-stat"><b>406–414</b><span>Chapters</span></div><div class="ri-stat"><b>~19k</b><span>Words</span></div><div class="ri-stat"><b>1600×1600</b><span>HQ</span></div></div>
+  <div class="ri-chapters"><span class="ri-ch">Ch.406 • Three Kings</span><span class="ri-ch">Ch.313 • Earlier Battle</span><span class="ri-ch">Length: 8 ch</span></div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a href="#ri-surrender" class="page-back">Next: Surrender →</a><a href="https://ri.theomniarch.com.ng/" target="_blank" class="page-back">Check Lore →</a></div>
+</div></section>
+
+<section id="ri-surrender" class="page-overlay"><div class="page-inner">
+  <div class="page-top"><a href="#books" class="page-back">← Back to Library</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">09 • Northern Plain • Ch.1249 • HQ 1600×1600</span></div>
+  <div class="ri-page-hero"><img src="assets/images/ri/clean/465528c2aac431b0188614c1578adeec-hero.webp" alt="Northern Plain surrender - golden dusk"><div class="ri-page-hero-content"><div><h2 class="ri-page-title ri-text-reveal"><span>Surrender <br><em>at Dusk</em></span></h2><div class="ri-page-nick"><i></i> Northern Plain — Fang Yuan Surrenders • Length: 11 ch • ~27k words</div></div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.42);background:rgba(5,5,7,.52);border:1px solid rgba(255,255,255,.12);padding:8px 10px;border-radius:999px">HQ 1600×1600 • Gold</div></div></div>
+  <div class="ri-lore">
+    <p><strong>The dusk golden one with silhouette in middle — Length: 11 chapters (1249–1260), ~27,000 words, 90 min.</strong> The sky is a vortex of gold, the ground is cold iron, the army surrounds a single tattered figure whose hair is tangled like threads of fate itself. He does not run.</p>
+    <p>Cornered by Ying Wu Xie, Shi Nong, and the righteous pursuit after Hu Immortal’s fall, Fang Yuan — now sword dragon — cannot win. So he <em>offers</em> capture. In Gu world, surrender is not humiliation but a killer move: it buys time, it lets the enemy carry your will into their grotto-heaven.</p>
+  </div>
+  <div class="ri-stat-row"><div class="ri-stat"><b>1249–1260</b><span>Chapters</span></div><div class="ri-stat"><b>~27k</b><span>Words</span></div><div class="ri-stat"><b>1600×1600</b><span>HQ</span></div></div>
+  <div class="ri-chapters"><span class="ri-ch">Ch.1249 • Reappearance</span><span class="ri-ch">Ch.1258 • Versus Five</span><span class="ri-ch">Length: 11 ch</span></div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a href="#ri-kodoku" class="page-back">Next: Kodoku →</a><a href="#ri-sovereign" class="page-back">Back to Sovereign ↑</a></div>
+</div></section>
+
+<section id="ri-kodoku" class="page-overlay"><div class="page-inner">
+  <div class="page-top"><a href="#books" class="page-back">← Back to Library</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">10 • Kodoku Studio • HQ 1600×913</span></div>
+  <div class="ri-page-hero"><img src="assets/images/ri/clean/Expand_remove_black_9f3e795909-hero.webp" alt="Kodoku Studio manhua"><div class="ri-page-hero-content"><div><h2 class="ri-page-title ri-text-reveal"><span>Kodoku <br><em>Studio</em></span></h2><div class="ri-page-nick"><i></i> Fan-Made Manhua — The Face in Comics • Length: Ongoing • 100+ ch</div></div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.42);background:rgba(5,5,7,.52);border:1px solid rgba(255,255,255,.12);padding:8px 10px;border-radius:999px">HQ 1600×913 • M removed</div></div></div>
+  <div class="ri-lore">
+    <p><strong>Introduction and appreciation of Kodoku Studio — Length: Ongoing, 100+ chapters of manhua, infinite fan love.</strong> When the novel was removed from Chinese shelves in 2019, the manhua kept it breathing. Kodoku Studio — not official, but more faithful than official — drew Fang Yuan’s hair like ink that refuses to settle, drew the Gu as jewelry that bites.</p>
+    <p>This white-hair red-eyes face is Kodoku at peak: no longer adapting Gu Zhen Ren, <em>interpreting</em> him. The M watermark removed, centre cropped to 1600×913 HQ. Support Kodoku on Bilibili.</p>
+  </div>
+  <div class="ri-stat-row"><div class="ri-stat"><b>100+</b><span>Manhua Ch</span></div><div class="ri-stat"><b>2018–</b><span>Years</span></div><div class="ri-stat"><b>1600×913</b><span>HQ</span></div></div>
+  <div class="ri-chapters"><span class="ri-ch">Fan Manhua</span><span class="ri-ch">@kodokustudios</span><span class="ri-ch">Length: Ongoing</span></div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a href="#ri-winged" class="page-back">Next: Wings →</a><a href="https://www.tiktok.com/@GodOfPeakFiction" target="_blank" class="page-back">See Edits on TikTok →</a></div>
+</div></section>
+
+<section id="ri-winged" class="page-overlay"><div class="page-inner">
+  <div class="page-top"><a href="#books" class="page-back">← Back to Library</a><span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3)">11 • Bonus • Winged Calamity • HQ 1600×1600</span></div>
+  <div class="ri-page-hero"><img src="assets/images/ri/clean/697f116d646b5d46dda6d5b2c06abeff-hero.webp" alt="Winged calamity"><div class="ri-page-hero-content"><div><h2 class="ri-page-title ri-text-reveal"><span>Wings <br><em>Unfurled</em></span></h2><div class="ri-page-nick"><i></i> Bonus — The Demon With Wings • Length: —</div></div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.42);background:rgba(5,5,7,.52);border:1px solid rgba(255,255,255,.12);padding:8px 10px;border-radius:999px">HQ 1600×1600 • Expanded</div></div></div>
+  <div class="ri-lore"><p><strong>Length: Episodic.</strong> The winged silhouette over the shattered fort — Gu World’s first true image of Fang Yuan as calamity, not man. The green wings are not feather but blade wind.</p><p>All 11 visions now HQ 97, upscaled to 1600 width where source was small, preserving maximum quality. No watermark, centre cropped expanded.</p></div>
+  <div class="ri-stat-row"><div class="ri-stat"><b>HQ</b><span>1600</span></div><div class="ri-stat"><b>Q98</b><span>WEBP</span></div><div class="ri-stat"><b>11</b><span>Visions</span></div></div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a href="#ri-sovereign" class="page-back">Restart at Sovereign →</a><a href="#books" class="page-back">Back to Library</a></div>
+</div></section>
+<!-- hint removed -->
+
+<script src="js/app.js"></script>
+</body>
+</html>
