@@ -7,11 +7,11 @@
    moonlit swells, illuminated words adrift, and a near-black shore.
    ============================================================ */
 body{background:#010306}
-#haze{background:radial-gradient(ellipse at 50% 32%,#141b22 0%,#04070b 55%,#010306 100%)}
+#haze{background:radial-gradient(ellipse at 50% 32%,#788a98 0%,#2a3742 55%,#0a1118 100%)}
 :root[data-theme=night] #haze{background:radial-gradient(ellipse at 50% 32%,#090e14 0%,#020407 55%,#000103 100%)}
-@media(max-aspect-ratio:1/1){#haze{background-image:radial-gradient(ellipse at 50% 30%,#141b22 0%,#04070b 60%,#010306 100%)}
+@media(max-aspect-ratio:1/1){#haze{background-image:radial-gradient(ellipse at 50% 30%,#788a98 0%,#2a3742 60%,#0a1118 100%)}
 :root[data-theme=night] #haze{background-image:radial-gradient(ellipse at 50% 30%,#090e14 0%,#020407 60%,#000103 100%)}}
-.ground{background:#020509}
+.ground{background:#c9d3db}
 :root[data-theme=night] .ground{background:#010204}
 #logo,#theme,#lang,.tlabel,.kidlabel{color:#ece8df}
 .fps{color:rgba(236,232,223,.32)}
