@@ -33,7 +33,7 @@ const mat=(c,rough=.85,metal=0)=>new T.MeshStandardMaterial({color:c,roughness:r
 const root=new T.Group();S.add(root);
 // Covers & spine (book-binding board)
 const board=mat(0x24323c,.72),gold=mat(0xc99d5a,.35,.55);
-const top=new T.Mesh(new T.BoxGeometry(2.46,.04,1.78),board);top.position.set(0,.31,0);root.add(top);
+const topBoard=new T.Mesh(new T.BoxGeometry(2.46,.04,1.78),board);topBoard.position.set(0,.31,0);root.add(topBoard);
 const bot=new T.Mesh(new T.BoxGeometry(2.46,.04,1.78),board);bot.position.set(0,-.31,0);root.add(bot);
 const spine=new T.Mesh(new T.BoxGeometry(2.46,.62,.08),board);spine.position.set(0,0,-.87);root.add(spine);
 for(const y of [.25,-.25]){const band=new T.Mesh(new T.BoxGeometry(2.45,.012,.012),gold);band.position.set(0,y,-.912);root.add(band)}
