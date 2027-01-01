@@ -514,7 +514,11 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       vec3 color = mix(below, skyR, fres);
       // where ripples are steep the surface catches the sky: bright wavy lines that make the water
       // itself visible, not just what lies under it. Resting water stays clear
-      color = mix(color, skyR * 1.35, steep * mix(0.44, 0.36, uNight));
+      color = mix(color, skyR * 1.85, steep * mix(0.62, 0.52, uNight));
+      // A narrow moon-path across the black sea: low silver sheen on the swells, never bright enough
+      // to compete with Kia's words beneath the surface. Appearance only.
+      float moonPath = exp(-pow((vPos.x - sin(vPos.z * 1.3 + uT * 0.18) * 0.22) * 1.35, 2.0));
+      color += mix(vec3(0.42, 0.48, 0.55), vec3(0.30, 0.38, 0.48), uNight) * moonPath * (0.018 + 0.070 * steep);
 
       // Sun sparkles. The sun's mirror glare falls outside the frame, so what reaches the camera
       // is a scatter of points where a small facet of water happens to face it. Each small cell
