@@ -130,9 +130,9 @@ in vec2 a;void main(){gl_Position=vec4(a,0,1);}`;
   const flat = new Float32Array(32);
   function frame(now) {
     const t = (now - state.start) / 1000;
-    state.level += (state.targetLevel - state.level) * .07;
-    state.night += (state.targetNight - state.night) * .05;
-    state.sun += (state.targetSun - state.sun) * .08;
+    state.level += (state.targetLevel - state.level) * .12;
+    state.night += (state.targetNight - state.night) * .14;
+    state.sun += (state.targetSun - state.sun) * .12;
     for (let i = 0; i < 8; i++) {
       flat[i * 4] = state.ripples[i][0];
       flat[i * 4 + 1] = state.ripples[i][1];

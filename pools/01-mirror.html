@@ -73,7 +73,7 @@ void main() {
   if (hitDeck) {
     vec2 p = dp.xz;
     col = basalt(p * 1.25 + vec2(.3), night) * 1.35;
-    float rim = max(abs(p.x), abs(p.z)) - B;
+    float rim = max(abs(p.x), abs(p.y)) - B;
     col += vec3(.62,.43,.20) * (1. - smoothstep(.004, .018, abs(rim - .07))) * mix(.45, .85, night);
     float aqua = exp(-max(rim, 0.) * (6. + night * 9.)) * (.35 + .65 * caustics(p * 1.6, t));
     col += mix(vec3(.16,.36,.42), vec3(.24,.17,.09), night) * aqua * .32;
@@ -91,7 +91,7 @@ void main() {
     col += vec3(1.,.93,.80) * pow(max(dot(R, normalize(vec3(-.4,.8,-.5))), 0.), 60.) * mix(.6, .25, night);
     col += vec3(.75,.62,.42) * length(rp) * .22;
   } else if (hitF) {
-    col = basalt(fp, night) * .9;
+    col = basalt(fp.xz, night) * .9;
   }
   fragColor = vec4(grade(col, uv), 1.);
 }
