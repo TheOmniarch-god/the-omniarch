@@ -52,7 +52,7 @@ const FLOOR_WORDS=(NOT_FOUND?["404","This page sank. The pool is still open."]:[
       }
       vec2 f = fract(p / m), e = min(f, 1.0 - f);
       float tile = smoothstep(0.05, 0.16, min(e.x, e.y));
-      return mix(alb * 0.93, mix(vec3(0.06, 0.16, 0.30) * (0.86 + 0.28 * hs.y), vec3(0.84, 0.75, 0.58) * (0.72 + 0.42 * hs.y), uNight), tile);
+      return mix(alb * 0.93, mix(vec3(1.0, 1.0, 1.0) * (0.96 + 0.04 * hs.y), vec3(0.84, 0.75, 0.58) * (0.72 + 0.42 * hs.y), uNight), tile);
     }`;const CHOP_SCALE=1.7;const CHOP_WAVES=[[8,34,0],[31,22,1.3],[54,27,2.1],[79,36,.4],[101,39,4],[124,24,2.7],[148,29,5.1],[170,31,.9]];const CHOP_GLSL=`
     uniform float uT, uChop;
     vec2 chop(vec2 p){
@@ -193,7 +193,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
     }
 
     // Light under the water. SW is the sun's direction once it has crossed the surface.
-    const vec3 SKY_E = vec3(0.28, 0.58, 0.64);          // the sky's share, arriving from everywhere
+    const vec3 SKY_E = vec3(1.0, 1.0, 1.0);          // the sky's share, arriving from everywhere
     vec3 skyE(){ return mix(SKY_E, NIGHT_E, uNight); }  // at night the lit water's own glow takes its place
     // The sun stands still, so this is worked out here once, not four times a pixel (2026-12-24)
     const vec3 SW = vec3(${SUN_IN_WATER.toArray().map(v=>v.toFixed(7)).join(", ")});
@@ -297,7 +297,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
 
     vec3 plaster(vec3 p){
       float mottle = 1.0 + 0.05 * sin(p.x * 3.4 + p.z * 2.1) + 0.04 * sin(p.x * -2.3 + p.z * 4.4 + 1.7);
-      return mix(vec3(0.86, 0.95, 0.97) * mottle, vec3(0.010, 0.014, 0.019) * mottle + 0.0015 * sin(p.x * 47.0) * sin(p.z * 51.0), uNight);
+      return mix(vec3(0.018, 0.020, 0.024) * mottle + 0.0015 * sin(p.x * 47.0) * sin(p.z * 51.0), vec3(0.010, 0.014, 0.019) * mottle + 0.0015 * sin(p.x * 47.0) * sin(p.z * 51.0), uNight);
     }
     // the floor at p, the words laid into it in mosaic
     vec3 floorAt(vec3 p){
@@ -308,7 +308,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float ao = mix(0.72, 1.0, smoothstep(0.0, 0.35, min(toWall.x, toWall.y)));
       vec2 fs = floorShadow(p.xz);
       float past = wallShadow(p), reach = fs.x * past, cm = cloudMask(p.xz);
-      vec3 E = sunColor * (web(L) * mix(0.95, 0.22, uNight) * reach + mix(0.07, 0.04, uNight) * fs.y * past) * cloudSun(cm) + skyE() * cloudSky(cm, reach) * mix(1.0, 0.40, uNight);
+      vec3 E = sunColor * (web(L) * mix(1.0, 0.22, uNight) * reach + mix(0.10, 0.04, uNight) * fs.y * past) * cloudSun(cm) + skyE() * cloudSky(cm, reach) * mix(1.0, 0.40, uNight);
       // at night the lamps, a little shaded under each float, and the guestbook's lines thrown on as light
       if (uNight > 0.001) E += uNight * lampsAt(p, vec3(0.0, 1.0, 0.0), 0.0).rgb * mix(1.0, fs.x, 0.6) * cloudLamp(cm);
       float gold = smoothstep(0.12, 0.42, dot(alb, vec3(0.3, 0.6, 0.1)));
@@ -325,14 +325,14 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float k = clamp(-p.y / DEPTH, 0.0, 1.0);          // 0 at the surface, 1 at the floor
       float focus = mix(1.0, web(L), k);
       float ao = mix(0.72, 1.0, smoothstep(0.0, 0.35, p.y + DEPTH));
-      vec3 albedo = mix(vec3(0.30, 0.86, 0.96), vec3(0.007, 0.011, 0.016), uNight);
+      vec3 albedo = mix(vec3(1.0, 1.0, 1.0), vec3(0.007, 0.011, 0.016), uNight);
       // a cloud's line climbs a wall straight out from the floor, as far up it as the sun's slant
       // under water carries a shadow. The same on every wall, so a line comes in over the right
       // and top walls just as it leaves over the left and bottom ones (on a wall turned from the
       // sun no real shadow lands; this one is for the eye)
       float cm = cloudMask(p.xz - n.xz * (abs(sw.xz) / sw.y) * (p.y + DEPTH));
       float lit = floatShadow(p).x * wallShadow(p);
-      vec3 E = sunColor * focus * lambert * mix(1.1, 0.22, uNight) * lit * cloudSun(cm) + skyE() * mix(0.8 + 0.2 * (1.0 - k), 0.25 + 0.15 * (1.0 - k), uNight) * cloudSky(cm, lambert / 0.3 * lit) + cloudGlow(cm) * 0.4;
+      vec3 E = sunColor * focus * lambert * mix(0.65, 0.22, uNight) * lit * cloudSun(cm) + skyE() * mix(0.75 + 0.25 * (1.0 - k), 0.25 + 0.15 * (1.0 - k), uNight) * cloudSky(cm, lambert / 0.3 * lit) + cloudGlow(cm) * 0.4;
       vec3 glow = vec3(0.0);
       if (uNight > 0.001) {
         vec4 lt = lampsAt(p, n, 1.0);
@@ -351,8 +351,8 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float L = viewLen + depth / max(SW.y, 0.3);
       // at night the lamps' light alone would come out violet-blue (hue 213): the water lets a little more green through,
       // so the lit pool keeps Kia's pure azure (hue 191-199, never turquoise)
-      vec3 T = exp(-mix(vec3(0.52, 0.27, 0.07), vec3(1.30, 1.02, 0.82), uNight) * L);
-      return c * T + mix(vec3(0.02, 0.26, 0.38), NIGHT_GLOW, uNight) * (1.0 - exp(-mix(0.35, 0.32, uNight) * L));
+      vec3 T = exp(-mix(vec3(0.14, 0.14, 0.14), vec3(1.30, 1.02, 0.82), uNight) * L);
+      return c * T + mix(vec3(0.015, 0.015, 0.015), NIGHT_GLOW, uNight) * (1.0 - exp(-mix(0.35, 0.32, uNight) * L));
     }
 
     // how far along a ray the wall it is heading for lies, on one axis. The wall on side s (+1 or
@@ -511,7 +511,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       vec3 color = mix(below, skyR, fres);
       // where ripples are steep the surface catches the sky: bright wavy lines that make the water
       // itself visible, not just what lies under it. Resting water stays clear
-      color = mix(color, skyR * mix(1.05, 1.40, uNight), steep * mix(0.28, 0.14, uNight));
+      color = mix(color, skyR * mix(1.0, 1.40, uNight), steep * mix(0.20, 0.14, uNight));
       // Black sea night: a faint moon-path sheen across the swells (day stays original).
       float moonPath = exp(-pow((vPos.x - sin(vPos.z * 1.3 + uT * 0.18) * 0.22) * 1.35, 2.0));
       color += vec3(0.30, 0.38, 0.48) * moonPath * (0.018 + 0.070 * steep) * uNight;
@@ -539,7 +539,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
           shape = exp(-r * r * fine) * fine / 180.0 + 0.35 * exp(-r * r * wide) * wide / 30.0;
         }
       }
-      color += sunColor * glint * shape * mix(3.2, 1.1, uNight);
+      color += mix(vec3(1.0, 1.0, 1.0) * 1.5, sunColor * 1.1, uNight) * glint * shape;
 
       // just under the coping: its rounded edge throws a thin shadow on the water along the two
       // sides the sun comes over (right and top), and a little shade all round where it meets it
@@ -595,7 +595,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float plain = pageBand.z;
       joint *= 1.0 - plain;
       vec3 stone = mix(vec3(${STONE.day.join(", ")}), DECK_N, uNight) * mix(0.988 + 0.024 * hash(cell), 1.0, plain);
-      stone *= 1.0 - mix(0.07, 0.04, uNight) * joint;     // seamless black rock at night
+      stone *= 1.0 - mix(0.03, 0.04, uNight) * joint;     // seamless black rock at night
       stone += joint * vec3(0.002, 0.003, 0.004) * uNight;
       vec2 into = dA < dB ? inA : inB;
       // the bullnose: the coping's top rounds over and down to the water, reaching LIP out past the
