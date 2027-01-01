@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other pools — an index</title><link rel="stylesheet" href="common.css">
+<style>
+body{overflow:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:64px 48px 80px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--hair);padding-bottom:26px}
+h1{font-family:"Funnel",serif;font-weight:500;font-size:clamp(36px,5vw,58px);letter-spacing:-.02em;margin:0}
+.sub{font-size:13px;line-height:1.65;color:var(--dim);max-width:58ch;margin:24px 0 40px}
+.sub em{color:var(--paper);font-style:normal}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.card{position:relative;display:block;text-decoration:none;color:inherit;border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.015);transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.art{height:210px;border-bottom:1px solid var(--hair);overflow:hidden}
+.art canvas{position:relative;width:100%;height:100%;display:block}
+.body{padding:22px 24px 26px}
+.idx{font-family:"Funnel",serif;font-size:12px;color:var(--gold);letter-spacing:.16em}
+h2{font-family:"Funnel",serif;font-weight:500;font-size:25px;margin:8px 0 6px}
+.meta{font-size:11px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase}
+p{font-size:12.5px;line-height:1.6;color:var(--dim);margin:12px 0 0}
+.arrow{position:absolute;right:20px;top:18px;color:var(--gold);font-size:18px;opacity:.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Other pools</h1>
+    <div style="font-family:'Funnel',serif;font-size:13px;color:var(--gold);letter-spacing:.08em">3 WAYS TO HOLD WATER</div>
+  </div>
+  <p class="sub">The original pool stays exactly as it is. These are three <em>different kinds of pool</em> — separate appearance studies, each with its own physics: a black mirror, an architectural cut, and a breathing rock basin.</p>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const POOLS=[
+  {f:"01-mirror.html",t:"Mirror Basin",m:"depth = reflection",d:"Honed black basalt holding a colonnade and a sky. Move to disturb the surface; scroll to lower the water and expose the stone."},
+  {f:"02-ceramic.html",t:"Ceramic Section",m:"depth = thickness",d:"A glazed tile pool sliced open so the water itself becomes visible — caustics, meniscus, light shafts and a moving sun."},
+  {f:"03-tide.html",t:"Tide Pool",m:"depth = the tide",d:"A rock-cut basin with pebbles, kelp and a shifting shoreline. Scroll to move the tide; at night the water answers your touch."}
+];
+const grid=document.getElementById('grid');
+grid.innerHTML=POOLS.map((x,i)=>`<a class="card" href="${x.f}"><div class="art"><canvas data-i="${i}"></canvas></div><div class="body"><div class="idx">P0${i+1}</div><h2>${x.t}</h2><div class="meta">${x.m}</div><p>${x.d}</p></div><span class="arrow">↗</span></a>`).join('');
+const thumbs=[
+ (c,t)=>{const x=c.getContext('2d'),w=c.width,h=c.height;const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#1b2734');g.addColorStop(1,'#050a10');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='rgba(201,157,90,.22)';for(let i=0;i<9;i++){const px=w*(.08+i*.105);x.fillRect(px,h*.12,6,h*.62)}for(let k=0;k<7;k++){const y=h*.28+k*16+Math.sin(t+k)*3;x.strokeStyle=`rgba(201,157,90,${.20-k*.02})`;x.beginPath();x.ellipse(w/2,y,w*.28+k*4,7,0,0,7);x.stroke()}},
+ (c,t)=>{const x=c.getContext('2d'),w=c.width,h=c.height;x.fillStyle='#d9d2c2';x.fillRect(0,0,w,h);x.fillStyle='rgba(40,160,180,.55)';x.fillRect(0,h*.36,w,h*.46);x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1.4;for(let i=0;i<5;i++){x.beginPath();for(let px=0;px<=w;px+=6){const y=h*.36+Math.sin(px*.03+t*2+i)*3;px?x.lineTo(px,y):x.moveTo(px,y)}x.stroke()}for(let i=0;i<60;i++){const px=(i*47+t*22)%w,py=h*.38+((i*29)%Math.round(h*.42));x.fillStyle='rgba(230,255,255,'+(.2+.3*Math.sin(t*3+i))+')';x.fillRect(px,py,2,5)}x.strokeStyle='rgba(90,90,80,.35)';x.strokeRect(0,h*.36,w,h*.46)},
+ (c,t)=>{const x=c.getContext('2d'),w=c.width,h=c.height;x.fillStyle='#232c2c';x.fillRect(0,0,w,h);x.beginPath();for(let a=0;a<=6.3;a+=.1){const r=(1+.11*Math.sin(3*a)+.07*Math.cos(5*a))*Math.min(w,h)*.38,px=w/2+Math.cos(a)*r,py=h/2+Math.sin(a)*r;a?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.fillStyle='#14383c';x.fill();x.save();x.clip();for(let i=0;i<8;i++){x.strokeStyle='rgba(130,225,210,'+(.12+i*.03)+')';x.beginPath();x.ellipse(w/2+Math.sin(t+i)*10,h/2+Math.cos(t*.7+i)*6,(i+1)*12,(i+1)*8,0,0,7);x.stroke()}x.restore();x.strokeStyle='rgba(201,157,90,.45)';x.stroke()}
+];
+function fit(c){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio,2);c.width=r.width*d;c.height=r.height*d}
+function loop(ms){const t=ms/1000;document.querySelectorAll('.art canvas').forEach(c=>{if(!c.width)fit(c);thumbs[+c.dataset.i](c,t)});requestAnimationFrame(loop)}
+addEventListener('resize',()=>document.querySelectorAll('.art canvas').forEach(fit));
+fit(document.querySelector('canvas'));requestAnimationFrame(loop);
+</script>
+</body>
+</html>

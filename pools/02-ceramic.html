@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 — Ceramic Section</title><link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="hud"><div class="hair"></div>
+  <div class="head"><span class="num">P02</span><div><div class="title">Ceramic Section</div><p class="thesis">A pool cut open to show its thickness. Drag to move the sun; scroll to change the fill.</p></div></div>
+  <div class="nav"><a href="index.html">All pools</a><a href="03-tide.html">03 →</a><button id="theme">Day / Night</button></div>
+  <div class="hint">Drag to move the sun · scroll to raise or lower the water · N for night</div>
+  <div class="readout" id="read"></div>
+</div>
+<div class="fallback" id="fallback"><p>This pool needs WebGL2. Open it in a current browser with hardware acceleration enabled.</p></div>
+<script id="fs" type="x-shader/x-fragment">
+const float W = 2.2, D = 1.0, FLOOR = -1.05, RIM = 0.08;
+
+vec3 tile(vec2 p, float night, float scale) {
+  vec2 g = abs(fract(p * scale) - .5);
+  float grout = smoothstep(.458, .484, max(g.x, g.y));
+  vec3 base = mix(vec3(.88,.84,.75), vec3(.09,.17,.27), night);
+  base *= .93 + .11 * noise(p * 7.);
+  return mix(base, mix(vec3(.56,.55,.50), vec3(.045,.09,.15), night), grout);
+}
+
+vec3 sky(vec3 r, float night, float sun) {
+  float h = clamp(r.y * 1.2, 0., 1.);
+  vec3 c = mix(mix(vec3(.96,.92,.84), vec3(.42,.68,.82), h),
+               mix(vec3(.10,.15,.26), vec3(.015,.035,.09), h), night);
+  vec3 sunDir = normalize(vec3(sin(sun) * .7, .55, -cos(sun) * .5));
+  float glow = pow(max(dot(r, sunDir), 0.), 12.);
+  c += mix(vec3(1.,.88,.62), vec3(.55,.72,1.), night) * glow * mix(.55, .22, night);
+  return c;
+}
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy - .5 * u_res) / u_res.y;
+  vec2 suv = gl_FragCoord.xy / u_res;
+  float t = u_time, night = u_night, sun = u_sun;
+  vec3 ro = vec3(.42 + (u_mouse.x - .5) * .55, .62 + (u_mouse.y - .5) * .22, 4.35);
+  vec3 rd = normalize(cam(ro, vec3(0., -.32, 0.)) * vec3(uv, 1.28));
+  float waterY = -0.06 - u_level * .34;
+  vec3 backSky = sky(rd, night, sun);
+  vec3 col = backSky;
+
+  float best = 1e5;
+  vec3 solid = backSky;
+
+  // Deck behind and beside the cut
+  if (rd.y < -.0001) {
+    float td = (RIM - ro.y) / rd.y;
+    vec3 p = ro + rd * td;
+    if (td > 0. && td < best && (abs(p.x) > W || p.z < -D) && abs(p.x) < 3.8 && p.z > -3.2) {
+      best = td;
+      vec3 dc = tile(p.xz, night, 1.15) * mix(1.02, .65, night);
+      solid = dc;
+    }
+    // Ceramic floor of the pool
+    float tf = (FLOOR - ro.y) / rd.y;
+    vec3 pf = ro + rd * tf;
+    if (tf > 0. && tf < best && abs(pf.x) < W && abs(pf.z) < D) {
+      best = tf;
+      vec3 fc = tile(pf.xz, night, 2.1);
+      fc += mix(vec3(.92,1.,.98), vec3(.35,.68,1.), night) * caustics(pf.xz * 1.55, t) * mix(.62, .45, night);
+      if (pf.z > -D && waterY > FLOOR) fc *= mix(vec3(.72,.96,.98), vec3(.42,.66,.92), night);
+      solid = fc;
+    }
+  }
+  // Back wall z = -D
+  if (rd.z < -.0001) {
+    float tb = (-D - ro.z) / rd.z;
+    vec3 pb = ro + rd * tb;
+    if (tb > 0. && tb < best && abs(pb.x) < W && pb.y > FLOOR && pb.y < RIM) {
+      best = tb;
+      vec3 bc = tile(vec2(pb.x, pb.y), night, 2.1);
+      bc += mix(vec3(.85,1.,.98), vec3(.32,.62,1.), night) * caustics(vec2(pb.x, pb.y * 1.3 + 1.2), t) * mix(.38, .28, night);
+      float line = 1. - smoothstep(.008, .02, abs(pb.y - waterY));
+      bc = mix(bc, mix(vec3(.55,.62,.58), vec3(.14,.30,.42), night), line * .55 * step(pb.y, waterY + .04));
+      // Underwater strip light at night
+      bc += vec3(.25,.62,1.) * exp(-pow((pb.y - FLOOR + .08) * 12., 2.)) * night * .85;
+      solid = bc;
+    }
+  }
+  // Side walls x = +/- W
+  if (abs(rd.x) > .0001) {
+    float sx = rd.x > 0. ? W : -W;
+    float ts = (sx - ro.x) / rd.x;
+    vec3 ps = ro + rd * ts;
+    if (ts > 0. && ts < best && abs(ps.z) < D && ps.y > FLOOR && ps.y < RIM) {
+      best = ts;
+      vec3 sc = tile(vec2(ps.z, ps.y), night, 2.1);
+      sc += mix(vec3(.85,1.,.98), vec3(.32,.62,1.), night) * caustics(vec2(ps.z, ps.y * 1.3), t) * mix(.32, .22, night);
+      solid = sc;
+    }
+  }
+  col = solid;
+
+  // Front glassy cross-section at z = D
+  if (rd.z < -.0001) {
+    float tfront = (D - ro.z) / rd.z;
+    vec3 q = ro + rd * tfront;
+    if (tfront > 0. && tfront < best && abs(q.x) < W && q.y > FLOOR - .16 && q.y < waterY) {
+      if (q.y <= FLOOR) {
+        vec3 lip = tile(vec2(q.x, q.y), night, 2.1) * mix(.72, .55, night);
+        col = lip;
+      } else {
+        float depth = clamp((waterY - q.y) / (waterY - FLOOR + .01), 0., 1.);
+        vec3 shallow = mix(vec3(.28,.76,.78), vec3(.10,.30,.48), night);
+        vec3 deep = mix(vec3(.04,.34,.48), vec3(.015,.08,.22), night);
+        vec3 wc = mix(shallow, deep, pow(depth, .75));
+        float shafts = caustics(vec2(q.x * 1.2 + q.y * .25, t * .07), t) * .7;
+        wc += mix(vec3(.75,.98,.96), vec3(.25,.58,.95), night) * shafts * .28;
+        wc += vec3(.18,.45,.55) * noise(vec2(q.x * 14., q.y * 14. - t * .4)) * .05;
+        col = mix(col, wc, .44 + depth * .26);
+        float meniscus = exp(-abs(q.y - waterY) * 78.);
+        col += mix(vec3(1.,.98,.90), vec3(.62,.84,1.), night) * meniscus * .75;
+        float edgeGlow = 1. - smoothstep(0., .08, W - abs(q.x));
+        col += vec3(.65,.92,1.) * edgeGlow * .12;
+      }
+    }
+  }
+  // Top water surface y = waterY
+  if (rd.y < -.0001) {
+    float tsurf = (waterY - ro.y) / rd.y;
+    vec3 p = ro + rd * tsurf;
+    if (tsurf > 0. && tsurf < best && abs(p.x) < W && abs(p.z) < D) {
+      vec2 rp = ripples(suv);
+      vec2 slope = rp * .30 + vec2(sin(p.x * 5. + t * 1.1) * .016, cos(p.z * 6. - t * .9) * .014);
+      vec3 N = normalize(vec3(slope.x, 1., slope.y));
+      vec3 R = reflect(rd, N);
+      float fres = .12 + .85 * pow(1. - max(dot(-rd, N), 0.), 4.);
+      vec3 refl = sky(R, night, sun);
+      vec3 tint = mix(vec3(.20,.58,.66), vec3(.05,.16,.32), night);
+      col = mix(col * mix(vec3(.88,.99,1.), vec3(.62,.78,.98), night), refl, fres);
+      col += tint * .10;
+      vec3 sunDir = normalize(vec3(sin(sun) * .7, .55, -cos(sun) * .5));
+      col += mix(vec3(1.,.95,.80), vec3(.70,.85,1.), night) * pow(max(dot(R, sunDir), 0.), 90.) * mix(1.4, .55, night);
+    }
+  }
+  fragColor = vec4(grade(col, uv), 1.);
+}
+</script>
+<script src="poolgl.js"></script>
+<script>
+PoolGL({ level: .42, sun: .35, drag: 'sun', rippleStrength: .45,
+  readout: s => 'FILL ' + Math.round(s.level * 100) + '%  ·  SUN ' + Math.round(((s.sun % 6.283) + 6.283) % 6.283 * 57) + '°' });
+</script>
+</body>
+</html>

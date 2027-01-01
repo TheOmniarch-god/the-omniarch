@@ -1,0 +1,21 @@
+@font-face{font-family:"Funnel";src:url("../assets/fonts/g/funnel-latin.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Zen";src:url("../assets/fonts/g/zenmaru-700-latin.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#070d13;--paper:#ece4d2;--gold:#c99d5a;--teal:#7ad2cf;--dim:rgba(236,228,210,.58);--hair:rgba(236,228,210,.15)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:"Zen",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:1}
+.hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+.hud a,.hud button{pointer-events:auto;color:var(--paper);text-decoration:none;font-family:inherit}
+.head{position:absolute;top:26px;left:32px;display:flex;align-items:baseline;gap:14px}
+.num{font-family:"Funnel",serif;font-size:13px;color:var(--gold);letter-spacing:.16em}
+.title{font-family:"Funnel",serif;font-size:22px;letter-spacing:-.01em;font-weight:500}
+.thesis{margin:6px 0 0;font-size:12px;color:var(--dim);letter-spacing:.02em;max-width:46ch;line-height:1.5}
+.nav{position:absolute;top:26px;right:32px;display:flex;gap:8px}
+.nav a,.nav button{font-size:11px;letter-spacing:.07em;color:var(--dim);border:1px solid var(--hair);padding:8px 13px;border-radius:999px;background:rgba(7,13,19,.45);backdrop-filter:blur(8px);cursor:pointer;transition:color .2s,border-color .2s}
+.nav a:hover,.nav button:hover{color:var(--paper);border-color:var(--gold)}
+.hint{position:absolute;bottom:26px;left:32px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.readout{position:absolute;bottom:26px;right:32px;font-family:"Funnel",serif;font-size:13px;letter-spacing:.08em;color:var(--gold);text-align:right}
+.hair{position:absolute;inset:14px;border:1px solid var(--hair);border-radius:18px;pointer-events:none}
+.fallback{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:40px;z-index:20;background:var(--ink)}
+.fallback.on{display:grid}
+.fallback p{max-width:44ch;font-size:14px;line-height:1.6;color:var(--dim)}
