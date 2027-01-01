@@ -19,7 +19,7 @@ float basin(vec2 p) {
   return r - length(p);
 }
 vec3 pebbles(vec2 p, float night) {
-  vec2 bg = mix(vec3(.30,.30,.27), vec3(.065,.09,.12), night) * (.78 + .38 * fbm(p * 6.));
+  vec3 bg = mix(vec3(.30,.30,.27), vec3(.065,.09,.12), night) * (.78 + .38 * fbm(p * 6.));
   vec3 c = bg;
   for (int j = 0; j < 2; j++) {
     float s = j == 0 ? 6.5 : 10.5;

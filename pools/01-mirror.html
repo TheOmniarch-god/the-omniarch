@@ -21,21 +21,23 @@ vec3 env(vec3 r, vec3 ro, float night) {
   vec3 col = mix(mix(vec3(.88,.85,.78), vec3(.30,.44,.54), h),
                  mix(vec3(.05,.075,.12), vec3(.008,.016,.036), h), night);
   if (r.z < -.02) {
-    float t = (-7.5 - ro.z) / r.z;
+    float t = (-3.2 - ro.z) / r.z;
     vec3 q = ro + r * t;
-    float bay = fract((q.x + 10.) * .22);
+    float bay = fract((q.x + 10.) * .52);
     float edge = min(bay, 1. - bay);
-    float pillar = 1. - smoothstep(.09, .15, edge);
-    float arch = 1. - smoothstep(2.0, 2.35, abs(q.y - .9));
-    col = mix(col, mix(vec3(.035,.045,.055), vec3(.04,.036,.042), night), pillar * arch);
-    float lamp = exp(-pow((bay - .5) * 6.5, 2.)) * exp(-pow((q.y - .35) * 1.45, 2.));
-    vec3 warm = mix(vec3(1.,.92,.75), vec3(1.,.66,.28), night);
-    col += warm * lamp * mix(.30, 2.1, night);
-    col += warm * exp(-pow((q.y - 2.35) * 7., 2.)) * mix(.10, .40, night);
+    float pillar = 1. - smoothstep(.10, .16, edge);
+    float arch = 1. - smoothstep(1.40, 1.72, abs(q.y - 1.90));
+    col = mix(col, mix(vec3(.035,.045,.055), vec3(.035,.032,.038), night), pillar * arch);
+    float lamp = exp(-pow((bay - .5) * 5.5, 2.)) * exp(-pow((q.y - 1.95) * 1.15, 2.));
+    vec3 warm = mix(vec3(1.,.90,.68), vec3(1.,.64,.24), night);
+    col += warm * lamp * mix(.75, 2.6, night);
+    col += warm * exp(-pow((q.y - 3.05) * 7., 2.)) * mix(.18, .55, night);
   }
   if (night > .05 && r.y > .02) {
-    vec2 sp = floor(r.xz / max(r.y, .12) * 78.);
-    col += vec3(.85,.9,1.) * step(.995, hash12(sp)) * night * smoothstep(.02,.22,r.y) * .9;
+    vec2 sc = r.xz / max(r.y, .12) * 78.;
+    vec2 sp = floor(sc);
+    float star = smoothstep(.16, .02, length(fract(sc) - .5)) * step(.993, hash12(sp));
+    col += vec3(.85,.9,1.) * star * night * smoothstep(.02,.22,r.y) * .85;
   }
   return col;
 }
