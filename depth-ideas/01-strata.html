@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 — Strata</title><link rel="stylesheet" href="common.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud"><div class="hair"></div>
+  <div class="head"><span class="num">01</span><div><div class="title">Strata</div><p class="thesis">Depth = time. Every page is a sediment bed; to read is to excavate.</p></div></div>
+  <a class="back" href="index.html">← All depth ideas</a>
+  <div class="hint">Scroll or drag to dig</div>
+  <div class="readout" id="read"></div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),read=document.getElementById('read');
+let W=0,H=0,DPR=1,target=0,pos=0,dust=[];
+const LAYERS=[
+ {name:"Topsoil",yr:"2026",col:[58,49,38],art:"A bookmark, pressed flat"},
+ {name:"Loam",yr:"2024",col:[48,42,36],art:"A margin full of questions"},
+ {name:"Clay",yr:"2022",col:[66,43,34],art:"A letter never posted"},
+ {name:"Silt",yr:"2019",col:[54,50,44],art:"A library card, softened"},
+ {name:"Sandstone",yr:"2016",col:[82,64,45],art:"The first book read twice"},
+ {name:"Shale",yr:"2012",col:[44,52,56],art:"A notebook of borrowed lines"},
+ {name:"Limestone",yr:"2008",col:[72,74,68],art:"A name written in chalk"},
+ {name:"Slate",yr:"2003",col:[34,44,51],art:"A story told at night"},
+ {name:"Basalt",yr:"1998",col:[26,33,40],art:"A voice reading aloud"},
+ {name:"Obsidian",yr:"before",col:[15,20,27],art:"The first question"}
+];
+const BED=240, TOTAL=LAYERS.length*BED;
+function resize(){DPR=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;c.width=W*DPR;c.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',resize);resize();
+addEventListener('wheel',e=>{target+=e.deltaY*.85;e.preventDefault()},{passive:false});
+let drag=null;
+addEventListener('pointerdown',e=>drag=e.clientY);
+addEventListener('pointermove',e=>{if(drag!==null){target-=(e.clientY-drag)*1.6;drag=e.clientY}});
+addEventListener('pointerup',()=>drag=null);
+const hash=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)};
+function draw(t){
+  pos+=(target-pos)*.08;target=Math.max(0,Math.min(TOTAL-H*.4,target));pos=Math.max(0,Math.min(TOTAL-H*.4,pos));
+  x.fillStyle='#0a1017';x.fillRect(0,0,W,H);
+  const start=Math.max(0,Math.floor(pos/BED)-1),end=Math.min(LAYERS.length,Math.ceil((pos+H)/BED)+1);
+  for(let i=start;i<end;i++){
+    const L=LAYERS[i],yTop=i*BED-pos;
+    const wave=u=>Math.sin(u*5.2+i*1.7)*9+Math.sin(u*11+i*3.1)*3;
+    x.beginPath();x.moveTo(0,yTop+wave(0));
+    for(let px=0;px<=W;px+=10)x.lineTo(px,yTop+wave(px/W));
+    x.lineTo(W,yTop+BED+12);x.lineTo(0,yTop+BED+12);x.closePath();
+    const g=x.createLinearGradient(0,yTop,0,yTop+BED);
+    g.addColorStop(0,`rgb(${L.col[0]+8},${L.col[1]+8},${L.col[2]+8})`);
+    g.addColorStop(1,`rgb(${Math.max(0,L.col[0]-10)},${Math.max(0,L.col[1]-10)},${Math.max(0,L.col[2]-10)})`);
+    x.fillStyle=g;x.fill();
+    x.strokeStyle='rgba(201,157,90,.34)';x.lineWidth=1;x.stroke();
+    // grain & pebbles
+    for(let k=0;k<90;k++){
+      const px=hash(i*31+k,1)*W,py=yTop+hash(i*31+k,2)*BED,r=.5+hash(i*31+k,3)*1.8;
+      x.fillStyle=`rgba(0,0,0,${.08+hash(i*31+k,4)*.18})`;x.beginPath();x.arc(px,py,r,0,7);x.fill();
+    }
+    // embedded artifact + caption
+    const ax=W*.28+hash(i,9)*W*.44,ay=yTop+BED*.52;
+    if(ay>-60&&ay<H+60){
+      x.save();x.translate(ax,ay);x.rotate((hash(i,11)-.5)*.5);
+      x.strokeStyle='rgba(236,228,210,.55)';x.lineWidth=1.2;
+      x.strokeRect(-22,-28,44,56);x.beginPath();x.moveTo(-14,-16);x.lineTo(14,-16);x.moveTo(-14,-6);x.lineTo(14,-6);x.moveTo(-14,4);x.lineTo(8,4);x.stroke();
+      x.fillStyle='rgba(201,157,90,.7)';x.font='11px Georgia';x.fillText(L.yr,-12,22);
+      x.restore();
+      x.fillStyle='rgba(236,228,210,.72)';x.font='13px Georgia';x.fillText(L.art,ax+40,ay+4);
+      x.fillStyle='rgba(201,157,90,.55)';x.font='10px sans-serif';x.fillText(L.name.toUpperCase(),ax+40,ay-14);
+    }
+  }
+  // dust motes disturbed by digging
+  const spd=Math.abs(target-pos);
+  if(spd>.3&&dust.length<70)dust.push({x:Math.random()*W,y:Math.random()*H,vy:-.3-Math.random()*1.2,vx:(Math.random()-.5)*.6,a:.3+Math.random()*.4,r:.6+Math.random()*1.5});
+  for(let i=dust.length-1;i>=0;i--){const d=dust[i];d.y+=d.vy;d.x+=d.vx+Math.sin(t+d.y*.02)*.2;d.a-=.004;if(d.a<=0){dust.splice(i,1);continue}x.fillStyle=`rgba(236,228,210,${d.a})`;x.beginPath();x.arc(d.x,d.y,d.r,0,7);x.fill()}
+  // depth ruler
+  const depth=Math.round(pos/6);
+  x.strokeStyle='rgba(236,228,210,.2)';x.beginPath();x.moveTo(W-52,90);x.lineTo(W-52,H-90);x.stroke();
+  for(let m=0;m<10;m++){const y=90+(H-180)*m/9;x.beginPath();x.moveTo(W-52,y);x.lineTo(W-42,y);x.stroke()}
+  const cy=90+Math.min(1,pos/(TOTAL-H*.4))*(H-180);
+  x.fillStyle='#c99d5a';x.beginPath();x.arc(W-52,cy,4,0,7);x.fill();
+  const cur=LAYERS[Math.min(LAYERS.length-1,Math.floor((pos+H*.45)/BED))];
+  read.innerHTML=`${depth} m &nbsp;·&nbsp; ${cur.name} &nbsp;·&nbsp; ${cur.yr}`;
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

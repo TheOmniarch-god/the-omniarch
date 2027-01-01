@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 — Lookback Time</title><link rel="stylesheet" href="common.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud"><div class="hair"></div>
+  <div class="head"><span class="num">04</span><div><div class="title">Lookback Time</div><p class="thesis">Depth = distance = the past. Looking farther out is looking further back.</p></div></div>
+  <a class="back" href="index.html">← All depth ideas</a>
+  <div class="hint">Scroll to zoom the log scale · drag to turn the sky</div>
+  <div class="readout" id="read"></div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),read=document.getElementById('read');
+let W,H,zoom=0,target=0,rot=0,rotT=0,hover=null;
+const LABELS=["A letter never sent","First library card","The city before the map","A voice on the stairs","A borrowed novel","A page torn out","The house with the blue door","A name in chalk","A story told at night","The first question","A bookmark pressed flat","An unfinished sentence","A Sunday afternoon","A margin of notes","The last page"];
+const STARS=[];
+for(let ring=0;ring<11;ring++)for(let k=0;k<Math.min(20,5+ring*2);k++){
+  const seed=ring*37+k*13;
+  STARS.push({ring,ang:(k/(5+ring*2))*Math.PI*2+Math.sin(seed)*.35,label:LABELS[(ring*3+k)%LABELS.length],size:1+((seed*7)%10)/7});
+}
+const STARFIELD=Array.from({length:220},(_,i)=>({a:i*2.39996,r:Math.pow(Math.sin(i*12.9898)*43758.5453%1,0.5),s:Math.random()}));
+function resize(){W=innerWidth;H=innerHeight;c.width=W*Math.min(devicePixelRatio,2);c.height=H*Math.min(devicePixelRatio,2);x.setTransform(Math.min(devicePixelRatio,2),0,0,Math.min(devicePixelRatio,2),0,0)}
+addEventListener('resize',resize);resize();
+addEventListener('wheel',e=>{target=Math.max(-1.2,Math.min(3.4,target+e.deltaY*.0022));e.preventDefault()},{passive:false});
+let drag=null;
+c.addEventListener('pointerdown',e=>{drag=[e.clientX,rotT]});
+c.addEventListener('pointermove',e=>{if(drag)rotT=drag[1]+(e.clientX-drag[0])*.004;else hover=hit(e.clientX,e.clientY)});
+addEventListener('pointerup',()=>drag=null);
+function screenR(ring){return Math.pow(10,ring*.42-1.2)*Math.pow(2.2,zoom)*22}
+function hit(px,py){const cx=W/2,cy=H/2;let best=null;for(const s of STARS){const r=screenR(s.ring),a=s.ang+rot;const sx=cx+Math.cos(a)*r,sy=cy+Math.sin(a)*r;const d=Math.hypot(px-sx,py-sy);if(d<11&&(!best||d<best.d))best={s,d}}return best?.s||null}
+function frame(ms){
+  const t=ms/1000;zoom+=(target-zoom)*.08;rot+=(rotT-rot)*.1;
+  x.fillStyle='#040a11';x.fillRect(0,0,W,H);
+  const cx=W/2,cy=H/2;
+  // background starfield
+  for(const f of STARFIELD){const r=f.r*Math.hypot(W,H)*.7,a=f.a+rot*.15;x.fillStyle=`rgba(236,228,210,${.05+f.s*.18})`;x.fillRect(cx+Math.cos(a)*r,cy+Math.sin(a)*r,1,1)}
+  // logarithmic rings = orders of magnitude of years
+  for(let ring=0;ring<11;ring++){
+    const r=screenR(ring);if(r<14||r>Math.hypot(W,H))continue;
+    const fade=Math.max(.04,.55-ring*.045);
+    x.strokeStyle=`rgba(201,157,90,${fade})`;x.lineWidth=1;
+    x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();
+    x.fillStyle=`rgba(201,157,90,${fade+.12})`;x.font='10px Georgia, serif';x.textAlign='left';
+    const yrs=Math.round(Math.pow(10,ring*.68));
+    x.fillText(yrs===1?'NOW':yrs+' YR',cx+r*Math.cos(-.7)+6,cy+r*Math.sin(-.7)-4);
+  }
+  // radial sight lines
+  for(let i=0;i<12;i++){const a=i*Math.PI/6+rot;x.strokeStyle='rgba(236,228,210,.04)';x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*Math.hypot(W,H),cy+Math.sin(a)*Math.hypot(W,H));x.stroke()}
+  // stories as points, dimming with lookback distance
+  const pts=[];
+  for(const s of STARS){
+    const r=screenR(s.ring);if(r<10||r>Math.hypot(W,H))continue;
+    const a=s.ang+rot,sx=cx+Math.cos(a)*r,sy=cy+Math.sin(a)*r;
+    const fade=Math.max(.12,1-s.ring*.08);
+    x.fillStyle=`rgba(236,228,210,${fade})`;x.beginPath();x.arc(sx,sy,s.size,0,7);x.fill();
+    if(s===hover){x.strokeStyle='#c99d5a';x.lineWidth=1;x.beginPath();x.arc(sx,sy,9,0,7);x.stroke()}
+    pts.push([sx,sy,s,fade]);
+  }
+  // faint constellation threads between adjacent points on the same ring
+  x.strokeStyle='rgba(105,199,196,.10)';x.lineWidth=.7;
+  for(let i=0;i<pts.length-1;i++){const A=pts[i],B=pts[i+1];if(A[2].ring===B[2].ring&&Math.hypot(A[0]-B[0],A[1]-B[1])<260){x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.stroke()}}
+  // origin
+  x.fillStyle='#c99d5a';x.beginPath();x.arc(cx,cy,3,0,7);x.fill();
+  if(hover){x.textAlign='center';x.fillStyle='#ece4d2';x.font='italic 14px Georgia, serif';x.fillText(hover.label,cx,cy-8)}
+  const yrs=Math.round(Math.pow(10,(zoom+1.2)/.42*.68));
+  read.innerHTML=`HORIZON &nbsp;·&nbsp; ${zoom<0?'NOW':yrs.toLocaleString()+' YEARS BACK'}`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 — The Section</title><link rel="stylesheet" href="common.css">
+<style>
+.legend{position:absolute;left:32px;bottom:64px;display:flex;flex-direction:column;gap:7px;font-size:11px;letter-spacing:.06em;color:rgba(236,228,210,.35)}
+.legend i{display:inline-block;width:18px;height:1px;vertical-align:middle;margin-right:10px;background:currentColor}
+.legend b{font-weight:400;color:inherit;transition:color .2s}
+.legend b.on{color:#ece4d2}
+.legend b.on i{background:#c99d5a}
+</style>
+</head>
+<body>
+<div class="hud"><div class="hair"></div>
+  <div class="head"><span class="num">02</span><div><div class="title">The Section</div><p class="thesis">Depth = anatomy. To understand a book is to cut it open.</p></div></div>
+  <a class="back" href="index.html">← All depth ideas</a>
+  <div class="legend" id="legend"></div>
+  <div class="hint">Drag left / right to move the section plane</div>
+  <div class="readout" id="read"></div>
+</div>
+<script src="../vendor/three-0.158.0.min.js"></script>
+<script>
+const T=THREE,R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);R.localClippingEnabled=true;document.body.prepend(R.domElement);
+R.domElement.style.position='fixed';R.domElement.style.inset='0';R.domElement.style.zIndex='1';R.domElement.style.touchAction='none';
+const S=new T.Scene,S_cam=new T.PerspectiveCamera(36,innerWidth/innerHeight,.1,50);S_cam.position.set(2.6,2.5,3.6);S_cam.lookAt(0,0,0);
+const plane=new T.Plane(new T.Vector3(-1,0,0),0.1);
+const clip=[plane];
+S.add(new T.AmbientLight(0x7ea5b0,.55));
+const key=new T.DirectionalLight(0xffd8a0,1.7);key.position.set(3,5,2);S.add(key);
+const fill=new T.DirectionalLight(0x6fb8d8,.7);fill.position.set(-3,2,-3);S.add(fill);
+const mat=(c,rough=.85,metal=0)=>new T.MeshStandardMaterial({color:c,roughness:rough,metalness:metal,clippingPlanes:clip,side:T.DoubleSide});
+const root=new T.Group();S.add(root);
+// Covers & spine (book-binding board)
+const board=mat(0x24323c,.72),gold=mat(0xc99d5a,.35,.55);
+const top=new T.Mesh(new T.BoxGeometry(2.46,.04,1.78),board);top.position.set(0,.31,0);root.add(top);
+const bot=new T.Mesh(new T.BoxGeometry(2.46,.04,1.78),board);bot.position.set(0,-.31,0);root.add(bot);
+const spine=new T.Mesh(new T.BoxGeometry(2.46,.62,.08),board);spine.position.set(0,0,-.87);root.add(spine);
+for(const y of [.25,-.25]){const band=new T.Mesh(new T.BoxGeometry(2.45,.012,.012),gold);band.position.set(0,y,-.912);root.add(band)}
+// Signatures: folded sheets stacked in the block
+const sheets=[];
+for(let i=0;i<26;i++){
+  const y=-.26+i*(.52/25);
+  const shade=218+Math.round(Math.sin(i*1.7)*9);
+  const m=mat(new T.Color().setRGB(shade/255,(shade-10)/255,(shade-32)/255),.94);
+  const g=new T.BoxGeometry(2.32,.014,1.62);
+  const sh=new T.Mesh(g,m);sh.position.set(0,y,.02);root.add(sh);sheets.push(sh);
+  // ink rules on exposed pages
+  if(i%2===0){
+    const ink=mat(0x2d3a42,1);
+    for(let k=0;k<3;k++){const r=new T.Mesh(new T.BoxGeometry(1.8,.002,.008),ink);r.position.set(-.04,y+.009,-(.3+k*.22));root.add(r)}
+  }
+}
+// Binding threads & glue line along the spine
+for(let i=-1.05;i<=1.05;i+=.3){
+  const th=new T.Mesh(new T.TorusGeometry(.07,.008,8,24,Math.PI),gold);
+  th.position.set(i,-.02,-.76);th.rotation.set(0,0,0);root.add(th);
+}
+const glue=new T.Mesh(new T.BoxGeometry(2.32,.5,.02),mat(0x8d6b45,.9));glue.position.set(0,0,-.78);root.add(glue);
+// The section blade: a faint luminous plane where the cut happens
+const blade=new T.Mesh(new T.PlaneGeometry(2.4,1.1),new T.MeshBasicMaterial({color:0xc99d5a,transparent:true,opacity:.06,side:T.DoubleSide,blending:T.AdditiveBlending,depthWrite:false}));
+blade.rotation.y=Math.PI/2;blade.position.set(.1,0,0);S.add(blade);
+const edge=new T.Mesh(new T.BoxGeometry(.008,.66,1.82),new T.MeshBasicMaterial({color:0xe6c388,transparent:true,opacity:.55,blending:T.AdditiveBlending,depthWrite:false}));
+edge.position.set(.1,0,0);S.add(edge);
+const legend=[["Cover board",0x24323c],["Endpapers",0xb9ab8e],["Signatures (folded sheets)",0xe6dcc2],["Ink",0x2d3a42],["Binding thread & glue",0xc99d5a]];
+document.getElementById('legend').innerHTML=legend.map(([n],i)=>`<b data-i="${i}"><i></i>${n}</b>`).join('');
+const bs=[...document.querySelectorAll('#legend b')];
+let cut=.1,target=.1,drag=false,lastX=0,orbit=0;
+function setCut(v){target=Math.max(-1.18,Math.min(1.18,v))}
+R.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;R.domElement.setPointerCapture(e.pointerId)});
+R.domElement.addEventListener('pointermove',e=>{orbit=(e.clientX/innerWidth-.5)*.5;if(drag){setCut(target+(e.clientX-lastX)*.005);lastX=e.clientX}});
+addEventListener('pointerup',()=>drag=false);
+addEventListener('wheel',e=>{setCut(target+e.deltaY*.002);e.preventDefault()},{passive:false});
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);S_cam.aspect=innerWidth/innerHeight;S_cam.updateProjectionMatrix()});
+const read=document.getElementById('read');
+function frame(t){
+  cut+=(target-cut)*.12;plane.constant=cut;blade.position.x=cut;edge.position.x=cut;
+  S_cam.position.x=2.6+orbit*1.4;S_cam.position.z=3.6-orbit*.6;S_cam.lookAt(0,0,0);
+  const pct=Math.round((cut+1.18)/2.36*100);
+  const sig=Math.max(1,Math.min(26,Math.round((cut+1.18)/2.36*26)));
+  read.innerHTML=`SECTION ${pct}% &nbsp;·&nbsp; SIGNATURE ${String(sig).padStart(2,'0')}`;
+  bs.forEach((b,i)=>b.classList.toggle('on',i===(pct<8?0:pct<20?1:pct<80?2:pct<92?3:4)));
+  R.render(S,S_cam);requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

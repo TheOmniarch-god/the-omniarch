@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Depth Ideas — an index of descents</title>
+<style>
+@font-face{font-family:"Funnel";src:url("../assets/fonts/g/funnel-latin.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Zen";src:url("../assets/fonts/g/zenmaru-700-latin.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#0a1017;--paper:#ece4d2;--gold:#c99d5a;--dim:rgba(236,228,210,.55);--hair:rgba(236,228,210,.14)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--ink);color:var(--paper);font-family:"Zen",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background-image:radial-gradient(ellipse at 50% -10%,#103447 0%,transparent 60%)}
+.wrap{max-width:1180px;margin:0 auto;padding:56px 32px 80px}
+.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--hair);padding-bottom:26px}
+h1{font-family:"Funnel",serif;font-weight:500;font-size:clamp(34px,5vw,58px);letter-spacing:-.02em;margin:0}
+.sub{color:var(--dim);font-size:13px;line-height:1.65;max-width:52ch;margin:20px 0 40px}
+.sub em{color:var(--paper);font-style:normal}
+.live{font-size:12px;color:var(--gold);border:1px solid rgba(201,157,90,.4);padding:8px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.live:hover{background:rgba(201,157,90,.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{position:relative;display:block;text-decoration:none;color:inherit;border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.02);transition:transform .25s,border-color .25s,background .25s}
+.card:hover{transform:translateY(-3px);border-color:rgba(201,157,90,.55);background:rgba(201,157,90,.05)}
+.art{height:132px;position:relative;overflow:hidden;border-bottom:1px solid var(--hair)}
+.art canvas{width:100%;height:100%;display:block}
+.body{padding:18px 20px 20px}
+.idx{font-family:"Funnel",serif;font-size:11px;letter-spacing:.2em;color:var(--gold)}
+h2{font-family:"Funnel",serif;font-weight:500;font-size:24px;margin:6px 0 8px;letter-spacing:-.01em}
+.meta{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal,#69c7c4);margin-bottom:10px}
+p{font-size:12.5px;line-height:1.6;color:var(--dim);margin:0}
+.arrow{position:absolute;right:20px;top:18px;color:var(--gold);font-size:18px;opacity:.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Other depths</h1>
+    <a class="live" href="/">↗ The Abyssal Library (port 8000)</a>
+  </div>
+  <p class="sub">Seven ways depth can mean something other than water. Each is a small, playable appearance study — <em>no new content, no altered functions</em>, just a different physical law for what it means to go beneath the surface. Pick one to descend.</p>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const IDEAS=[
+  {n:"01",f:"01-strata.html",t:"Strata",m:"depth = time",d:"A geological cut through a reading life. Scroll to dig; every bed of sediment is a chapter, and every artifact is something buried."},
+  {n:"02",f:"02-section.html",t:"The Section",m:"depth = anatomy",d:"A book sliced open by a draggable plane. To understand is to cut something open — cover, signatures, binding threads, ink."},
+  {n:"03",f:"03-optics.html",t:"Optics",m:"depth = mediation",d:"Two glass lenses over a manuscript. Drag them into alignment; nothing is seen directly, and meaning is an alignment of media."},
+  {n:"04",f:"04-lookback.html",t:"Lookback Time",m:"depth = distance = the past",d:"A logarithmic sky of stories. Zoom out and looking farther away becomes looking further back."},
+  {n:"05",f:"05-mise.html",t:"Mise-en-abyme",m:"depth = recursion",d:"A reader inside a book inside a room. An endless descent through copies of the same threshold."},
+  {n:"06",f:"06-contour.html",t:"Contour",m:"depth = measured quantity",d:"A topography drawn from a dataset of reading hours. Data becomes a place when you give it elevation."},
+  {n:"07",f:"07-unlit.html",t:"The Unlit Chamber",m:"depth = attention",d:"A dark room with hidden writing. Only what your lamp touches exists; attention is the only light."}
+];
+const grid=document.getElementById('grid');
+grid.innerHTML=IDEAS.map((x,i)=>`<a class="card" href="${x.f}"><div class="art"><canvas data-i="${i}"></canvas></div><div class="body"><div class="idx">${x.n}</div><h2>${x.t}</h2><div class="meta">${x.m}</div><p>${x.d}</p></div><span class="arrow">↗</span></a>`).join('');
+// Mini animated thumbnails, one distinct visual grammar per idea
+const thumbs=[
+ (c,t)=>{const x=c.getContext('2d'),w=c.width,h=c.height;for(let i=0;i<9;i++){const y=h*i/9+Math.sin(t*.4+i)*4;x.fillStyle=`hsl(${200-i*14},${28+i*3}%,${10+i*2}%)`;x.fillRect(0,y,w,h/9+2);x.strokeStyle='rgba(201,157,90,.28)';x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke()}},
+ (c,t)=>{const x=c.getContext('2d'),w=c.width,h=c.height;x.fillStyle='#151d24';x.fillRect(0,0,w,h);const k=(Math.sin(t*.7)+1)/2;for(let i=0;i<14;i++){const px=w*.2+i*(w*.6/14);x.fillStyle=i>14*k?'#e7ddc7':'#8a6a3d';x.fillRect(px,32,3,h-64)}x.strokeStyle='#c99d5a';x.lineWidth=2;x.beginPath();x.moveTo(w*.2+14*k,h*.6);x.lineTo(w*.8,h*.6);x.stroke()},
+ (c,t)=>{const x=c.getContext('2d'),w=c.width,h=c.height;x.fillStyle='#08121a';x.fillRect(0,0,w,h);x.fillStyle='rgba(236,228,210,.35)';x.font='16px Georgia';x.fillText('to read is to look through',30,h/2);const a=w*.42+Math.sin(t*.6)*22,b=w*.58-Math.sin(t*.6)*22;for(const [cx,col] of [[a,'rgba(105,199,196,.22)'],[b,'rgba(201,157,90,.22)']]){x.beginPath();x.arc(cx,h/2,40,0,7);x.fillStyle=col;x.fill();x.strokeStyle='rgba(236,228,210,.5)';x.stroke()}},
+ (c,t)=>{const x=c.getContext('2d'),w=c.width,h=c.height;x.fillStyle='#050b12';x.fillRect(0,0,w,h);for(let r=1;r<=4;r++){x.strokeStyle=`rgba(201,157,90,${.4/r})`;x.beginPath();x.arc(w/2,h/2,r*34+Math.sin(t*.5)*6,0,7);x.stroke()}for(let i=0;i<16;i++){const a=i*2.399+t*.05,r=18+i*9;x.fillStyle=`rgba(236,228,210,${.8-i*.04})`;x.fillRect(w/2+Math.cos(a)*r,h/2+Math.sin(a)*r,2,2)}},
+ (c,t)=>{const x=c.getContext('2d'),w=c.width,h=c.height;x.fillStyle='#071019';x.fillRect(0,0,w,h);for(let i=0;i<8;i++){const s=Math.pow(.74,i)*(1+((t*.25)%1)*.26),bw=w*s,bh=h*s;x.strokeStyle=`rgba(201,157,90,${.25+i*.07})`;x.lineWidth=1.5;x.strokeRect((w-bw)/2,(h-bh)/2,bw,bh)}},
+ (c,t)=>{const x=c.getContext('2d'),w=c.width,h=c.height;x.fillStyle='#07121a';x.fillRect(0,0,w,h);for(let k=1;k<=10;k++){x.strokeStyle=`rgba(${100+k*12},${170+k*6},${170+k*2},${.15+k*.05})`;x.beginPath();for(let px=0;px<=w;px+=4){const u=px/w,py=h*.55-k*7-Math.exp(-Math.pow((u-.5)*3.2,2))*26+Math.sin(u*9+t*.5)*4;px===0?x.moveTo(px,py):x.lineTo(px,py)}x.stroke()}},
+ (c,t)=>{const x=c.getContext('2d'),w=c.width,h=c.height;x.fillStyle='#03060a';x.fillRect(0,0,w,h);const cx=w*.5+Math.sin(t*.6)*70,cy=h*.5;const g=x.createRadialGradient(cx,cy,2,cx,cy,72);g.addColorStop(0,'rgba(236,228,210,.95)');g.addColorStop(.35,'rgba(201,157,90,.35)');g.addColorStop(1,'rgba(0,0,0,0)');x.save();x.globalCompositeOperation='lighter';x.fillStyle=g;x.fillRect(0,0,w,h);x.restore();x.fillStyle='rgba(236,228,210,.5)';x.font='11px Georgia';x.fillText('hidden lines',cx-30,cy)}
+];
+function fit(c){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio,2);c.width=r.width*d;c.height=r.height*d}
+function loop(ms){const t=ms/1000;document.querySelectorAll('.art canvas').forEach(c=>{if(!c.width)fit(c);thumbs[+c.dataset.i](c,t)});requestAnimationFrame(loop)}
+addEventListener('resize',()=>document.querySelectorAll('.art canvas').forEach(fit));
+fit(document.querySelector('canvas'));requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 — The Unlit Chamber</title><link rel="stylesheet" href="common.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud"><div class="hair"></div>
+  <div class="head"><span class="num">07</span><div><div class="title">The Unlit Chamber</div><p class="thesis">Depth = attention. Only what your lamp touches exists.</p></div></div>
+  <a class="back" href="index.html">← All depth ideas</a>
+  <div class="hint">Sweep the lamp across the dark · scroll to widen its cone</div>
+  <div class="readout" id="read"></div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),read=document.getElementById('read');
+let W,H,scene,mask,lit=[],mx=0,my=0,rad=190,radT=190,mote=[];
+const FRAGMENTS=[
+ ["I.","Every room is a question asked in the dark."],
+ ["II.","The margin is where the reader answers back."],
+ ["III.","A book keeps its light long after the lamp is gone."],
+ ["IV.","To attend is to choose what comes into being."],
+ ["V.","Nothing is hidden except from an untrained eye."]
+];
+function build(){
+  scene=document.createElement('canvas');scene.width=W;scene.height=H;const g=scene.getContext('2d');
+  mask=document.createElement('canvas');mask.width=W;mask.height=H;
+  g.fillStyle='#121a20';g.fillRect(0,0,W,H);
+  // faint paper grain & ruled lines
+  for(let y=0;y<H;y+=3){g.fillStyle=`rgba(236,228,210,${Math.random()*.014})`;g.fillRect(0,y,W,1)}
+  g.strokeStyle='rgba(236,228,210,.06)';g.lineWidth=1;
+  for(let y=80;y<H;y+=54){g.beginPath();g.moveTo(60,y);g.lineTo(W-60,y);g.stroke()}
+  // scattered prose at different scales, like walls of an unlit library
+  lit=[];
+  FRAGMENTS.forEach(([n,line],i)=>{
+    const px=W*(.14+(i%3)*.32),py=H*(.20+Math.floor(i/3)*.42);
+    g.fillStyle='rgba(201,157,90,.85)';g.font='13px Georgia, serif';g.fillText(n,px,py-24);
+    g.fillStyle='rgba(236,228,210,.82)';g.font='italic '+Math.round(Math.min(26,W*.02))+'px Georgia, serif';
+    g.fillText(line,px,py);lit.push({x:px+90,y:py-8,text:line});
+  });
+  // small marginalia
+  g.fillStyle='rgba(236,228,210,.30)';g.font='11px Georgia, serif';
+  const notes=['(read twice)','margin, left','a later hand','?','keep this','blank page'];
+  notes.forEach((s,i)=>{const px=W*(.2+((i*37)%70)/100),py=H*(.15+((i*53)%75)/100);g.fillText(s,px,py)});
+  // an engraved keyhole / door plate
+  const dx=W*.5,dy=H*.52;
+  g.strokeStyle='rgba(201,157,90,.35)';g.lineWidth=1.5;g.strokeRect(dx-64,dy-96,128,192);
+  g.beginPath();g.arc(dx,dy-18,16,0,7);g.fillStyle='rgba(201,157,90,.4)';g.fill();
+  g.beginPath();g.moveTo(dx-9,dy-10);g.lineTo(dx+9,dy-10);g.lineTo(dx+15,dy+26);g.lineTo(dx-15,dy+26);g.closePath();g.fill();
+  mote=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:.5+Math.random()*1.4,s:.2+Math.random()*.5,p:Math.random()*7}));
+}
+function resize(){W=innerWidth;H=innerHeight;c.width=W*Math.min(devicePixelRatio,2);c.height=H*Math.min(devicePixelRatio,2);x.setTransform(Math.min(devicePixelRatio,2),0,0,Math.min(devicePixelRatio,2),0,0);mx=W*.5;my=H*.5;build()}
+addEventListener('resize',resize);resize();
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+addEventListener('wheel',e=>{radT=Math.max(70,Math.min(420,radT+e.deltaY*.15));e.preventDefault()},{passive:false});
+function frame(ms){
+  const t=ms/1000;rad+=(radT-rad)*.12;
+  x.fillStyle='#02050a';x.fillRect(0,0,W,H);
+  // mask the scene with a soft lamp cone
+  const g=mask.getContext('2d');g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);
+  g.fillStyle='#121a20';g.fillRect(0,0,W,H);
+  const breathe=1+Math.sin(t*1.4)*.025;
+  const R=rad*breathe;
+  const gr=g.createRadialGradient(mx,my,0,mx,my,R);
+  gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.55,'rgba(0,0,0,.85)');gr.addColorStop(1,'rgba(0,0,0,0)');
+  g.globalCompositeOperation='destination-in';g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.globalCompositeOperation='source-in';g.drawImage(scene,0,0);
+  x.drawImage(mask,0,0);
+  // warm lamp bloom
+  const bloom=x.createRadialGradient(mx,my,0,mx,my,R*.85);
+  bloom.addColorStop(0,'rgba(201,157,90,.14)');bloom.addColorStop(.5,'rgba(201,157,90,.04)');bloom.addColorStop(1,'rgba(0,0,0,0)');
+  x.save();x.globalCompositeOperation='lighter';x.fillStyle=bloom;x.fillRect(0,0,W,H);
+  for(const d of mote){const d2=Math.hypot(d.x-mx,d.y-my);if(d2>R)continue;const a=(1-d2/R)*.45;x.fillStyle=`rgba(236,228,210,${a})`;x.beginPath();x.arc(d.x+Math.sin(t*d.s+d.p)*6,d.y+Math.cos(t*d.s+d.p)*6,d.r,0,7);x.fill()}
+  x.restore();
+  const near=lit.find(l=>Math.hypot(l.x-mx,l.y-my)<rad*.8);
+  read.innerHTML=near?'“'+near.text+'”':'THE REST IS STILL UNLIT';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

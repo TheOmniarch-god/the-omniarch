@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 — Contour</title><link rel="stylesheet" href="common.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud"><div class="hair"></div>
+  <div class="head"><span class="num">06</span><div><div class="title">Contour</div><p class="thesis">Depth = a measured quantity. Data becomes a place when you give it elevation.</p></div></div>
+  <a class="back" href="index.html">← All depth ideas</a>
+  <div class="hint">Move across the terrain to read its elevation</div>
+  <div class="readout" id="read"></div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),read=document.getElementById('read');
+let W,H,G=16,cols,rows,vals,t=0,mx=0,my=0;
+const gauss=(u,v,cu,cv,sx,sy)=>Math.exp(-(((u-cu)/sx)**2+((v-cv)/sy)**2)/2);
+function field(u,v){ // u,v in 0..1 : a reading life, days × hours
+  let h=0;
+  h+=.95*gauss(u,v,.36,.5,.12,.24);
+  h+=.95*gauss(u,v,.64,.5,.12,.24);
+  h+=.45*gauss(u,v,.5,.72,.30,.09);
+  h+=.32*gauss(u,v,.22,.28,.10,.11);
+  h+=.28*gauss(u,v,.78,.30,.10,.11);
+  h+=.06*Math.sin(u*26+Math.sin(v*9))*Math.cos(v*22);
+  return Math.max(0,h);
+}
+function resize(){
+  W=innerWidth;H=innerHeight;c.width=W*Math.min(devicePixelRatio,2);c.height=H*Math.min(devicePixelRatio,2);x.setTransform(Math.min(devicePixelRatio,2),0,0,Math.min(devicePixelRatio,2),0,0);
+  cols=Math.ceil(W/G)+1;rows=Math.ceil(H/G)+1;vals=new Float32Array(cols*rows);
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)vals[j*cols+i]=field(i/(cols-1),j/(rows-1));
+}
+addEventListener('resize',resize);resize();
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+function frame(ms){
+  t=ms/1000;
+  x.fillStyle='#061019';x.fillRect(0,0,W,H);
+  // hillshade: subtle terrain wash
+  for(let j=0;j<rows-1;j+=2)for(let i=0;i<cols-1;i+=2){
+    const v=vals[j*cols+i];if(v<.04)continue;
+    x.fillStyle=`rgba(105,199,196,${Math.min(.14,v*.1)})`;x.fillRect(i*G,j*G,G*2,G*2);
+  }
+  // marching squares contours
+  const LEVELS=22;
+  for(let lv=1;lv<=LEVELS;lv++){
+    const L=lv/LEVELS*1.12;
+    const a=Math.min(1,lv/LEVELS);
+    x.strokeStyle=lv%5===0?`rgba(201,157,90,${.35+a*.55})`:`rgba(${Math.round(90+a*130)},${Math.round(175+a*45)},${Math.round(180-a*70)},${.14+a*.45})`;
+    x.lineWidth=lv%5===0?1.35:.75;
+    x.beginPath();
+    for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){
+      const v0=vals[j*cols+i],v1=vals[j*cols+i+1],v2=vals[(j+1)*cols+i+1],v3=vals[(j+1)*cols+i];
+      const mask=(v0>L?1:0)|(v1>L?2:0)|(v2>L?4:0)|(v3>L?8:0);
+      if(mask===0||mask===15)continue;
+      const px=i*G,py=j*G;
+      const top=[px+G*(L-v0)/(v1-v0),py],right=[px+G,py+G*(L-v1)/(v2-v1)],bot=[px+G*(L-v3)/(v2-v3),py+G],left=[px,py+G*(L-v0)/(v3-v0)];
+      const seg=(A,B)=>{if(A&&B){x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1])}};
+      switch(mask){
+        case 1:case 14:seg(left,top);break;case 2:case 13:seg(top,right);break;
+        case 3:case 12:seg(left,right);break;case 4:case 11:seg(right,bot);break;
+        case 5:seg(left,top);seg(right,bot);break;case 6:case 9:seg(top,bot);break;
+        case 7:case 8:seg(left,bot);break;case 10:seg(left,bot);seg(top,right);break;
+      }
+    }
+    x.stroke();
+  }
+  // a surveyor's crosshair at the cursor
+  const u=Math.max(0,Math.min(1,mx/W)),v=Math.max(0,Math.min(1,my/H)),val=field(u,v);
+  if(mx&&my){
+    x.strokeStyle='rgba(201,157,90,.6)';x.lineWidth=1;
+    x.beginPath();x.moveTo(mx-9,my);x.lineTo(mx+9,my);x.moveTo(mx,my-9);x.lineTo(mx,my+9);x.stroke();
+    x.beginPath();x.arc(mx,my,14,0,7);x.strokeStyle='rgba(201,157,90,.25)';x.stroke();
+    read.innerHTML=`ELEVATION ${(val*100).toFixed(1)} &nbsp;·&nbsp; ${Math.round(val*42)} PAGES / HOUR`;
+  }else read.innerHTML='A LIFE IN PAGES &nbsp;·&nbsp; 365 × 24';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

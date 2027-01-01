@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 — Optics</title><link rel="stylesheet" href="common.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud"><div class="hair"></div>
+  <div class="head"><span class="num">03</span><div><div class="title">Optics</div><p class="thesis">Depth = mediation. Nothing is seen directly; meaning is an alignment of media.</p></div></div>
+  <a class="back" href="index.html">← All depth ideas</a>
+  <div class="hint">Drag either glass lens — bring them into alignment</div>
+  <div class="readout" id="read"></div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),read=document.getElementById('read');
+let W,H,DPR,base=null,baseData=null;
+const R=118;
+const lenses=[{x:.36,y:.54},{x:.64,y:.54}];
+let active=-1,offset=0;
+function buildBase(){
+  const b=document.createElement('canvas');b.width=W;b.height=H;const g=b.getContext('2d');
+  g.fillStyle='#0b141c';g.fillRect(0,0,W,H);
+  // faint ruled manuscript lines
+  g.strokeStyle='rgba(236,228,210,.07)';g.lineWidth=1;
+  for(let y=140;y<H-100;y+=44){g.beginPath();g.moveTo(80,y);g.lineTo(W-80,y);g.stroke()}
+  // illuminated border
+  g.strokeStyle='rgba(201,157,90,.25)';g.lineWidth=1;g.strokeRect(72,110,W-144,H-220);
+  g.fillStyle='rgba(236,228,210,.86)';g.textAlign='center';
+  g.font='300 '+Math.round(Math.min(62,W*.046))+'px Georgia, serif';
+  g.fillText('Nothing is seen directly.',W/2,H*.45);
+  g.fillStyle='rgba(201,157,90,.9)';
+  g.font='italic '+Math.round(Math.min(30,W*.024))+'px Georgia, serif';
+  g.fillText('meaning is an alignment of media',W/2,H*.55);
+  g.fillStyle='rgba(236,228,210,.32)';g.font='13px Georgia, serif';
+  g.fillText('I N D E X   ·   O P T I C S   ·   I I I',W/2,H*.64);
+  base=b;baseData=g.getImageData(0,0,W,H).data;
+}
+function resize(){DPR=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;c.width=W*DPR;c.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);lenses[0].x=W*.36;lenses[1].x=W*.64;lenses[0].y=lenses[1].y=H*.54;buildBase()}
+addEventListener('resize',resize);resize();
+function pick(px,py){for(let i=1;i>=0;i--){const l=lenses[i];if(Math.hypot(px-l.x,py-l.y)<R+16)return i}return -1}
+c.addEventListener('pointerdown',e=>{active=pick(e.clientX,e.clientY);c.setPointerCapture(e.pointerId)});
+c.addEventListener('pointermove',e=>{if(active>=0){lenses[active].x=e.clientX;lenses[active].y=e.clientY}});
+addEventListener('pointerup',()=>active=-1);
+function lens(l,clarity,t){
+  const lx=Math.max(0,Math.round(l.x-R)),ly=Math.max(0,Math.round(l.y-R)),sz=Math.round(R*2);
+  const out=x.createImageData(sz,sz),o=out.data,k=26*(1-clarity)+5,ab=(1-clarity)*5.5;
+  for(let j=0;j<sz;j++)for(let i=0;i<sz;i++){
+    const px=lx+i,py=ly+j,dx=(px-l.x)/R,dy=(py-l.y)/R,d2=dx*dx+dy*dy;
+    if(d2>1)continue;
+    const bend=(1-clarity)*.22*d2+.03*d2;
+    const sx=Math.max(0,Math.min(W-1,Math.round(px-dx*bend*R))),sy=Math.max(0,Math.min(H-1,Math.round(py-dy*bend*R)));
+    const idx=(sy*W+sx)*4,oi=(j*sz+i)*4;
+    const ar=Math.max(0,Math.min(W-1,Math.round(sx-ab))),ag=Math.max(0,Math.min(W-1,Math.round(sx+ab)));
+    o[oi]=baseData[(sy*W+ar)*4];o[oi+1]=baseData[idx+1];o[oi+2]=baseData[(sy*W+ag)*4+2];o[oi+3]=255;
+    // glass tint & edge darkening
+    const edge=Math.pow(d2,3)*.5;
+    o[oi]=o[oi]*(1-edge)+8*edge;o[oi+1]=o[oi+1]*(1-edge)+26*edge;o[oi+2]=o[oi+2]*(1-edge)+34*edge;
+  }
+  x.putImageData(out,lx,ly);
+  // rim & specular
+  x.save();x.beginPath();x.arc(l.x,l.y,R,0,7);
+  x.strokeStyle=`rgba(236,228,210,${.45+clarity*.35})`;x.lineWidth=1.4;x.stroke();
+  x.beginPath();x.arc(l.x,l.y,R-3,0,7);x.strokeStyle='rgba(201,157,90,.28)';x.lineWidth=1;x.stroke();
+  const gr=x.createLinearGradient(l.x-R,l.y-R,l.x+R,l.y+R);
+  gr.addColorStop(0,'rgba(255,255,255,.10)');gr.addColorStop(.4,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(105,199,196,.09)');
+  x.fillStyle=gr;x.fill();x.restore();
+}
+function frame(ms){
+  const t=ms/1000;
+  x.drawImage(base,0,0,W,H);
+  const dist=Math.hypot(lenses[0].x-lenses[1].x,lenses[0].y-lenses[1].y);
+  const clarity=Math.max(0,Math.min(1,1-(dist-18)/110));offset+=(clarity-offset)*.12;
+  // when aligned, a luminous bridge between the lenses
+  if(offset>.5){x.save();x.strokeStyle=`rgba(201,157,90,${(offset-.5)*.8})`;x.lineWidth=1;
+    x.beginPath();x.moveTo(lenses[0].x,lenses[0].y);x.lineTo(lenses[1].x,lenses[1].y);x.stroke();x.restore()}
+  lens(lenses[0],offset,t);lens(lenses[1],offset,t);
+  read.innerHTML=`ALIGNMENT ${Math.round(offset*100)}% &nbsp;·&nbsp; ${offset>.85?'RESOLVED':'REFRACTED'}`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

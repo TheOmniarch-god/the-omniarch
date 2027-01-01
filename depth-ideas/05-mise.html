@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 — Mise-en-abyme</title><link rel="stylesheet" href="common.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud"><div class="hair"></div>
+  <div class="head"><span class="num">05</span><div><div class="title">Mise-en-abyme</div><p class="thesis">Depth = recursion. A reader inside a book inside a room.</p></div></div>
+  <a class="back" href="index.html">← All depth ideas</a>
+  <div class="hint">Move the pointer to lean into the frame · scroll to change the recursion</div>
+  <div class="readout" id="read"></div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),read=document.getElementById('read');
+let W,H,zoom=0,target=0,px=0,py=0;
+function resize(){W=innerWidth;H=innerHeight;c.width=W*Math.min(devicePixelRatio,2);c.height=H*Math.min(devicePixelRatio,2);x.setTransform(Math.min(devicePixelRatio,2),0,0,Math.min(devicePixelRatio,2),0,0)}
+addEventListener('resize',resize);resize();
+addEventListener('wheel',e=>{target=Math.max(-.3,Math.min(.5,target+e.deltaY*.0006));e.preventDefault()},{passive:false});
+addEventListener('pointermove',e=>{px=(e.clientX/W-.5)*.12;py=(e.clientY/H-.5)*.12});
+// One room, drawn in a square of side 2 centered at 0, with a glowing doorway at the centre
+function tile(alpha){
+  const g=x.createLinearGradient(-1,-1,1,1);
+  g.addColorStop(0,`rgba(28,44,54,${alpha})`);g.addColorStop(1,`rgba(8,14,20,${alpha})`);
+  x.fillStyle=g;x.fillRect(-1,-1,2,2);
+  // bookshelves
+  x.strokeStyle=`rgba(201,157,90,${.25*alpha})`;x.lineWidth=.008;
+  for(const s of [-1,1]){
+    x.strokeRect(s*.58-.24,-.72,.48,1.44);
+    for(let k=0;k<5;k++){const y=-.68+k*.28;x.beginPath();x.moveTo(s*.58-.24,y);x.lineTo(s*.58+.24,y);x.stroke();
+      for(let b=0;b<7;b++){x.fillStyle=`rgba(${150+b*12},${120+b*6},${80+b*4},${.22*alpha})`;x.fillRect(s*.58-.21+b*.062,y-.16,.038,.16)}}
+  }
+  // floor & ceiling perspective hints
+  x.strokeStyle=`rgba(236,228,210,${.09*alpha})`;x.beginPath();x.moveTo(-1,-.75);x.lineTo(-.34,-.34);x.moveTo(1,-.75);x.lineTo(.34,-.34);x.moveTo(-1,.75);x.lineTo(-.34,.34);x.moveTo(1,.75);x.lineTo(.34,.34);x.stroke();
+  // the doorway: a rounded gold arch framing the next copy
+  x.beginPath();x.moveTo(-.32,.34);x.lineTo(-.32,-.16);x.arc(0,-.16,.32,Math.PI,0);x.lineTo(.32,.34);x.closePath();
+  x.fillStyle=`rgba(201,157,90,${.10*alpha})`;x.fill();
+  x.strokeStyle=`rgba(201,157,90,${.75*alpha})`;x.lineWidth=.016;x.stroke();
+  // a tiny reader & lamp in the lower foreground
+  x.fillStyle=`rgba(236,228,210,${.55*alpha})`;x.beginPath();x.arc(-.44,.42,.045,0,7);x.fill();x.fillRect(-.48,.47,.08,.14);
+  x.fillStyle=`rgba(201,157,90,${.6*alpha})`;x.fillRect(.42,.36,.1,.04);
+  const lg=x.createRadialGradient(.47,.4,0,.47,.4,.22);lg.addColorStop(0,`rgba(201,157,90,${.28*alpha})`);lg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=lg;x.fillRect(.2,.15,.5,.5);
+}
+function frame(ms){
+  const t=ms/1000;zoom+=(target-zoom)*.08;
+  x.fillStyle='#04090f';x.fillRect(0,0,W,H);
+  const base=Math.min(W,H)*.5*1.16;
+  const phase=((t*.16+zoom)%1+1)%1;
+  const N=15;
+  x.save();x.translate(W/2+px*W,H/2+py*H);
+  for(let i=0;i<N;i++){
+    const k=Math.pow(1.62,i+phase);
+    const s=base/k;
+    x.save();x.scale(s,s);tile(Math.max(.08,1-i/N*.92));x.restore();
+  }
+  // the central vanishing point
+  const g=x.createRadialGradient(0,0,0,0,0,base*.16);g.addColorStop(0,'rgba(236,228,210,.9)');g.addColorStop(.3,'rgba(201,157,90,.35)');g.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle=g;x.beginPath();x.arc(0,0,base*.16,0,7);x.fill();
+  x.restore();
+  read.innerHTML=`LEVEL ${String(Math.floor((t*.16+zoom)*10)%10+1).padStart(2,'0')} &nbsp;·&nbsp; ∞`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
