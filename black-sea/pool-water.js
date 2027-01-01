@@ -52,7 +52,7 @@ const FLOOR_WORDS=(NOT_FOUND?["404","This page sank. The pool is still open."]:[
       }
       vec2 f = fract(p / m), e = min(f, 1.0 - f);
       float tile = smoothstep(0.05, 0.16, min(e.x, e.y));
-      return mix(alb * 0.97, alb * 0.93, tile);
+      return mix(alb * 0.86, vec3(0.84, 0.75, 0.58) * (0.72 + 0.42 * hs.y), tile);
     }`;const CHOP_SCALE=1.7;const CHOP_WAVES=[[8,34,0],[31,22,1.3],[54,27,2.1],[79,36,.4],[101,39,4],[124,24,2.7],[148,29,5.1],[170,31,.9]];const CHOP_GLSL=`
     uniform float uT, uChop;
     vec2 chop(vec2 p){
@@ -309,7 +309,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float ao = mix(0.72, 1.0, smoothstep(0.0, 0.35, min(toWall.x, toWall.y)));
       vec2 fs = floorShadow(p.xz);
       float past = wallShadow(p), reach = fs.x * past, cm = cloudMask(p.xz);
-      vec3 E = sunColor * (web(L) * mix(0.30, 0.14, uNight) * reach + 0.025 * fs.y * past) * cloudSun(cm) + skyE() * cloudSky(cm, reach) * mix(0.55, 0.28, uNight);
+      vec3 E = sunColor * (web(L) * mix(0.42, 0.22, uNight) * reach + 0.04 * fs.y * past) * cloudSun(cm) + skyE() * cloudSky(cm, reach) * mix(0.70, 0.40, uNight);
       // at night the lamps, a little shaded under each float, and the guestbook's lines thrown on as light
       if (uNight > 0.001) E += uNight * lampsAt(p, vec3(0.0, 1.0, 0.0), 0.0).rgb * mix(1.0, fs.x, 0.6) * cloudLamp(cm);
       // the gilded words glow softly like illuminated ink on the abyssal floor
@@ -353,8 +353,8 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float L = viewLen + depth / max(SW.y, 0.3);
       // at night the lamps' light alone would come out violet-blue (hue 213): the water lets a little more green through,
       // so the lit pool keeps Kia's pure azure (hue 191-199, never turquoise)
-      vec3 T = exp(-mix(vec3(1.45, 1.05, 0.80), vec3(1.75, 1.30, 0.98), uNight) * L);
-      return c * T + mix(vec3(0.001, 0.004, 0.007), NIGHT_GLOW, uNight) * (1.0 - exp(-0.32 * L));
+      vec3 T = exp(-mix(vec3(1.05, 0.82, 0.66), vec3(1.30, 1.02, 0.82), uNight) * L);
+      return c * T + mix(vec3(0.004, 0.008, 0.012), NIGHT_GLOW, uNight) * (1.0 - exp(-0.32 * L));
     }
 
     // how far along a ray the wall it is heading for lies, on one axis. The wall on side s (+1 or
@@ -514,7 +514,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       vec3 color = mix(below, skyR, fres);
       // where ripples are steep the surface catches the sky: bright wavy lines that make the water
       // itself visible, not just what lies under it. Resting water stays clear
-      color = mix(color, skyR * 1.15, steep * mix(0.30, 0.24, uNight));
+      color = mix(color, skyR * 1.35, steep * mix(0.44, 0.36, uNight));
 
       // Sun sparkles. The sun's mirror glare falls outside the frame, so what reaches the camera
       // is a scatter of points where a small facet of water happens to face it. Each small cell
