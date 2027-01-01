@@ -193,7 +193,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
     }
 
     // Light under the water. SW is the sun's direction once it has crossed the surface.
-    const vec3 SKY_E = vec3(0.80, 0.85, 0.90);          // the sky's share, arriving from everywhere
+    const vec3 SKY_E = vec3(0.52, 0.58, 0.64);          // the sky's share, arriving from everywhere
     vec3 skyE(){ return mix(SKY_E, NIGHT_E, uNight); }  // at night the lit water's own glow takes its place
     // The sun stands still, so this is worked out here once, not four times a pixel (2026-12-24)
     const vec3 SW = vec3(${SUN_IN_WATER.toArray().map(v=>v.toFixed(7)).join(", ")});
@@ -309,7 +309,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float ao = mix(0.72, 1.0, smoothstep(0.0, 0.35, min(toWall.x, toWall.y)));
       vec2 fs = floorShadow(p.xz);
       float past = wallShadow(p), reach = fs.x * past, cm = cloudMask(p.xz);
-      vec3 E = sunColor * (web(L) * mix(0.95, 0.22, uNight) * reach + 0.07 * fs.y * past) * cloudSun(cm) + skyE() * cloudSky(cm, reach) * mix(1.0, 0.40, uNight);
+      vec3 E = sunColor * (web(L) * mix(0.55, 0.22, uNight) * reach + 0.05 * fs.y * past) * cloudSun(cm) + skyE() * cloudSky(cm, reach) * mix(0.80, 0.40, uNight);
       // at night the lamps, a little shaded under each float, and the guestbook's lines thrown on as light
       if (uNight > 0.001) E += uNight * lampsAt(p, vec3(0.0, 1.0, 0.0), 0.0).rgb * mix(1.0, fs.x, 0.6) * cloudLamp(cm);
       // the gilded words glow softly like illuminated ink on the abyssal floor
@@ -514,11 +514,11 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       vec3 color = mix(below, skyR, fres);
       // where ripples are steep the surface catches the sky: bright wavy lines that make the water
       // itself visible, not just what lies under it. Resting water stays clear
-      color = mix(color, skyR * mix(1.25, 1.85, uNight), steep * mix(0.78, 0.44, uNight));
+      color = mix(color, skyR * mix(0.85, 1.40, uNight), steep * mix(0.30, 0.14, uNight));
       // A narrow moon-path across the black sea: low silver sheen on the swells, never bright enough
       // to compete with Kia's words beneath the surface. Appearance only.
       float moonPath = exp(-pow((vPos.x - sin(vPos.z * 1.3 + uT * 0.18) * 0.22) * 1.35, 2.0));
-      color += mix(vec3(0.88, 0.93, 0.98), vec3(0.30, 0.38, 0.48), uNight) * moonPath * mix(0.055 + 0.12 * steep, 0.018 + 0.070 * steep, uNight);
+      color += mix(vec3(0.70, 0.78, 0.86), vec3(0.30, 0.38, 0.48), uNight) * moonPath * mix(0.014 + 0.035 * steep, 0.018 + 0.070 * steep, uNight);
 
       // Sun sparkles. The sun's mirror glare falls outside the frame, so what reaches the camera
       // is a scatter of points where a small facet of water happens to face it. Each small cell
@@ -543,7 +543,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
           shape = exp(-r * r * fine) * fine / 180.0 + 0.35 * exp(-r * r * wide) * wide / 30.0;
         }
       }
-      color += sunColor * glint * shape * mix(2.4, 1.1, uNight);
+      color += sunColor * glint * shape * mix(1.6, 1.1, uNight);
 
       // Marine snow: sparse motes suspended in the water column, drifting slowly through the shaft of light.
       // Appearance only — sampled procedurally, no geometry, no hit-testing, no content.
