@@ -33,3 +33,25 @@ body{background:#010306}
 .say input:focus-visible{box-shadow:inset 0 1px 3px rgba(0,0,0,.40),0 0 0 2px #d8c39a}
 .say button{color:#05090d;background:#d8c39a}
 .say button:focus-visible{outline-color:#d8c39a}
+
+/* Light mode: a genuinely white shore and frame around the black water.
+   Floating icon labels stay pale because they sit over the dark sea. */
+:root:not([data-theme=night]) body{background:#fff}
+:root:not([data-theme=night]) #haze{background:radial-gradient(ellipse at 50% 32%,#fff 0%,#f4f6f8 55%,#e8edf1 100%)}
+@media(max-aspect-ratio:1/1){:root:not([data-theme=night]) #haze{background-image:radial-gradient(ellipse at 50% 30%,#fff 0%,#f4f6f8 60%,#e8edf1 100%)}}
+:root:not([data-theme=night]) .ground{background:#fff}
+:root:not([data-theme=night]) #logo,:root:not([data-theme=night]) #theme,:root:not([data-theme=night]) #lang{color:#0e141a}
+:root:not([data-theme=night]) .fps{color:rgba(14,20,26,.45)}
+:root:not([data-theme=night]) .fallback,:root:not([data-theme=night]) .poolcredit{color:rgba(14,20,26,.68)}
+:root:not([data-theme=night]) #logo:focus-visible,:root:not([data-theme=night]) #theme:focus-visible,:root:not([data-theme=night]) #lang:focus-visible{outline-color:#0e141a}
+:root:not([data-theme=night]) #card{background:rgba(255,255,255,.92);border-color:rgba(14,20,26,.12);box-shadow:0 24px 60px rgba(0,0,0,.14),inset 0 1px 0 #fff}
+:root:not([data-theme=night]) .card-media{background:#0e141a}
+:root:not([data-theme=night]) .card-body h3,:root:not([data-theme=night]) .card-facts li,:root:not([data-theme=night]) .card-tools li{color:#0e141a}
+:root:not([data-theme=night]) .card-text,:root:not([data-theme=night]) .card-facts svg{color:rgba(14,20,26,.62)}
+:root:not([data-theme=night]) .card-facts li,:root:not([data-theme=night]) .card-tools li{background:#f0f2f5;box-shadow:none}
+:root:not([data-theme=night]) .card-link{background:#0e141a;color:#fff}
+:root:not([data-theme=night]) .card-x{background:#eceff2;color:#0e141a}
+:root:not([data-theme=night]) .scrim{background:rgba(255,255,255,.45)}
+:root:not([data-theme=night]) .say{background:rgba(255,255,255,.94);border:1px solid rgba(14,20,26,.12);box-shadow:0 18px 40px rgba(0,0,0,.14)}
+:root:not([data-theme=night]) .say input{color:#0e141a;background:#f0f2f5;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+:root:not([data-theme=night]) .say button{color:#fff;background:#0e141a}
