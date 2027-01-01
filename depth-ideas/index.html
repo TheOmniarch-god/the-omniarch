@@ -35,7 +35,7 @@ p{font-size:12.5px;line-height:1.6;color:var(--dim);margin:0}
 <div class="wrap">
   <div class="top">
     <h1>Other depths</h1>
-    <a class="live" href="/">↗ The Abyssal Library (port 8000)</a>
+    <a class="live" id="abyss-link" href="/">↗ The Abyssal Library (port 8000)</a>
   </div>
   <p class="sub">Seven ways depth can mean something other than water. Each is a small, playable appearance study — <em>no new content, no altered functions</em>, just a different physical law for what it means to go beneath the surface. Pick one to descend.</p>
   <div class="grid" id="grid"></div>
@@ -50,6 +50,8 @@ const IDEAS=[
   {n:"06",f:"06-contour.html",t:"Contour",m:"depth = measured quantity",d:"A topography drawn from a dataset of reading hours. Data becomes a place when you give it elevation."},
   {n:"07",f:"07-unlit.html",t:"The Unlit Chamber",m:"depth = attention",d:"A dark room with hidden writing. Only what your lamp touches exists; attention is the only light."}
 ];
+const abyss=document.getElementById('abyss-link');
+abyss.href=location.host.startsWith('8001-')?location.protocol+'//'+location.host.replace(/^8001-/,'8000-')+'/':location.protocol+'//'+location.hostname+':8000/';
 const grid=document.getElementById('grid');
 grid.innerHTML=IDEAS.map((x,i)=>`<a class="card" href="${x.f}"><div class="art"><canvas data-i="${i}"></canvas></div><div class="body"><div class="idx">${x.n}</div><h2>${x.t}</h2><div class="meta">${x.m}</div><p>${x.d}</p></div><span class="arrow">↗</span></a>`).join('');
 // Mini animated thumbnails, one distinct visual grammar per idea
