@@ -52,7 +52,7 @@ const FLOOR_WORDS=(NOT_FOUND?["404","This page sank. The pool is still open."]:[
       }
       vec2 f = fract(p / m), e = min(f, 1.0 - f);
       float tile = smoothstep(0.05, 0.16, min(e.x, e.y));
-      return mix(alb * 0.86, vec3(0.84, 0.75, 0.58) * (0.72 + 0.42 * hs.y), tile);
+      return mix(alb * 0.86, mix(vec3(1.0, 1.0, 1.0), vec3(0.84, 0.75, 0.58), uNight) * (0.84 + 0.16 * hs.y), tile);
     }`;const CHOP_SCALE=1.7;const CHOP_WAVES=[[8,34,0],[31,22,1.3],[54,27,2.1],[79,36,.4],[101,39,4],[124,24,2.7],[148,29,5.1],[170,31,.9]];const CHOP_GLSL=`
     uniform float uT, uChop;
     vec2 chop(vec2 p){
@@ -193,7 +193,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
     }
 
     // Light under the water. SW is the sun's direction once it has crossed the surface.
-    const vec3 SKY_E = vec3(0.52, 0.58, 0.64);          // the sky's share, arriving from everywhere
+    const vec3 SKY_E = vec3(1.0, 1.0, 1.0);          // the sky's share, arriving from everywhere
     vec3 skyE(){ return mix(SKY_E, NIGHT_E, uNight); }  // at night the lit water's own glow takes its place
     // The sun stands still, so this is worked out here once, not four times a pixel (2026-12-24)
     const vec3 SW = vec3(${SUN_IN_WATER.toArray().map(v=>v.toFixed(7)).join(", ")});
@@ -314,7 +314,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       if (uNight > 0.001) E += uNight * lampsAt(p, vec3(0.0, 1.0, 0.0), 0.0).rgb * mix(1.0, fs.x, 0.6) * cloudLamp(cm);
       // the gilded words glow softly like illuminated ink on the abyssal floor
       float gold = smoothstep(0.12, 0.42, dot(alb, vec3(0.3, 0.6, 0.1)));
-      return alb * E * ao + vec3(0.94, 0.76, 0.46) * gold * 0.14 + cloudGlow(cm);
+      return alb * E * ao + mix(vec3(1.0, 1.0, 1.0) * 0.32, vec3(0.94, 0.76, 0.46) * 0.14, uNight) * gold + cloudGlow(cm);
     }
     // n points into the pool
     vec3 wallAt(vec3 p, vec3 n){
@@ -353,8 +353,8 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float L = viewLen + depth / max(SW.y, 0.3);
       // at night the lamps' light alone would come out violet-blue (hue 213): the water lets a little more green through,
       // so the lit pool keeps Kia's pure azure (hue 191-199, never turquoise)
-      vec3 T = exp(-mix(vec3(0.85, 0.62, 0.46), vec3(1.30, 1.02, 0.82), uNight) * L);
-      return c * T + mix(vec3(0.008, 0.013, 0.018), NIGHT_GLOW, uNight) * (1.0 - exp(-0.32 * L));
+      vec3 T = exp(-mix(vec3(0.80, 0.80, 0.80), vec3(1.30, 1.02, 0.82), uNight) * L);
+      return c * T + mix(vec3(0.012, 0.012, 0.012), NIGHT_GLOW, uNight) * (1.0 - exp(-0.32 * L));
     }
 
     // how far along a ray the wall it is heading for lies, on one axis. The wall on side s (+1 or
@@ -496,7 +496,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       // absorption so they stay parchment-gold in the abyss instead of turning teal.
       if (!onWall) {
         float gold = smoothstep(0.12, 0.42, dot(mosaicAt(hit.xz, vec3(0.010, 0.014, 0.019)), vec3(0.3, 0.6, 0.1)));
-        below += vec3(0.96, 0.78, 0.48) * gold * mix(0.40, 0.54, uNight) * (1.0 - 0.35 * cloudMask(hit.xz));
+        below += mix(vec3(1.0, 1.0, 1.0) * 0.62, vec3(0.96, 0.78, 0.48) * 0.54, uNight) * gold * (1.0 - 0.35 * cloudMask(hit.xz));
       }
       if (vidMix + vidMix2 > 0.0 && !onWall) { vec4 sv = screenAt(vPos, incoming, hit.xz, below); below = mix(below, sv.rgb, sv.a); }
       // where a tile casts its project's loop, the floor dims to the tile's shadow and the picture
@@ -514,11 +514,11 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       vec3 color = mix(below, skyR, fres);
       // where ripples are steep the surface catches the sky: bright wavy lines that make the water
       // itself visible, not just what lies under it. Resting water stays clear
-      color = mix(color, skyR * mix(0.85, 1.40, uNight), steep * mix(0.30, 0.14, uNight));
+      color = mix(color, skyR * mix(1.30, 1.40, uNight), steep * mix(0.55, 0.14, uNight));
       // A narrow moon-path across the black sea: low silver sheen on the swells, never bright enough
       // to compete with Kia's words beneath the surface. Appearance only.
       float moonPath = exp(-pow((vPos.x - sin(vPos.z * 1.3 + uT * 0.18) * 0.22) * 1.35, 2.0));
-      color += mix(vec3(0.70, 0.78, 0.86), vec3(0.30, 0.38, 0.48), uNight) * moonPath * mix(0.014 + 0.035 * steep, 0.018 + 0.070 * steep, uNight);
+      color += mix(vec3(1.0, 1.0, 1.0), vec3(0.30, 0.38, 0.48), uNight) * moonPath * mix(0.025 + 0.075 * steep, 0.018 + 0.070 * steep, uNight);
 
       // Sun sparkles. The sun's mirror glare falls outside the frame, so what reaches the camera
       // is a scatter of points where a small facet of water happens to face it. Each small cell
@@ -543,7 +543,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
           shape = exp(-r * r * fine) * fine / 180.0 + 0.35 * exp(-r * r * wide) * wide / 30.0;
         }
       }
-      color += sunColor * glint * shape * mix(1.6, 1.1, uNight);
+      color += mix(vec3(1.0, 1.0, 1.0) * 2.4, sunColor * 1.1, uNight) * glint * shape;
 
       // Marine snow: sparse motes suspended in the water column, drifting slowly through the shaft of light.
       // Appearance only — sampled procedurally, no geometry, no hit-testing, no content.

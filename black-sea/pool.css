@@ -7,11 +7,11 @@
    moonlit swells, illuminated words adrift, and a near-black shore.
    ============================================================ */
 body{background:#010306}
-#haze{background:radial-gradient(ellipse at 50% 32%,#2c3944 0%,#111a22 55%,#060b10 100%)}
+#haze{background:#fff}
 :root[data-theme=night] #haze{background:radial-gradient(ellipse at 50% 32%,#090e14 0%,#020407 55%,#000103 100%)}
-@media(max-aspect-ratio:1/1){#haze{background-image:radial-gradient(ellipse at 50% 30%,#2c3944 0%,#111a22 60%,#060b10 100%)}
+@media(max-aspect-ratio:1/1){#haze{background-image:none}
 :root[data-theme=night] #haze{background-image:radial-gradient(ellipse at 50% 30%,#090e14 0%,#020407 60%,#000103 100%)}}
-.ground{background:#242e36}
+.ground{background:#fff}
 :root[data-theme=night] .ground{background:#010204}
 #logo,#theme,#lang,.tlabel,.kidlabel{color:#ece8df}
 .fps{color:rgba(236,232,223,.32)}
@@ -37,8 +37,8 @@ body{background:#010306}
 /* Light mode: a genuinely white shore and frame around the black water.
    Floating icon labels stay pale because they sit over the dark sea. */
 :root:not([data-theme=night]) body{background:#fff}
-:root:not([data-theme=night]) #haze{background:radial-gradient(ellipse at 50% 32%,#fff 0%,#f4f6f8 55%,#e8edf1 100%)}
-@media(max-aspect-ratio:1/1){:root:not([data-theme=night]) #haze{background-image:radial-gradient(ellipse at 50% 30%,#fff 0%,#f4f6f8 60%,#e8edf1 100%)}}
+:root:not([data-theme=night]) #haze{background:#fff}
+@media(max-aspect-ratio:1/1){:root:not([data-theme=night]) #haze{background-image:none}}
 :root:not([data-theme=night]) .ground{background:#fff}
 :root:not([data-theme=night]) #logo,:root:not([data-theme=night]) #theme,:root:not([data-theme=night]) #lang{color:#0e141a}
 :root:not([data-theme=night]) .fps{color:rgba(14,20,26,.45)}
