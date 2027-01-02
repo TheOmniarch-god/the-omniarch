@@ -44,11 +44,11 @@
 :root:not([data-theme=night]) .say button{color:#fff;background:#000}
 
 /* The Omniarch mark in the top-left corner, centered in the rim and clear of the pool's tab border */
-#logo{--logo-pad:8px;--logo-size:clamp(18px,var(--rim) - 34px,36px);top:calc((var(--rim) - var(--logo-size) - 2 * var(--logo-pad)) / 2);left:calc((var(--rim) - var(--logo-size) - 2 * var(--logo-pad)) / 2);padding:var(--logo-pad)}
+#logo{--logo-pad:6px;--logo-size:clamp(20px,calc(var(--rim) - 20px),48px);top:calc((var(--rim) - var(--logo-size) - 2 * var(--logo-pad)) / 2);left:calc((var(--rim) - var(--logo-size) - 2 * var(--logo-pad)) / 2);padding:var(--logo-pad)}
 #logo::after{inset:0}
 #logo .omniarch-mark{display:block;height:var(--logo-size);width:auto;transition:transform .25s ease}
 #logo:hover .omniarch-mark{transform:scale(1.06)}
 #logo .omniarch-mark.night{display:none}
 :root[data-theme=night] #logo .omniarch-mark{display:none}
 :root[data-theme=night] #logo .omniarch-mark.night{display:block}
-@media(max-width:859.98px){#logo{--logo-pad:6px}}
+@media(max-width:859.98px){#logo{--logo-pad:4px;--logo-size:clamp(20px,calc(var(--rim) - 16px),36px)}}
