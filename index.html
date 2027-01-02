@@ -3,29 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function () { var p = location.pathname, q = /[?&]lang=(zh|en)\b/.exec(location.search), l, i, t, ls;
-  if (/^\/zh\/+$/.test(p)) { history.replaceState(null, '', '/zh' + location.search + location.hash); p = '/zh'; }
-  if (p === '/zh') l = 'zh'; else if (q) l = q[1];
-  else {
-    try { l = localStorage.getItem('kb-lang'); } catch (e) {}
-    if (l !== 'zh' && l !== 'en') {
-      l = 'en'; ls = navigator.languages || [navigator.language || ''];
-      for (i = 0; i < ls.length; i++) { t = String(ls[i]).toLowerCase();
-        if (/^zh\b/.test(t)) { l = /hant|-tw|-hk|-mo/.test(t) ? 'en' : 'zh'; break; } if (/^en\b/.test(t)) break; }
-    }
-  }
-  window.LANG = l; window.tr = function (s) { return s; };
-  document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
-  if (l === 'zh') document.write('<script src="zh.js"><\/script>');
-  // Zen Maru's Japanese slices (fonts-cjk.css, 177 KB) come after the first paint, without holding it (media="print" until
-  // loaded; 2026-11-18): the first screen shows no such text (the 中 of the language switch is in fonts.css), and the
-  // Chinese page sets its Chinese in other faces (pool.css, Chinese faces), so it never used them for that
-  document.write('<link rel="stylesheet" href="fonts-cjk.css" media="print" onload="this.media=\'all\'">'); })();</script>
+<script>window.LANG="en";window.tr=function(s){return s;};</script>
 <title>The Omniarch</title>
 <meta name="description" content="Product designer who codes. I design and build products that don’t feel AI-made.">
 <link rel="canonical" href="https://kiabai.me/">
 <link rel="alternate" hreflang="en" href="https://kiabai.me/">
-<link rel="alternate" hreflang="zh-CN" href="https://kiabai.me/zh">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#F4F3F0">
@@ -72,7 +54,6 @@
   <div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle" aria-hidden="true"><button class="card-x" id="cardX" type="button" aria-label="Close">×</button><div class="card-media" id="cardMedia"></div><div class="card-body"><h3 id="cardTitle"></h3><p class="card-text" id="cardText"></p><ul class="card-facts" id="cardMeta"></ul><ul class="card-tools" id="cardTools" aria-label="Tools"></ul><a class="card-link" id="cardLink" target="_blank" rel="noopener"></a></div></div>
     <button class="logo" id="logo" type="button" aria-label="The Omniarch, back to the pool"><img class="omniarch-mark" src="assets/omniarch-day.png" alt=""><img class="omniarch-mark night" src="assets/omniarch-night.png" alt=""></button>
     <button class="theme" id="theme" type="button" role="switch" aria-checked="false" aria-label="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.6v2.1M12 19.3v2.1M5.35 5.35l1.5 1.5M17.15 17.15l1.5 1.5M2.6 12h2.1M19.3 12h2.1M5.35 18.65l1.5-1.5M17.15 6.85l1.5-1.5"/></g><path class="moon" d="M19.8 14.6A8 8 0 0 1 9.4 4.2a8 8 0 1 0 10.4 10.4z"/></svg></button>
-    <button class="lang" id="lang" type="button"><i aria-hidden="true">EN</i><i aria-hidden="true">中</i></button>
   <div class="fps" id="fps"></div>
   <div class="fallback" id="fallback"><div>This page needs WebGL2.<br>Try a desktop browser.</div></div>
 </div>

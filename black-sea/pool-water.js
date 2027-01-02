@@ -294,11 +294,17 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       vec2 inPool = floorHalf - abs(s);
       return smoothstep(-0.03, 0.05, min(inPool.x, inPool.y));
     }
-    // the web of light: follows the caustic ratio at 0.62 of its strength. Kia, 2026-09-30: at
-    // 0.55 in small cells it was too loud, at 0.38 the water stopped looking clear
-    float web(float r){ return 1.0 + (clamp(r, 0.55, 3.0) - 1.0) * 0.62; }
-    // Day uses a softer caustic focus so its sand-ripple pattern leads, not the night lattice.
-    float dayWeb(float r){ return 1.0 + (clamp(r, 0.55, 3.0) - 1.0) * 0.32; }
+    // The old caustic focus made square cells on the floor; keep its texture faint and let
+    // flowing diagonal light ribbons carry the pattern instead.
+    float web(float r){ return 0.96 + 0.08 * clamp(r, 0.5, 1.8); }
+    float dayWeb(float r){ return 0.97 + 0.06 * clamp(r, 0.5, 1.8); }
+    float lightWeave(vec2 p){
+      float t = uT * 0.22;
+      float flow = sin(p.x * 4.8 + p.y * 2.1 + sin(p.y * 2.7 + t) * 1.9 + t * 0.5);
+      float curl = sin(p.y * 5.2 - p.x * 1.6 + sin(p.x * 3.1 - t * 0.7) * 1.7 - t * 0.4);
+      float v = 0.5 + 0.5 * (0.62 * flow + 0.38 * curl);
+      return 0.80 + 0.52 * pow(max(v, 0.0), 2.3);
+    }
     // how much cloud shadow lies on the floor at p: the guestbook's lines, soft-edged
     ${CLOUD_GLSL}
     float cloudMask(vec2 p){ return cloudAt(p); }
@@ -336,7 +342,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float ao = mix(0.72, 1.0, smoothstep(0.0, 0.35, min(toWall.x, toWall.y)));
       vec2 fs = floorShadow(p.xz);
       float past = wallShadow(p), reach = fs.x * past, cm = cloudMask(p.xz);
-      float wv = mix(dayWeb(L), web(L), uNight);
+      float wv = mix(dayWeb(L), web(L), uNight) * mix(1.0, lightWeave(p.xz), mix(0.30, 0.90, uNight));
       vec3 E = sunColor * (wv * mix(1.0, 0.22, uNight) * reach + mix(0.10, 0.04, uNight) * fs.y * past) * cloudSun(cm) + skyE() * cloudSky(cm, reach) * mix(1.0, 0.40, uNight);
       // at night the lamps, a little shaded under each float, and the guestbook's lines thrown on as light
       if (uNight > 0.001) {
@@ -344,7 +350,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
         // Light from inside the pool: a soft glow over the sand bed so the depth reads at night.
         vec2 q = p.xz / (floorHalf * 1.15);
         float inner = exp(-dot(q, q) * 1.3);
-        E += uNight * vec3(1.50, 1.80, 2.10) * (0.35 + 0.65 * inner) * (0.35 + 0.65 * web(L)) * reach * cloudSun(cm);
+        E += uNight * vec3(1.50, 1.80, 2.10) * (0.35 + 0.65 * inner) * (0.35 + 0.65 * lightWeave(p.xz)) * reach * cloudSun(cm);
       }
       float gold = smoothstep(0.12, 0.42, dot(alb, vec3(0.3, 0.6, 0.1)));
       return alb * E * ao + vec3(1.0, 1.0, 1.0) * gold * 0.54 * uNight + cloudGlow(cm);
@@ -358,7 +364,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       vec3 pf = p - sw * ((p.y + DEPTH) / sw.y);
       float L = floorLight(pf);
       float k = clamp(-p.y / DEPTH, 0.0, 1.0);          // 0 at the surface, 1 at the floor
-      float focus = mix(1.0, mix(dayWeb(L), web(L), uNight), k);
+      float focus = mix(1.0, mix(dayWeb(L), web(L), uNight) * lightWeave(p.xz), k);
       float ao = mix(0.72, 1.0, smoothstep(0.0, 0.35, p.y + DEPTH));
       vec3 albedo = mix(vec3(1.0, 1.0, 1.0), vec3(0.007, 0.011, 0.016), uNight);
       // a cloud's line climbs a wall straight out from the floor, as far up it as the sun's slant
@@ -455,7 +461,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       // the web at a quarter and the shadows at a third over a dark picture, less over a light one: on CourierVerse's
       // cream the web's threads read as more lines of the map, and the guestbook's words as words on the screen (2026-11-21)
       float lum = dot(v, vec3(0.3, 0.59, 0.11));
-      v *= mix(1.0, web(floorLight(fp)), 0.25 * (1.0 - uNight) * (1.0 - 0.75 * lum)) * mix(1.0, sh, 0.33 * (1.0 - 0.6 * lum));
+      v *= mix(1.0, lightWeave(fp.xz), 0.25 * (1.0 - uNight) * (1.0 - 0.75 * lum)) * mix(1.0, sh, 0.33 * (1.0 - 0.6 * lum));
       v = v * mix(vec3(0.93, 0.98, 1.0), vec3(1.05, 1.08, 1.12), uNight) + vec3(0.0, 0.012, 0.025);
       vec2 f = fract(p / m), e = min(f, 1.0 - f);
       float tile = smoothstep(0.05, 0.16, min(e.x, e.y));
@@ -666,4 +672,4 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float pxL = max(fwidth(p.x), 1e-5);
       float tabLine = 1.0 - smoothstep(pxL * 0.7, pxL * 2.2, abs(dA - 0.010));
       gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.0), tabLine * (1.0 - uNight));
-    }`,depthTest:false,depthWrite:false,blending:THREE.NoBlending,side:THREE.DoubleSide});const deckGeo=new THREE.BufferGeometry;deckGeo.setAttribute("position",new THREE.BufferAttribute(new Float32Array([-1,0,-1,1,0,-1,1,0,1,-1,0,1,-1,1,-1,1,1,-1,1,1,1,-1,1,1]),3));deckGeo.setIndex([0,1,2,3].flatMap(i=>{const j=(i+1)%4;return[i,i+4,j,j,i+4,j+4]}));const deckMesh=new THREE.Mesh(deckGeo,deckMat);deckMesh.renderOrder=5;deckMesh.frustumCulled=false;scene.add(deckMesh);const WAVE_SPEED=1.17;const MIRROR_STRETCH=WAVE_SPEED/.95;const RIPPLE_LIFE=4.5;const ripples=[];function addRipple(x,z,strength){const last=ripples[ripples.length-1];if(last&&last.age<.06&&Math.hypot(x-last.x,z-last.z)<.06){const w=Math.abs(strength)/(Math.abs(strength)+Math.abs(last.strength));last.x+=(x-last.x)*w;last.z+=(z-last.z)*w;last.strength+=strength;return}ripples.push({x,z,age:0,strength});if(ripples.length>160)ripples.shift()}function thrustAt(x,z,out){let fx=0,fz=0;for(let i=0;i<ripples.length;i++){const r=ripples[i];const dx=x-r.x,dz=z-r.z;const d=Math.sqrt(dx*dx+dz*dz);if(d<1e-4)continue;const u=(d-r.age*WAVE_SPEED)/MIRROR_STRETCH;if(Math.abs(u)>.3)continue;const env=Math.exp(-(u*u)/.016)*Math.exp(-r.age*.7*MIRROR_STRETCH)/(1+d*.9);const mag=Math.abs(r.strength)*env;fx+=dx/d*mag;fz+=dz/d*mag}out.set(fx,fz);return out}function heightAt(x,z){let h=0;for(let i=0;i<ripples.length;i++){const r=ripples[i];const dx=x-r.x,dz=z-r.z;const d=Math.sqrt(dx*dx+dz*dz);const u=(d-r.age*WAVE_SPEED)/MIRROR_STRETCH;if(Math.abs(u)>.45)continue;h+=r.strength*Math.exp(-(u*u)/.022)*Math.exp(-r.age*.75*MIRROR_STRETCH)/(1+d*1.4)*Math.cos(u*20)}return h}const GUEST_LINES=["why be a designer when you can be handsome","my heart melts","kia-some","this is awesome","can I be the UX to your UI","extremely handsome","UX me pls","hi","hellooo","Guy was here","you’re my idol","great","kia goat","kia cook","LOVE THISSS KIAAAA!!","omg this is so good"];const REVEAL_DELAY=.55;const REVEAL_STEP=.42;const REVEAL_RISE=.7;const REVEAL_LINES=3;const lineShown=waterMat.uniforms.lineRise.value;const lineRippled=new Array(MAX_LINES).fill(false);let revealT=0,revealing=!reduceMotion;if(!revealing)lineShown.fill(1);const easeOutCubic=x=>1-Math.pow(1-x,3);const NAME_HOLD=3.5,NAME_TURN=.5;const TURN={t:-2,logo:false};function updateName(dt){}   /* no name-to-logo shake: the words stay "The Omniarch" */function updateReveal(dt){if(!revealing)return;revealT+=dt;let done=true;FT.lines.forEach((ln,i)=>{const k=THREE.MathUtils.clamp((revealT-(REVEAL_DELAY+i*REVEAL_STEP))/REVEAL_RISE,0,1);if(k<1)done=false;lineShown[i]=easeOutCubic(k);if(k>0&&!lineRippled[i]){lineRippled[i]=true;const hw=ln.hw*FT.scale,z=ln.z*FT.scale,n=Math.max(2,Math.round(2*hw/.6));for(let j=0;j<n;j++){const x=-hw+(j+.5)*(2*hw/n);water.addDrop(x,z,.04*DROP_K,-.03);addRipple(x,z,-.016)}}});if(done){revealing=false;lineShown.fill(1)}}
+    }`,depthTest:false,depthWrite:false,blending:THREE.NoBlending,side:THREE.DoubleSide});const deckGeo=new THREE.BufferGeometry;deckGeo.setAttribute("position",new THREE.BufferAttribute(new Float32Array([-1,0,-1,1,0,-1,1,0,1,-1,0,1,-1,1,-1,1,1,-1,1,1,1,-1,1,1]),3));deckGeo.setIndex([0,1,2,3].flatMap(i=>{const j=(i+1)%4;return[i,i+4,j,j,i+4,j+4]}));const deckMesh=new THREE.Mesh(deckGeo,deckMat);deckMesh.renderOrder=5;deckMesh.frustumCulled=false;scene.add(deckMesh);const WAVE_SPEED=1.17;const MIRROR_STRETCH=WAVE_SPEED/.95;const RIPPLE_LIFE=4.5;const ripples=[];function addRipple(x,z,strength){const last=ripples[ripples.length-1];if(last&&last.age<.06&&Math.hypot(x-last.x,z-last.z)<.06){const w=Math.abs(strength)/(Math.abs(strength)+Math.abs(last.strength));last.x+=(x-last.x)*w;last.z+=(z-last.z)*w;last.strength+=strength;return}ripples.push({x,z,age:0,strength});if(ripples.length>160)ripples.shift()}function thrustAt(x,z,out){let fx=0,fz=0;for(let i=0;i<ripples.length;i++){const r=ripples[i];const dx=x-r.x,dz=z-r.z;const d=Math.sqrt(dx*dx+dz*dz);if(d<1e-4)continue;const u=(d-r.age*WAVE_SPEED)/MIRROR_STRETCH;if(Math.abs(u)>.3)continue;const env=Math.exp(-(u*u)/.016)*Math.exp(-r.age*.7*MIRROR_STRETCH)/(1+d*.9);const mag=Math.abs(r.strength)*env;fx+=dx/d*mag;fz+=dz/d*mag}out.set(fx,fz);return out}function heightAt(x,z){let h=0;for(let i=0;i<ripples.length;i++){const r=ripples[i];const dx=x-r.x,dz=z-r.z;const d=Math.sqrt(dx*dx+dz*dz);const u=(d-r.age*WAVE_SPEED)/MIRROR_STRETCH;if(Math.abs(u)>.45)continue;h+=r.strength*Math.exp(-(u*u)/.022)*Math.exp(-r.age*.75*MIRROR_STRETCH)/(1+d*1.4)*Math.cos(u*20)}return h}const GUEST_LINES=["Hello", "Hell is the suffering of being unable to love.", "Man is a mystery, and it must be solved.", "The unexamined life is not worth living.", "I know that I know nothing.", "I think, therefore I am.", "In the midst of winter, I found a summer.", "One must have chaos to birth a dancing star.", "The mind is its own place.", "Man is the measure of all things.", "Whereof one cannot speak, thereof be silent.", "We suffer more in imagination than in reality.", "Every ending is a quiet beginning.", "To be is to be perceived.", "Nothing is more real than a quiet thought.", "Know thyself.", "Love the questions themselves."];const REVEAL_DELAY=.55;const REVEAL_STEP=.42;const REVEAL_RISE=.7;const REVEAL_LINES=3;const lineShown=waterMat.uniforms.lineRise.value;const lineRippled=new Array(MAX_LINES).fill(false);let revealT=0,revealing=!reduceMotion;if(!revealing)lineShown.fill(1);const easeOutCubic=x=>1-Math.pow(1-x,3);const NAME_HOLD=3.5,NAME_TURN=.5;const TURN={t:-2,logo:false};function updateName(dt){}   /* no name-to-logo shake: the words stay "The Omniarch" */function updateReveal(dt){if(!revealing)return;revealT+=dt;let done=true;FT.lines.forEach((ln,i)=>{const k=THREE.MathUtils.clamp((revealT-(REVEAL_DELAY+i*REVEAL_STEP))/REVEAL_RISE,0,1);if(k<1)done=false;lineShown[i]=easeOutCubic(k);if(k>0&&!lineRippled[i]){lineRippled[i]=true;const hw=ln.hw*FT.scale,z=ln.z*FT.scale,n=Math.max(2,Math.round(2*hw/.6));for(let j=0;j<n;j++){const x=-hw+(j+.5)*(2*hw/n);water.addDrop(x,z,.04*DROP_K,-.03);addRipple(x,z,-.016)}}});if(done){revealing=false;lineShown.fill(1)}}
