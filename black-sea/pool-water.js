@@ -14,7 +14,7 @@ const FLOOR_WORDS=(NOT_FOUND?["404","This page sank. The pool is still open."]:[
     uniform vec4 vidRect, vidRect2;        // their boxes on the floor: x0, z0, x1, z1
     uniform float vidMix, vidMix2;         // how far their tiles have turned in (0: no video in that slot)
     uniform float vidR;                    // their corners' radius on the floor (updateFloorVideo)
-    uniform float uT;                      // elapsed time for the transmission text's grain and assembly
+    ${CHOP_GLSL}
     const float TEXT_D = ${S(TEXT_D)};
     const float MOSAIC = ${S(MOSAIC)};
     // the words at floor point p: x, the signed distance to the nearest letter's edge (negative
@@ -186,7 +186,6 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float edge = 1.0 - smoothstep(0.1, 0.17, length(d));
       return vec4(texture2D(projTex, vec2(l.x, -l.y) * projCrop * 0.5 + 0.5).rgb, edge * projAmt);
     }
-    ${CHOP_GLSL}
     vec3 skyTex(vec2 uv){
       vec3 c = uNight < 0.999 ? texture2D(sky, uv).rgb : vec3(0.0);   // one look-up by day or by night, two only between
       return uNight > 0.001 ? mix(c, texture2D(skyN, uv).rgb, uNight) : c;
