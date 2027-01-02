@@ -297,6 +297,8 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
     // the web of light: follows the caustic ratio at 0.62 of its strength. Kia, 2026-09-30: at
     // 0.55 in small cells it was too loud, at 0.38 the water stopped looking clear
     float web(float r){ return 1.0 + (clamp(r, 0.55, 3.0) - 1.0) * 0.62; }
+    // Day uses a softer caustic focus so its sand-ripple pattern leads, not the night lattice.
+    float dayWeb(float r){ return 1.0 + (clamp(r, 0.55, 3.0) - 1.0) * 0.32; }
     // how much cloud shadow lies on the floor at p: the guestbook's lines, soft-edged
     ${CLOUD_GLSL}
     float cloudMask(vec2 p){ return cloudAt(p); }
@@ -314,11 +316,16 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
 
     vec3 plaster(vec3 p){
       float mottle = 1.0 + 0.05 * sin(p.x * 3.4 + p.z * 2.1) + 0.04 * sin(p.x * -2.3 + p.z * 4.4 + 1.7);
-      // A fine sand bed with soft wind ripples beneath the water (no tiles); ink-black at night.
+      // Day: broad flowing sand ripples, a different pattern from the dark pool's caustic lattice.
+      float bend = sin(p.x * 2.6) * 0.24 + sin(p.x * 5.3 + 1.2) * 0.08;
+      float ripple = sin((p.z + bend) * 15.0);
+      float crest = smoothstep(-0.35, 0.85, ripple);
+      float fine = 0.5 + 0.5 * sin((p.z + bend) * 40.0 + p.x * 1.4);
       float dunes = 0.5 + 0.5 * sin(p.z * 14.0 + sin(p.x * 5.0) * 1.6 + p.x * 2.0);
       float grain = fract(sin(dot(floor(p.xz * 90.0), vec2(12.9898, 78.233))) * 43758.5453);
-      vec3 sand = vec3(0.99, 0.965, 0.91) * (0.94 + 0.05 * dunes + 0.02 * grain);
-      return mix(sand, vec3(0.24, 0.26, 0.29) * (0.80 + 0.18 * dunes + 0.03 * grain) * mottle, uNight);
+      vec3 sand = vec3(0.99, 0.965, 0.91) * (0.78 + 0.24 * crest + 0.035 * fine + 0.02 * grain);
+      vec3 nightSand = vec3(0.24, 0.26, 0.29) * (0.80 + 0.18 * dunes + 0.03 * grain) * mottle;
+      return mix(sand, nightSand, uNight);
     }
     // the floor at p, the words laid into it in mosaic
     vec3 floorAt(vec3 p){
@@ -329,7 +336,8 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float ao = mix(0.72, 1.0, smoothstep(0.0, 0.35, min(toWall.x, toWall.y)));
       vec2 fs = floorShadow(p.xz);
       float past = wallShadow(p), reach = fs.x * past, cm = cloudMask(p.xz);
-      vec3 E = sunColor * (web(L) * mix(1.0, 0.22, uNight) * reach + mix(0.10, 0.04, uNight) * fs.y * past) * cloudSun(cm) + skyE() * cloudSky(cm, reach) * mix(1.0, 0.40, uNight);
+      float wv = mix(dayWeb(L), web(L), uNight);
+      vec3 E = sunColor * (wv * mix(1.0, 0.22, uNight) * reach + mix(0.10, 0.04, uNight) * fs.y * past) * cloudSun(cm) + skyE() * cloudSky(cm, reach) * mix(1.0, 0.40, uNight);
       // at night the lamps, a little shaded under each float, and the guestbook's lines thrown on as light
       if (uNight > 0.001) {
         E += uNight * lampsAt(p, vec3(0.0, 1.0, 0.0), 0.0).rgb * mix(1.0, fs.x, 0.6) * cloudLamp(cm);
@@ -350,7 +358,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       vec3 pf = p - sw * ((p.y + DEPTH) / sw.y);
       float L = floorLight(pf);
       float k = clamp(-p.y / DEPTH, 0.0, 1.0);          // 0 at the surface, 1 at the floor
-      float focus = mix(1.0, web(L), k);
+      float focus = mix(1.0, mix(dayWeb(L), web(L), uNight), k);
       float ao = mix(0.72, 1.0, smoothstep(0.0, 0.35, p.y + DEPTH));
       vec3 albedo = mix(vec3(1.0, 1.0, 1.0), vec3(0.007, 0.011, 0.016), uNight);
       // a cloud's line climbs a wall straight out from the floor, as far up it as the sun's slant
@@ -583,7 +591,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       // Day: black ink lettering on a pure white sea, using the same mosaic mask as night gold.
       float ink = !onWall ? 1.0 - smoothstep(0.12, 0.42, dot(mosaicAt(hit.xz, vec3(1.0, 1.0, 1.0)), vec3(0.3, 0.6, 0.1))) : 0.0;
       // Day: Kia's lighting over the sand bed, exposed bright so the pool's depth reads without a silver wash.
-      vec3 dayLit = clamp(pow(max(shoulder(color), vec3(0.0)), vec3(0.45)) * 1.08 + 0.06, 0.0, 1.0) * vec3(1.0, 0.99, 0.96);
+      vec3 dayLit = clamp(vec3(0.58) + dot(shoulder(color), vec3(0.3333)) * 0.55, 0.0, 1.0) * vec3(1.0, 0.99, 0.96);
       dayLit *= 1.0 - 0.14 * clamp(length(hit - vPos) / (DEPTH * 2.0), 0.0, 1.0);
       dayLit *= 1.0 - (1.0 - smoothstep(0.0, 0.035, lipR)) * 0.22 - (1.0 - smoothstep(0.0, 0.035, lipT)) * 0.18;
       gl_FragColor.rgb = whiteDay(gl_FragColor.rgb, ink, dayLit);
