@@ -318,7 +318,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float dunes = 0.5 + 0.5 * sin(p.z * 14.0 + sin(p.x * 5.0) * 1.6 + p.x * 2.0);
       float grain = fract(sin(dot(floor(p.xz * 90.0), vec2(12.9898, 78.233))) * 43758.5453);
       vec3 sand = vec3(0.99, 0.965, 0.91) * (0.94 + 0.05 * dunes + 0.02 * grain);
-      return mix(sand, vec3(0.095, 0.105, 0.120) * (0.82 + 0.16 * dunes + 0.03 * grain) * mottle, uNight);
+      return mix(sand, vec3(0.24, 0.26, 0.29) * (0.80 + 0.18 * dunes + 0.03 * grain) * mottle, uNight);
     }
     // the floor at p, the words laid into it in mosaic
     vec3 floorAt(vec3 p){
@@ -336,7 +336,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
         // Light from inside the pool: a soft glow over the sand bed so the depth reads at night.
         vec2 q = p.xz / (floorHalf * 1.15);
         float inner = exp(-dot(q, q) * 1.3);
-        E += uNight * vec3(0.50, 0.62, 0.74) * (0.30 + 0.70 * inner) * web(L) * reach * cloudSun(cm);
+        E += uNight * vec3(1.50, 1.80, 2.10) * (0.35 + 0.65 * inner) * (0.35 + 0.65 * web(L)) * reach * cloudSun(cm);
       }
       float gold = smoothstep(0.12, 0.42, dot(alb, vec3(0.3, 0.6, 0.1)));
       return alb * E * ao + vec3(1.0, 1.0, 1.0) * gold * 0.54 * uNight + cloudGlow(cm);
@@ -364,7 +364,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       if (uNight > 0.001) {
         vec4 lt = lampsAt(p, n, 1.0);
         E += uNight * lt.rgb * cloudLamp(cm);
-        E += uNight * vec3(0.22, 0.28, 0.35) * (0.35 + 0.65 * k) * focus * lit;
+        E += uNight * vec3(0.65, 0.80, 0.95) * (0.30 + 0.70 * k) * focus * lit;
         glow = LAMP * lt.a * uNight;   // the lenses shine on their own, not lit by anything
       }
       return albedo * E * ao + glow;
@@ -379,7 +379,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float L = viewLen + depth / max(SW.y, 0.3);
       // at night the lamps' light alone would come out violet-blue (hue 213): the water lets a little more green through,
       // so the lit pool keeps Kia's pure azure (hue 191-199, never turquoise)
-      vec3 T = exp(-mix(vec3(0.14, 0.14, 0.14), vec3(0.78, 0.64, 0.54), uNight) * L);
+      vec3 T = exp(-mix(vec3(0.14, 0.14, 0.14), vec3(0.48, 0.42, 0.38), uNight) * L);
       return c * T + mix(vec3(0.015, 0.015, 0.015), NIGHT_GLOW, uNight) * (1.0 - exp(-mix(0.35, 0.32, uNight) * L));
     }
 
