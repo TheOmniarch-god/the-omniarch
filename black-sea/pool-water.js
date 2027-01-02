@@ -14,6 +14,7 @@ const FLOOR_WORDS=(NOT_FOUND?["404","This page sank. The pool is still open."]:[
     uniform vec4 vidRect, vidRect2;        // their boxes on the floor: x0, z0, x1, z1
     uniform float vidMix, vidMix2;         // how far their tiles have turned in (0: no video in that slot)
     uniform float vidR;                    // their corners' radius on the floor (updateFloorVideo)
+    uniform float uT;                      // elapsed time for the transmission text's grain and assembly
     const float TEXT_D = ${S(TEXT_D)};
     const float MOSAIC = ${S(MOSAIC)};
     // the words at floor point p: x, the signed distance to the nearest letter's edge (negative
