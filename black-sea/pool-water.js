@@ -318,7 +318,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float dunes = 0.5 + 0.5 * sin(p.z * 14.0 + sin(p.x * 5.0) * 1.6 + p.x * 2.0);
       float grain = fract(sin(dot(floor(p.xz * 90.0), vec2(12.9898, 78.233))) * 43758.5453);
       vec3 sand = vec3(0.99, 0.965, 0.91) * (0.94 + 0.05 * dunes + 0.02 * grain);
-      return mix(sand, vec3(0.010, 0.014, 0.019) * mottle + 0.0015 * sin(p.x * 47.0) * sin(p.z * 51.0), uNight);
+      return mix(sand, vec3(0.095, 0.105, 0.120) * (0.82 + 0.16 * dunes + 0.03 * grain) * mottle, uNight);
     }
     // the floor at p, the words laid into it in mosaic
     vec3 floorAt(vec3 p){
@@ -331,9 +331,15 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float past = wallShadow(p), reach = fs.x * past, cm = cloudMask(p.xz);
       vec3 E = sunColor * (web(L) * mix(1.0, 0.22, uNight) * reach + mix(0.10, 0.04, uNight) * fs.y * past) * cloudSun(cm) + skyE() * cloudSky(cm, reach) * mix(1.0, 0.40, uNight);
       // at night the lamps, a little shaded under each float, and the guestbook's lines thrown on as light
-      if (uNight > 0.001) E += uNight * lampsAt(p, vec3(0.0, 1.0, 0.0), 0.0).rgb * mix(1.0, fs.x, 0.6) * cloudLamp(cm);
+      if (uNight > 0.001) {
+        E += uNight * lampsAt(p, vec3(0.0, 1.0, 0.0), 0.0).rgb * mix(1.0, fs.x, 0.6) * cloudLamp(cm);
+        // Light from inside the pool: a soft glow over the sand bed so the depth reads at night.
+        vec2 q = p.xz / (floorHalf * 1.15);
+        float inner = exp(-dot(q, q) * 1.3);
+        E += uNight * vec3(0.50, 0.62, 0.74) * (0.30 + 0.70 * inner) * web(L) * reach * cloudSun(cm);
+      }
       float gold = smoothstep(0.12, 0.42, dot(alb, vec3(0.3, 0.6, 0.1)));
-      return alb * E * ao + vec3(0.96, 0.78, 0.48) * gold * 0.54 * uNight + cloudGlow(cm);
+      return alb * E * ao + vec3(1.0, 1.0, 1.0) * gold * 0.54 * uNight + cloudGlow(cm);
     }
     // n points into the pool
     vec3 wallAt(vec3 p, vec3 n){
@@ -358,6 +364,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       if (uNight > 0.001) {
         vec4 lt = lampsAt(p, n, 1.0);
         E += uNight * lt.rgb * cloudLamp(cm);
+        E += uNight * vec3(0.22, 0.28, 0.35) * (0.35 + 0.65 * k) * focus * lit;
         glow = LAMP * lt.a * uNight;   // the lenses shine on their own, not lit by anything
       }
       return albedo * E * ao + glow;
@@ -372,7 +379,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float L = viewLen + depth / max(SW.y, 0.3);
       // at night the lamps' light alone would come out violet-blue (hue 213): the water lets a little more green through,
       // so the lit pool keeps Kia's pure azure (hue 191-199, never turquoise)
-      vec3 T = exp(-mix(vec3(0.14, 0.14, 0.14), vec3(1.30, 1.02, 0.82), uNight) * L);
+      vec3 T = exp(-mix(vec3(0.14, 0.14, 0.14), vec3(0.78, 0.64, 0.54), uNight) * L);
       return c * T + mix(vec3(0.015, 0.015, 0.015), NIGHT_GLOW, uNight) * (1.0 - exp(-mix(0.35, 0.32, uNight) * L));
     }
 
@@ -651,4 +658,4 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float pxL = max(fwidth(p.x), 1e-5);
       float tabLine = 1.0 - smoothstep(pxL * 0.7, pxL * 2.2, abs(dA - 0.010));
       gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.0), tabLine * (1.0 - uNight));
-    }`,depthTest:false,depthWrite:false,blending:THREE.NoBlending,side:THREE.DoubleSide});const deckGeo=new THREE.BufferGeometry;deckGeo.setAttribute("position",new THREE.BufferAttribute(new Float32Array([-1,0,-1,1,0,-1,1,0,1,-1,0,1,-1,1,-1,1,1,-1,1,1,1,-1,1,1]),3));deckGeo.setIndex([0,1,2,3].flatMap(i=>{const j=(i+1)%4;return[i,i+4,j,j,i+4,j+4]}));const deckMesh=new THREE.Mesh(deckGeo,deckMat);deckMesh.renderOrder=5;deckMesh.frustumCulled=false;scene.add(deckMesh);const WAVE_SPEED=1.17;const MIRROR_STRETCH=WAVE_SPEED/.95;const RIPPLE_LIFE=4.5;const ripples=[];function addRipple(x,z,strength){const last=ripples[ripples.length-1];if(last&&last.age<.06&&Math.hypot(x-last.x,z-last.z)<.06){const w=Math.abs(strength)/(Math.abs(strength)+Math.abs(last.strength));last.x+=(x-last.x)*w;last.z+=(z-last.z)*w;last.strength+=strength;return}ripples.push({x,z,age:0,strength});if(ripples.length>160)ripples.shift()}function thrustAt(x,z,out){let fx=0,fz=0;for(let i=0;i<ripples.length;i++){const r=ripples[i];const dx=x-r.x,dz=z-r.z;const d=Math.sqrt(dx*dx+dz*dz);if(d<1e-4)continue;const u=(d-r.age*WAVE_SPEED)/MIRROR_STRETCH;if(Math.abs(u)>.3)continue;const env=Math.exp(-(u*u)/.016)*Math.exp(-r.age*.7*MIRROR_STRETCH)/(1+d*.9);const mag=Math.abs(r.strength)*env;fx+=dx/d*mag;fz+=dz/d*mag}out.set(fx,fz);return out}function heightAt(x,z){let h=0;for(let i=0;i<ripples.length;i++){const r=ripples[i];const dx=x-r.x,dz=z-r.z;const d=Math.sqrt(dx*dx+dz*dz);const u=(d-r.age*WAVE_SPEED)/MIRROR_STRETCH;if(Math.abs(u)>.45)continue;h+=r.strength*Math.exp(-(u*u)/.022)*Math.exp(-r.age*.75*MIRROR_STRETCH)/(1+d*1.4)*Math.cos(u*20)}return h}const GUEST_LINES=["why be a designer when you can be handsome","my heart melts","kia-some","this is awesome","can I be the UX to your UI","extremely handsome","UX me pls","hi","hellooo","Guy was here","you’re my idol","great","kia goat","kia cook","LOVE THISSS KIAAAA!!","omg this is so good"];const REVEAL_DELAY=.55;const REVEAL_STEP=.42;const REVEAL_RISE=.7;const REVEAL_LINES=3;const lineShown=waterMat.uniforms.lineRise.value;const lineRippled=new Array(MAX_LINES).fill(false);let revealT=0,revealing=!reduceMotion;if(!revealing)lineShown.fill(1);const easeOutCubic=x=>1-Math.pow(1-x,3);const NAME_HOLD=3.5,NAME_TURN=.5;const TURN={t:-2,logo:false};function updateName(dt){if(reduceMotion||revealing||!FT.name)return;TURN.t+=dt;const U=waterMat.uniforms.logoMix;if(TURN.t>=NAME_HOLD+NAME_TURN){TURN.t-=NAME_HOLD+NAME_TURN;TURN.logo=!TURN.logo}const k=THREE.MathUtils.clamp((TURN.t-NAME_HOLD)/NAME_TURN,0,1);U.value=TURN.logo?1-k:k}function updateReveal(dt){if(!revealing)return;revealT+=dt;let done=true;FT.lines.forEach((ln,i)=>{const k=THREE.MathUtils.clamp((revealT-(REVEAL_DELAY+i*REVEAL_STEP))/REVEAL_RISE,0,1);if(k<1)done=false;lineShown[i]=easeOutCubic(k);if(k>0&&!lineRippled[i]){lineRippled[i]=true;const hw=ln.hw*FT.scale,z=ln.z*FT.scale,n=Math.max(2,Math.round(2*hw/.6));for(let j=0;j<n;j++){const x=-hw+(j+.5)*(2*hw/n);water.addDrop(x,z,.04*DROP_K,-.03);addRipple(x,z,-.016)}}});if(done){revealing=false;lineShown.fill(1)}}
+    }`,depthTest:false,depthWrite:false,blending:THREE.NoBlending,side:THREE.DoubleSide});const deckGeo=new THREE.BufferGeometry;deckGeo.setAttribute("position",new THREE.BufferAttribute(new Float32Array([-1,0,-1,1,0,-1,1,0,1,-1,0,1,-1,1,-1,1,1,-1,1,1,1,-1,1,1]),3));deckGeo.setIndex([0,1,2,3].flatMap(i=>{const j=(i+1)%4;return[i,i+4,j,j,i+4,j+4]}));const deckMesh=new THREE.Mesh(deckGeo,deckMat);deckMesh.renderOrder=5;deckMesh.frustumCulled=false;scene.add(deckMesh);const WAVE_SPEED=1.17;const MIRROR_STRETCH=WAVE_SPEED/.95;const RIPPLE_LIFE=4.5;const ripples=[];function addRipple(x,z,strength){const last=ripples[ripples.length-1];if(last&&last.age<.06&&Math.hypot(x-last.x,z-last.z)<.06){const w=Math.abs(strength)/(Math.abs(strength)+Math.abs(last.strength));last.x+=(x-last.x)*w;last.z+=(z-last.z)*w;last.strength+=strength;return}ripples.push({x,z,age:0,strength});if(ripples.length>160)ripples.shift()}function thrustAt(x,z,out){let fx=0,fz=0;for(let i=0;i<ripples.length;i++){const r=ripples[i];const dx=x-r.x,dz=z-r.z;const d=Math.sqrt(dx*dx+dz*dz);if(d<1e-4)continue;const u=(d-r.age*WAVE_SPEED)/MIRROR_STRETCH;if(Math.abs(u)>.3)continue;const env=Math.exp(-(u*u)/.016)*Math.exp(-r.age*.7*MIRROR_STRETCH)/(1+d*.9);const mag=Math.abs(r.strength)*env;fx+=dx/d*mag;fz+=dz/d*mag}out.set(fx,fz);return out}function heightAt(x,z){let h=0;for(let i=0;i<ripples.length;i++){const r=ripples[i];const dx=x-r.x,dz=z-r.z;const d=Math.sqrt(dx*dx+dz*dz);const u=(d-r.age*WAVE_SPEED)/MIRROR_STRETCH;if(Math.abs(u)>.45)continue;h+=r.strength*Math.exp(-(u*u)/.022)*Math.exp(-r.age*.75*MIRROR_STRETCH)/(1+d*1.4)*Math.cos(u*20)}return h}const GUEST_LINES=["why be a designer when you can be handsome","my heart melts","kia-some","this is awesome","can I be the UX to your UI","extremely handsome","UX me pls","hi","hellooo","Guy was here","you’re my idol","great","kia goat","kia cook","LOVE THISSS KIAAAA!!","omg this is so good"];const REVEAL_DELAY=.55;const REVEAL_STEP=.42;const REVEAL_RISE=.7;const REVEAL_LINES=3;const lineShown=waterMat.uniforms.lineRise.value;const lineRippled=new Array(MAX_LINES).fill(false);let revealT=0,revealing=!reduceMotion;if(!revealing)lineShown.fill(1);const easeOutCubic=x=>1-Math.pow(1-x,3);const NAME_HOLD=3.5,NAME_TURN=.5;const TURN={t:-2,logo:false};function updateName(dt){}   // no name-to-logo shake: the words stay "The Omniarch"function updateReveal(dt){if(!revealing)return;revealT+=dt;let done=true;FT.lines.forEach((ln,i)=>{const k=THREE.MathUtils.clamp((revealT-(REVEAL_DELAY+i*REVEAL_STEP))/REVEAL_RISE,0,1);if(k<1)done=false;lineShown[i]=easeOutCubic(k);if(k>0&&!lineRippled[i]){lineRippled[i]=true;const hw=ln.hw*FT.scale,z=ln.z*FT.scale,n=Math.max(2,Math.round(2*hw/.6));for(let j=0;j<n;j++){const x=-hw+(j+.5)*(2*hw/n);water.addDrop(x,z,.04*DROP_K,-.03);addRipple(x,z,-.016)}}});if(done){revealing=false;lineShown.fill(1)}}
