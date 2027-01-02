@@ -574,14 +574,14 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       // Day pool depth and shadow as black ink: floor corners, tiled perspective, ripples and the
       // coping's shadow on the water, while the sea itself stays pure white.
       vec2 toWall = floorHalf - abs(hit.xz);
-      float cornerAO = 1.0 - smoothstep(0.0, 0.35, min(toWall.x, toWall.y));
+      float cornerAO = 1.0 - smoothstep(0.0, 0.09, min(toWall.x, toWall.y));
       vec2 floorG = abs(fract(hit.xz / 0.2) - 0.5);
-      float floorJoint = 1.0 - smoothstep(0.46, 0.495, max(floorG.x, floorG.y));
-      float dayShade = onWall ? 0.14 : 0.0;
-      dayShade += cornerAO * 0.24 + (onWall ? 0.0 : floorJoint * 0.14)
-                + (1.0 - smoothstep(0.0, 0.05, lipR)) * 0.24
-                + (1.0 - smoothstep(0.0, 0.045, lipT)) * 0.20
-                + steep * 0.09 + cloudMask(hit.xz) * 0.10;
+      float floorJoint = smoothstep(0.46, 0.495, max(floorG.x, floorG.y));
+      float dayShade = onWall ? 0.12 : 0.0;
+      dayShade += cornerAO * 0.45 + (onWall ? 0.0 : floorJoint * 0.32)
+                + (1.0 - smoothstep(0.0, 0.03, lipR)) * 0.38
+                + (1.0 - smoothstep(0.0, 0.03, lipT)) * 0.32
+                + steep * 0.04;
       gl_FragColor.rgb = whiteDay(gl_FragColor.rgb, ink, dayShade);
     }`});const waterMesh=new THREE.Mesh(new THREE.PlaneGeometry(2,2),waterMat);waterMesh.frustumCulled=false;waterMesh.renderOrder=10;scene.add(waterMesh);const deckMat=new THREE.ShaderMaterial({extensions:{derivatives:true},uniforms:{poolHalf:waterMat.uniforms.poolHalf,kid:{value:new THREE.Vector4(999,999,.001,.001)},poolR:POOL_R,cloudMap:cloudU.cloudMap,cloudRect:cloudU.cloudRect,cloudOn:cloudU.cloudOn,shift:glassU.uCloudShift,sunDir:{value:SUN.clone()},uNight:NIGHT,...LENS_U,pageBand:{value:new THREE.Vector4(0,0,0,0)}},vertexShader:`uniform vec2 poolHalf;
     varying vec3 vW;
@@ -649,7 +649,9 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       stone += vec3(0.002, 0.003, 0.004) * cl * uNight;
       gl_FragColor = lensOut(stone, 1.0);   // the deck lies at the water's height
       // Day deck depth: the rounded bullnose shadow, tile joints and cloud shadow in black ink.
-      float deckShade = clamp((1.0 - dot(stone, vec3(0.3333))) * 1.55 + joint * 0.10, 0.0, 0.72);
+      float deckShade = clamp(joint * 0.26 * smoothstep(0.02, 0.10, dA)
+                            + smoothstep(0.07, 0.0, dA) * 0.50
+                            + cloudAt(p + shift) * 0.06, 0.0, 0.72);
       gl_FragColor.rgb = whiteDay(gl_FragColor.rgb, 0.0, deckShade);
       // Day: a crisp black ink outline tracing the same rounded tab edge as the night rim line.
       float pxL = max(fwidth(p.x), 1e-5);
