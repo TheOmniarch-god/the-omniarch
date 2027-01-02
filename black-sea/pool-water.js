@@ -305,6 +305,15 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float v = 0.5 + 0.5 * (0.62 * flow + 0.38 * curl);
       return 0.74 + 0.62 * pow(max(v, 0.0), 2.2);
     }
+    // Rounded Omniarch-gold speckles, kept irregular rather than a square grid.
+    float omniHash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    float omniSpeckle(vec2 p, float scale, float threshold){
+      vec2 g = p * scale, id = floor(g), f = fract(g);
+      float h = omniHash(id);
+      vec2 c = vec2(omniHash(id + vec2(17.3, 41.7)), omniHash(id + vec2(73.1, 29.4)));
+      float d = length(f - c);
+      return (1.0 - smoothstep(0.07, 0.20, d)) * step(threshold, h);
+    }
     // how much cloud shadow lies on the floor at p: the guestbook's lines, soft-edged
     ${CLOUD_GLSL}
     float cloudMask(vec2 p){ return cloudAt(p); }
@@ -595,16 +604,24 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       // a glint is far brighter than the screen can show; given back as its blur opens, it still shows, softly
       if (uLensDraw < 1.5) gl_FragColor.rgb += 3.0 * glint * shape * sunColor * smoothstep(0.15, 0.45, -gl_FragColor.a / uLensMost);
       else if (uLensH > 0.0) gl_FragColor.rgb += lensGrain();
-      // Day: black ink lettering on a pure white sea, using the same mosaic mask as night gold.
+      // Day: black lettering with gold speckles, using the same mosaic mask as night gold.
       float ink = !onWall ? 1.0 - smoothstep(0.12, 0.42, dot(mosaicAt(hit.xz, vec3(1.0, 1.0, 1.0)), vec3(0.3, 0.6, 0.1))) : 0.0;
-      // Day: Omniarch gold over the text floor, with the flowing design kept off the inner walls.
+      // Day: a black Omniarch pool with gold speckles, and black lettering with gold speckles.
       float dayLight = clamp(0.58 + dot(shoulder(color), vec3(0.3333)) * 0.55, 0.0, 1.0);
-      float weave = clamp((lightWeave(hit.xz) - 0.74) / 0.62, 0.0, 1.0);
-      vec3 goldDay = mix(vec3(0.96, 0.90, 0.72), vec3(0.83, 0.70, 0.42), 0.18 + 0.58 * weave);
-      vec3 dayLit = (onWall ? vec3(0.91, 0.82, 0.60) : goldDay) * (0.78 + 0.22 * dayLight);
-      dayLit *= 1.0 - 0.14 * clamp(length(hit - vPos) / (DEPTH * 2.0), 0.0, 1.0);
-      dayLit *= 1.0 - (1.0 - smoothstep(0.0, 0.035, lipR)) * 0.22 - (1.0 - smoothstep(0.0, 0.035, lipT)) * 0.18;
-      gl_FragColor.rgb = whiteDay(gl_FragColor.rgb, ink, dayLit);
+      float speck = max(omniSpeckle(hit.xz, 105.0, 0.86), omniSpeckle(hit.xz + vec2(3.7, 1.9), 170.0, 0.92) * 0.65);
+      float flow = clamp((lightWeave(hit.xz) - 0.74) / 0.62, 0.0, 1.0);
+      vec3 poolDay = mix(vec3(0.012, 0.010, 0.008), vec3(0.83, 0.70, 0.42), clamp(speck * 0.90 + smoothstep(0.74, 0.96, flow) * 0.16, 0.0, 1.0));
+      vec3 wallDay = mix(vec3(0.025, 0.022, 0.018), vec3(0.65, 0.52, 0.30), speck * 0.45);
+      float textSpeck = max(omniSpeckle(hit.xz + vec2(7.1, 2.3), 120.0, 0.66), omniSpeckle(hit.xz + vec2(1.7, 9.2), 190.0, 0.78) * 0.65);
+      vec3 letterDay = mix(vec3(0.015, 0.012, 0.009), vec3(0.95, 0.78, 0.38), textSpeck);
+      vec2 textInfo = textAt(hit.xz, logoMix);
+      float letterEdge = onWall ? 0.0 : (1.0 - smoothstep(0.0, 0.012, abs(textInfo.x))) * smoothstep(0.0, 0.25, riseOf(textInfo.y)) * (1.0 - clamp(max(altMix, altMix2), 0.0, 1.0));
+      vec3 dayColor = mix(onWall ? wallDay : poolDay, letterDay, ink);
+      dayColor = mix(dayColor, vec3(0.95, 0.78, 0.38), letterEdge * 0.65);
+      dayColor *= 0.78 + 0.22 * dayLight;
+      dayColor *= 1.0 - 0.14 * clamp(length(hit - vPos) / (DEPTH * 2.0), 0.0, 1.0);
+      dayColor *= 1.0 - (1.0 - smoothstep(0.0, 0.035, lipR)) * 0.22 - (1.0 - smoothstep(0.0, 0.035, lipT)) * 0.18;
+      gl_FragColor.rgb = whiteDay(gl_FragColor.rgb, 0.0, dayColor);
     }`});const waterMesh=new THREE.Mesh(new THREE.PlaneGeometry(2,2),waterMat);waterMesh.frustumCulled=false;waterMesh.renderOrder=10;scene.add(waterMesh);const deckMat=new THREE.ShaderMaterial({extensions:{derivatives:true},uniforms:{poolHalf:waterMat.uniforms.poolHalf,kid:{value:new THREE.Vector4(999,999,.001,.001)},poolR:POOL_R,cloudMap:cloudU.cloudMap,cloudRect:cloudU.cloudRect,cloudOn:cloudU.cloudOn,shift:glassU.uCloudShift,sunDir:{value:SUN.clone()},uNight:NIGHT,...LENS_U,pageBand:{value:new THREE.Vector4(0,0,0,0)}},vertexShader:`uniform vec2 poolHalf;
     varying vec3 vW;
     void main(){ vec2 p = position.xz * (position.y > 0.5 ? vec2(20.0) : poolHalf - ${S(LIP+.06)}); vW = vec3(p.x, 0.0, p.y); gl_Position = projectionMatrix * viewMatrix * vec4(vW, 1.0); }`,fragmentShader:`precision highp float;
