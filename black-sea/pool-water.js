@@ -303,7 +303,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float flow = sin(p.x * 4.8 + p.y * 2.1 + sin(p.y * 2.7 + t) * 1.9 + t * 0.5);
       float curl = sin(p.y * 5.2 - p.x * 1.6 + sin(p.x * 3.1 - t * 0.7) * 1.7 - t * 0.4);
       float v = 0.5 + 0.5 * (0.62 * flow + 0.38 * curl);
-      return 0.80 + 0.52 * pow(max(v, 0.0), 2.3);
+      return 0.74 + 0.62 * pow(max(v, 0.0), 2.2);
     }
     // how much cloud shadow lies on the floor at p: the guestbook's lines, soft-edged
     ${CLOUD_GLSL}
@@ -342,7 +342,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float ao = mix(0.72, 1.0, smoothstep(0.0, 0.35, min(toWall.x, toWall.y)));
       vec2 fs = floorShadow(p.xz);
       float past = wallShadow(p), reach = fs.x * past, cm = cloudMask(p.xz);
-      float wv = mix(dayWeb(L), web(L), uNight) * mix(1.0, lightWeave(p.xz), mix(0.30, 0.90, uNight));
+      float wv = mix(dayWeb(L), web(L), uNight) * mix(1.0, lightWeave(p.xz), mix(0.28, 0.95, uNight));
       vec3 E = sunColor * (wv * mix(1.0, 0.22, uNight) * reach + mix(0.10, 0.04, uNight) * fs.y * past) * cloudSun(cm) + skyE() * cloudSky(cm, reach) * mix(1.0, 0.40, uNight);
       // at night the lamps, a little shaded under each float, and the guestbook's lines thrown on as light
       if (uNight > 0.001) {
