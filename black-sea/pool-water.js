@@ -364,7 +364,8 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       vec3 pf = p - sw * ((p.y + DEPTH) / sw.y);
       float L = floorLight(pf);
       float k = clamp(-p.y / DEPTH, 0.0, 1.0);          // 0 at the surface, 1 at the floor
-      float focus = mix(1.0, mix(dayWeb(L), web(L), uNight) * lightWeave(p.xz), k);
+      // Keep the inner walls plain: the flowing design belongs to the text floor.
+      float focus = 1.0;
       float ao = mix(0.72, 1.0, smoothstep(0.0, 0.35, p.y + DEPTH));
       vec3 albedo = mix(vec3(1.0, 1.0, 1.0), vec3(0.007, 0.011, 0.016), uNight);
       // a cloud's line climbs a wall straight out from the floor, as far up it as the sun's slant
@@ -596,8 +597,11 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       else if (uLensH > 0.0) gl_FragColor.rgb += lensGrain();
       // Day: black ink lettering on a pure white sea, using the same mosaic mask as night gold.
       float ink = !onWall ? 1.0 - smoothstep(0.12, 0.42, dot(mosaicAt(hit.xz, vec3(1.0, 1.0, 1.0)), vec3(0.3, 0.6, 0.1))) : 0.0;
-      // Day: Kia's lighting over the sand bed, exposed bright so the pool's depth reads without a silver wash.
-      vec3 dayLit = clamp(vec3(0.58) + dot(shoulder(color), vec3(0.3333)) * 0.55, 0.0, 1.0) * vec3(1.0, 0.99, 0.96);
+      // Day: Omniarch gold over the text floor, with the flowing design kept off the inner walls.
+      float dayLight = clamp(0.58 + dot(shoulder(color), vec3(0.3333)) * 0.55, 0.0, 1.0);
+      float weave = clamp((lightWeave(hit.xz) - 0.74) / 0.62, 0.0, 1.0);
+      vec3 goldDay = mix(vec3(0.96, 0.90, 0.72), vec3(0.83, 0.70, 0.42), 0.18 + 0.58 * weave);
+      vec3 dayLit = (onWall ? vec3(0.91, 0.82, 0.60) : goldDay) * (0.78 + 0.22 * dayLight);
       dayLit *= 1.0 - 0.14 * clamp(length(hit - vPos) / (DEPTH * 2.0), 0.0, 1.0);
       dayLit *= 1.0 - (1.0 - smoothstep(0.0, 0.035, lipR)) * 0.22 - (1.0 - smoothstep(0.0, 0.035, lipT)) * 0.18;
       gl_FragColor.rgb = whiteDay(gl_FragColor.rgb, ink, dayLit);
