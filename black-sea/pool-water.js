@@ -312,7 +312,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float h = omniHash(id);
       vec2 c = vec2(omniHash(id + vec2(17.3, 41.7)), omniHash(id + vec2(73.1, 29.4)));
       float d = length(f - c);
-      return (1.0 - smoothstep(0.07, 0.20, d)) * step(threshold, h);
+      return (1.0 - smoothstep(0.035, 0.10, d)) * step(threshold, h);
     }
     // how much cloud shadow lies on the floor at p: the guestbook's lines, soft-edged
     ${CLOUD_GLSL}
@@ -608,17 +608,18 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float ink = !onWall ? 1.0 - smoothstep(0.12, 0.42, dot(mosaicAt(hit.xz, vec3(1.0, 1.0, 1.0)), vec3(0.3, 0.6, 0.1))) : 0.0;
       // Day: a black Omniarch pool with gold speckles, and black lettering with gold speckles.
       float dayLight = clamp(0.58 + dot(shoulder(color), vec3(0.3333)) * 0.55, 0.0, 1.0);
-      float speck = max(omniSpeckle(hit.xz, 105.0, 0.86), omniSpeckle(hit.xz + vec2(3.7, 1.9), 170.0, 0.92) * 0.65);
+      float speck = max(omniSpeckle(hit.xz, 145.0, 0.94), omniSpeckle(hit.xz + vec2(3.7, 1.9), 220.0, 0.96) * 0.45);
       float flow = clamp((lightWeave(hit.xz) - 0.74) / 0.62, 0.0, 1.0);
-      vec3 poolDay = mix(vec3(0.012, 0.010, 0.008), vec3(0.83, 0.70, 0.42), clamp(speck * 0.90 + smoothstep(0.74, 0.96, flow) * 0.16, 0.0, 1.0));
-      vec3 wallDay = mix(vec3(0.025, 0.022, 0.018), vec3(0.65, 0.52, 0.30), speck * 0.45);
-      float textSpeck = max(omniSpeckle(hit.xz + vec2(7.1, 2.3), 120.0, 0.66), omniSpeckle(hit.xz + vec2(1.7, 9.2), 190.0, 0.78) * 0.65);
+      vec3 poolDay = mix(vec3(0.012, 0.010, 0.008), vec3(0.83, 0.70, 0.42), clamp(speck * 0.65 + smoothstep(0.70, 0.96, flow) * 0.22, 0.0, 1.0));
+      vec3 wallDay = mix(vec3(0.025, 0.022, 0.018), vec3(0.65, 0.52, 0.30), speck * 0.30);
+      float textSpeck = max(omniSpeckle(hit.xz + vec2(7.1, 2.3), 150.0, 0.84), omniSpeckle(hit.xz + vec2(1.7, 9.2), 230.0, 0.90) * 0.45);
       vec3 letterDay = mix(vec3(0.015, 0.012, 0.009), vec3(0.95, 0.78, 0.38), textSpeck);
       vec2 textInfo = textAt(hit.xz, logoMix);
       float letterEdge = onWall ? 0.0 : (1.0 - smoothstep(0.0, 0.012, abs(textInfo.x))) * smoothstep(0.0, 0.25, riseOf(textInfo.y)) * (1.0 - clamp(max(altMix, altMix2), 0.0, 1.0));
       vec3 dayColor = mix(onWall ? wallDay : poolDay, letterDay, ink);
       dayColor = mix(dayColor, vec3(0.95, 0.78, 0.38), letterEdge * 0.65);
-      dayColor *= 0.78 + 0.22 * dayLight;
+      float poolShade = clamp(dayLight * 0.65 + flow * 0.35, 0.0, 1.0);
+      dayColor *= mix(0.45, 1.15, poolShade);
       dayColor *= 1.0 - 0.14 * clamp(length(hit - vPos) / (DEPTH * 2.0), 0.0, 1.0);
       dayColor *= 1.0 - (1.0 - smoothstep(0.0, 0.035, lipR)) * 0.22 - (1.0 - smoothstep(0.0, 0.035, lipT)) * 0.18;
       gl_FragColor.rgb = whiteDay(gl_FragColor.rgb, 0.0, dayColor);
