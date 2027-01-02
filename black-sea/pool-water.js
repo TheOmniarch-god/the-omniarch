@@ -578,7 +578,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       vec2 floorG = abs(fract(hit.xz / 0.2) - 0.5);
       float floorJoint = smoothstep(0.46, 0.495, max(floorG.x, floorG.y));
       float dayShade = onWall ? 0.12 : 0.0;
-      dayShade += cornerAO * 0.45 + (onWall ? 0.0 : floorJoint * 0.32)
+      dayShade += cornerAO * 0.45 + (onWall ? 0.0 : floorJoint * 0.22)
                 + (1.0 - smoothstep(0.0, 0.03, lipR)) * 0.38
                 + (1.0 - smoothstep(0.0, 0.03, lipT)) * 0.32
                 + steep * 0.04;
