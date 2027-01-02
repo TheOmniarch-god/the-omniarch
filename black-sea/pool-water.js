@@ -40,19 +40,36 @@ const FLOOR_WORDS=(NOT_FOUND?["404","This page sank. The pool is still open."]:[
       vec2 hs = fract(sin(vec2(dot(cell, vec2(12.9898, 78.233)), dot(cell, vec2(39.3468, 11.135)))) * 43758.5453);
       // each tile turns from the word to the logo at its own moment as logoMix runs from 0 to 1
       float turn = fract(hs.x * 17.13 + hs.y * 5.71);
+      // Transmission text: specks drift in a cloud, converge into the letters, then hold together as
+      // flickering signal grain with a slow shimmer sweep and brief glitch bursts (uixmat, just the text).
+      float now = uT * 3.0;
+      float assemble = exp(-max(now - 0.2, 0.0) * 0.85);
+      float gs = fract(now / 9.0);
+      float burst = smoothstep(0.91, 0.94, gs) * (1.0 - smoothstep(0.97, 1.0, gs));
+      float scatter = max(assemble, burst * 0.5);
+      float glitch = smoothstep(0.962, 0.974, gs) * (1.0 - smoothstep(0.985, 0.996, gs));
+      float band = step(0.5, fract(cell.y * 0.37 + floor(now * 24.0) * 0.13));
+      vec2 cloud = (vec2(hs.x, fract(hs.x * 37.1 + hs.y * 11.7)) - 0.5) * 1.5 * scatter
+                 + vec2(glitch * band * (hs.x - 0.5) * 0.28, 0.0);
+      vec2 sampleP = (cell + 0.5) * m + cloud;
       // and from the hello to a work, at a moment of its own; from that work to the next at the same moment
       float wt = fract(hs.y * 13.71 + hs.x * 3.19);
       bool two = wt < altMix2 * 1.02 - 0.01;
       if (two || wt < altMix * 1.02 - 0.01) {
-        if (altAt((cell + 0.5) * m, two) > 0.0) return alb;
+        if (altAt(sampleP, two) > 0.0) return alb;
       } else {
-        vec2 t = textAt((cell + 0.5) * m, step(turn, logoMix * 1.02 - 0.01));
+        vec2 t = textAt(sampleP, step(turn, logoMix * 1.02 - 0.01));
         if (t.x > 0.0) return alb;
         if (hs.x >= riseOf(t.y)) return alb;
       }
+      // Static grain: individual specks drop in and out ~18 times a second; a bright sweep travels across.
+      float sweep = exp(-pow((p.x - (fract(now * 0.18) * 5.0 - 2.5)) * 1.8, 2.0));
+      float flick = fract(sin(dot(cell, vec2(127.1, 311.7)) + floor(now * 18.0) * 73.13) * 43758.5453);
+      if (flick > 0.72 - 0.20 * sweep) return alb * 0.93;
       vec2 f = fract(p / m), e = min(f, 1.0 - f);
       float tile = smoothstep(0.05, 0.16, min(e.x, e.y));
-      return mix(alb * 0.93, mix(vec3(0.015, 0.018, 0.022) * (0.85 + 0.30 * hs.y), vec3(0.84, 0.75, 0.58) * (0.72 + 0.42 * hs.y), uNight), tile);
+      float grain = 0.70 + 0.30 * hs.y + 0.25 * sweep;
+      return mix(alb * 0.93, mix(vec3(0.015, 0.018, 0.022) * grain, vec3(0.84, 0.75, 0.58) * (0.72 + 0.42 * hs.y) * grain, uNight), tile);
     }`;const CHOP_SCALE=1.7;const CHOP_WAVES=[[8,34,0],[31,22,1.3],[54,27,2.1],[79,36,.4],[101,39,4],[124,24,2.7],[148,29,5.1],[170,31,.9]];const CHOP_GLSL=`
     uniform float uT, uChop;
     vec2 chop(vec2 p){
