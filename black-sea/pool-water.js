@@ -607,20 +607,45 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       // Day: black lettering with gold speckles, using the same mosaic mask as night gold.
       float ink = !onWall ? 1.0 - smoothstep(0.12, 0.42, dot(mosaicAt(hit.xz, vec3(1.0, 1.0, 1.0)), vec3(0.3, 0.6, 0.1))) : 0.0;
       // Day: a black Omniarch pool with gold speckles, and black lettering with gold speckles.
+      // Light enters from above: a broad pool of illumination, darker floor edges, and ribbons
+      // that fade with depth. The speckles stay small and sparse; the lighting carries the depth.
       float dayLight = clamp(0.58 + dot(shoulder(color), vec3(0.3333)) * 0.55, 0.0, 1.0);
       float speck = max(omniSpeckle(hit.xz, 145.0, 0.94), omniSpeckle(hit.xz + vec2(3.7, 1.9), 220.0, 0.96) * 0.45);
       float flow = clamp((lightWeave(hit.xz) - 0.74) / 0.62, 0.0, 1.0);
+      float ribbon = pow(flow, 3.0);
+      vec2 dayP = hit.xz / max(floorHalf, vec2(0.001));
+      float centreLight = exp(-dot(dayP * vec2(0.72, 0.95), dayP * vec2(0.72, 0.95)) * 1.35);
+      float sideLight = clamp(dot(normalize(hit.xz + vec2(0.001)), normalize(SW.xz)) * 0.5 + 0.5, 0.0, 1.0);
       vec3 poolDay = mix(vec3(0.012, 0.010, 0.008), vec3(0.83, 0.70, 0.42), clamp(speck * 0.65 + smoothstep(0.70, 0.96, flow) * 0.22, 0.0, 1.0));
+      poolDay += vec3(0.34, 0.27, 0.15) * centreLight * (0.16 + 0.84 * ribbon);
+      poolDay *= 0.72 + 0.28 * sideLight;
+      float wallDepth = onWall ? clamp(-hit.y / DEPTH, 0.0, 1.0) : 1.0;
       vec3 wallDay = mix(vec3(0.025, 0.022, 0.018), vec3(0.65, 0.52, 0.30), speck * 0.30);
+      wallDay *= mix(1.18, 0.42, wallDepth);
+      wallDay += vec3(0.10, 0.075, 0.035) * (1.0 - wallDepth) * (0.25 + 0.75 * ribbon);
       float textSpeck = max(omniSpeckle(hit.xz + vec2(7.1, 2.3), 150.0, 0.84), omniSpeckle(hit.xz + vec2(1.7, 9.2), 230.0, 0.90) * 0.45);
       vec3 letterDay = mix(vec3(0.015, 0.012, 0.009), vec3(0.95, 0.78, 0.38), textSpeck);
       vec2 textInfo = textAt(hit.xz, logoMix);
       float letterEdge = onWall ? 0.0 : (1.0 - smoothstep(0.0, 0.012, abs(textInfo.x))) * smoothstep(0.0, 0.25, riseOf(textInfo.y)) * (1.0 - clamp(max(altMix, altMix2), 0.0, 1.0));
+      // A directional bevel: the edge facing the sun catches gold, the far edge falls into shade.
+      float letterFace = 0.0;
+      if (!onWall && uNight < 0.001) {
+        vec2 lightDir = normalize(SW.xz);
+        float toward = textAt(hit.xz + lightDir * 0.014, logoMix).x;
+        letterFace = clamp((toward - textInfo.x) / 0.014, -1.0, 1.0);
+      }
+      float litEdge = letterEdge * max(letterFace, 0.0);
+      float shadeEdge = letterEdge * max(-letterFace, 0.0);
       vec3 dayColor = mix(onWall ? wallDay : poolDay, letterDay, ink);
-      dayColor = mix(dayColor, vec3(0.95, 0.78, 0.38), letterEdge * 0.65);
+      dayColor = mix(dayColor, vec3(1.0, 0.82, 0.42), letterEdge * 0.28 + litEdge * 0.60);
+      dayColor *= 1.0 - shadeEdge * 0.46;
       float poolShade = clamp(dayLight * 0.65 + flow * 0.35, 0.0, 1.0);
-      dayColor *= mix(0.45, 1.15, poolShade);
-      dayColor *= 1.0 - 0.14 * clamp(length(hit - vPos) / (DEPTH * 2.0), 0.0, 1.0);
+      dayColor *= mix(0.42, 1.20, poolShade);
+      float depthFade = clamp(length(hit - vPos) / (DEPTH * 2.0), 0.0, 1.0);
+      float floorEdge = onWall ? 0.0 : 1.0 - smoothstep(0.0, 0.16, min(floorHalf.x - abs(hit.x), floorHalf.y - abs(hit.z)));
+      float seam = onWall ? smoothstep(0.80, 1.0, wallDepth) : floorEdge;
+      dayColor *= 1.0 - 0.22 * depthFade - 0.32 * seam;
+      dayColor += vec3(0.045, 0.034, 0.016) * steep * (0.25 + 0.75 * fres) * (0.35 + 0.65 * centreLight);
       dayColor *= 1.0 - (1.0 - smoothstep(0.0, 0.035, lipR)) * 0.22 - (1.0 - smoothstep(0.0, 0.035, lipT)) * 0.18;
       gl_FragColor.rgb = whiteDay(gl_FragColor.rgb, 0.0, dayColor);
     }`});const waterMesh=new THREE.Mesh(new THREE.PlaneGeometry(2,2),waterMat);waterMesh.frustumCulled=false;waterMesh.renderOrder=10;scene.add(waterMesh);const deckMat=new THREE.ShaderMaterial({extensions:{derivatives:true},uniforms:{poolHalf:waterMat.uniforms.poolHalf,kid:{value:new THREE.Vector4(999,999,.001,.001)},poolR:POOL_R,cloudMap:cloudU.cloudMap,cloudRect:cloudU.cloudRect,cloudOn:cloudU.cloudOn,shift:glassU.uCloudShift,sunDir:{value:SUN.clone()},uNight:NIGHT,...LENS_U,pageBand:{value:new THREE.Vector4(0,0,0,0)}},vertexShader:`uniform vec2 poolHalf;
