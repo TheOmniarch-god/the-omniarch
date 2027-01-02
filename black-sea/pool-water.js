@@ -573,7 +573,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
       float ink = !onWall ? 1.0 - smoothstep(0.12, 0.42, dot(mosaicAt(hit.xz, vec3(1.0, 1.0, 1.0)), vec3(0.3, 0.6, 0.1))) : 0.0;
       // Day pool depth and shadow as black ink: floor corners, tiled perspective, ripples and the
       // coping's shadow on the water, while the sea itself stays pure white.
-      float toWall = floorHalf - abs(hit.xz);
+      vec2 toWall = floorHalf - abs(hit.xz);
       float cornerAO = 1.0 - smoothstep(0.0, 0.35, min(toWall.x, toWall.y));
       vec2 floorG = abs(fract(hit.xz / 0.2) - 0.5);
       float floorJoint = 1.0 - smoothstep(0.46, 0.495, max(floorG.x, floorG.y));
