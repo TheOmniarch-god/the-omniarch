@@ -52,7 +52,7 @@ const FLOOR_WORDS=(NOT_FOUND?["404","This page sank. The pool is still open."]:[
       }
       vec2 f = fract(p / m), e = min(f, 1.0 - f);
       float tile = smoothstep(0.05, 0.16, min(e.x, e.y));
-      return mix(alb * 0.93, mix(vec3(1.0, 1.0, 1.0) * (0.96 + 0.04 * hs.y), vec3(0.84, 0.75, 0.58) * (0.72 + 0.42 * hs.y), uNight), tile);
+      return mix(alb * 0.93, mix(vec3(0.015, 0.018, 0.022) * (0.85 + 0.30 * hs.y), vec3(0.84, 0.75, 0.58) * (0.72 + 0.42 * hs.y), uNight), tile);
     }`;const CHOP_SCALE=1.7;const CHOP_WAVES=[[8,34,0],[31,22,1.3],[54,27,2.1],[79,36,.4],[101,39,4],[124,24,2.7],[148,29,5.1],[170,31,.9]];const CHOP_GLSL=`
     uniform float uT, uChop;
     vec2 chop(vec2 p){
@@ -297,7 +297,7 @@ ${CHOP_WAVES.map(([deg,k0,ph])=>{const a=deg*Math.PI/180,k=k0/CHOP_SCALE,d=`vec2
 
     vec3 plaster(vec3 p){
       float mottle = 1.0 + 0.05 * sin(p.x * 3.4 + p.z * 2.1) + 0.04 * sin(p.x * -2.3 + p.z * 4.4 + 1.7);
-      return mix(vec3(0.018, 0.020, 0.024) * mottle + 0.0015 * sin(p.x * 47.0) * sin(p.z * 51.0), vec3(0.010, 0.014, 0.019) * mottle + 0.0015 * sin(p.x * 47.0) * sin(p.z * 51.0), uNight);
+      return mix(vec3(1.0, 1.0, 1.0) * mottle, vec3(0.010, 0.014, 0.019) * mottle + 0.0015 * sin(p.x * 47.0) * sin(p.z * 51.0), uNight);
     }
     // the floor at p, the words laid into it in mosaic
     vec3 floorAt(vec3 p){
